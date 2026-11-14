@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+.DS_Store
+
+# Material bruto de imersão pode conter dados confidenciais
+iniciativas/*/00-insumos/
