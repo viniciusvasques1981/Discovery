@@ -4,3 +4,5 @@ __pycache__/
 
 # Material bruto de imersão pode conter dados confidenciais
 iniciativas/*/00-insumos/
+# Exceção: insumos fictícios da iniciativa de exemplo
+!iniciativas/exemplo-reserva-salas/00-insumos/
