@@ -423,7 +423,8 @@ TIPOS_ORIGINAL = {
     "Vídeo": {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"},
     "Imagem": {".png", ".jpg", ".jpeg", ".webp", ".gif", ".heic", ".bmp", ".svg", ".tif", ".tiff"},
     "Documento": {".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".odt", ".odp", ".ods", ".rtf", ".key", ".pages"},
-    "Exportação": {".json", ".csv", ".tsv", ".rtb", ".zip", ".html"},
+    "Exportação": {".json", ".csv", ".tsv", ".rtb", ".zip", ".html", ".jsx", ".tsx"},
+    "Protótipo": {".fig", ".penpot", ".url", ".webloc"},
 }
 CAMPO_RE = lambda nome: re.compile(rf"\*\*{nome}:\*\*\s*([^·\n]+)")
 
@@ -467,7 +468,8 @@ def inventariar(root: Path) -> int:
     L += ["", "## Originais sem texto citável", ""]
     if inv["pendentes"]:
         L += ["| Original | Tipo | Guia |", "| :--- | :--- | :--- |"]
-        guia = {"Áudio": "audio-video", "Vídeo": "audio-video", "Imagem": "wireframes ou miro", "Documento": "documentos", "Exportação": "miro ou documentos"}
+        guia = {"Áudio": "audio-video", "Vídeo": "audio-video", "Imagem": "wireframes, prototipos ou miro", "Documento": "documentos",
+                "Exportação": "miro, prototipos ou documentos", "Protótipo": "prototipos"}
         L += [f"| `originais/{p.relative_to(inv['dir'])}` | {_tipo_original(p)} | {guia.get(_tipo_original(p), 'documentos')} |" for p in inv["pendentes"]]
     else:
         L.append("Nenhum.")

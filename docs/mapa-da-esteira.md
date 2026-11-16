@@ -6,7 +6,7 @@ Relação entre os módulos do [Guia da Esteira](guia-da-esteira.md), as skills,
 
 ```mermaid
 flowchart LR
-    O[originais: áudio, vídeo, imagens, documentos, boards] --> E0[0 Entrada de insumos]
+    O[originais: áudio, vídeo, imagens, documentos, protótipos, boards] --> E0[0 Entrada de insumos]
     E0 --> I[00-insumos: texto citável]
     I --> M1[1 Discovery]
     M1 --> M2[2 Estratégia]
@@ -64,13 +64,14 @@ Componentes transversais:
 
 ## Etapa 0: entrada de insumos
 
-Converte o material que não está em texto em arquivos citáveis, um por original. Uma única skill reúne quatro guias, e apenas o guia do tipo em mãos é aberto.
+Converte o material que não está em texto em arquivos citáveis, um por original. Uma única skill reúne cinco guias, e apenas o guia do tipo em mãos é aberto.
 
 | Material | Guia | Tipo de evidência no Módulo 1 |
 | :--- | :--- | :--- |
 | PDF, Word, apresentações, planilhas | `references/documentos.md` | Conforme o conteúdo: Dado, Restrição ou Decisão |
 | Áudio e vídeo | `references/audio-video.md` | Declaração ou Relato |
 | Wireframes e desenhos de tela | `references/wireframes.md` | Esboço |
+| Protótipos no Figma, no Paper e no Penpot | `references/prototipos.md` | Protótipo |
 | Boards do Miro e semelhantes | `references/miro.md` | Nota de dinâmica |
 
 Cada arquivo convertido traz no cabeçalho a origem, o método e a situação de validação. `iniciativa.py inventariar` gera o inventário a partir desses cabeçalhos e lista os originais ainda sem texto. Conversão não validada por uma pessoa sustenta apenas Suposições, e o script de verificação avisa enquanto houver pendência.
@@ -247,7 +248,7 @@ Acréscimos que não constam no guia:
 | Aprovador por módulo | `contexto.md` | Sim |
 | Criação de issues e resumo do Clarity por script | `scripts/` | Não |
 | Iniciativa de exemplo | `iniciativas/exemplo-reserva-salas/` | — |
-| Etapa 0: entrada de insumos em áudio, vídeo, imagem, documento e board | `source-intake-documentation` | Quando há material que não está em texto |
+| Etapa 0: entrada de insumos em áudio, vídeo, imagem, documento, protótipo e board | `source-intake-documentation` | Quando há material que não está em texto |
 | Trilha pocket para ajustes pequenos | `pocket-feature-frame` | Alternativa às demais trilhas |
 | Vários produtos por imersão: partilha, derivação, interface e vizinhança | `cross-product-alignment`, `scripts/iniciativa.py` | Quando a imersão origina mais de um produto |
 

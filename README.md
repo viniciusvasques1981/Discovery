@@ -83,7 +83,7 @@ A separação padrão é na entrada do Módulo 4. Produtos sem usuário nem jorn
 ## Uso
 
 1. Instale conforme a plataforma: [docs/instalacao.md](docs/instalacao.md).
-2. Crie `iniciativas/<slug>/`. Coloque textos e transcrições em `00-insumos/` e o que não está em texto (gravações, imagens, PDFs, exportações de board) em `00-insumos/originais/`; a Etapa 0 converte esse material em texto citável.
+2. Crie `iniciativas/<slug>/`. Coloque textos e transcrições em `00-insumos/` e o que não está em texto (gravações, imagens, PDFs, exportações de protótipo ou de board) em `00-insumos/originais/`; a Etapa 0 converte esse material em texto citável.
 3. Acione a skill `esteira-orchestration`, ou a skill do módulo desejado.
 4. Ao fim de cada módulo, um script confere o artefato e uma pessoa aprova. Ao fim dos módulos 2, 4, 6 e 8, um agente revisor independente confere a sustentação das afirmações. O arquivo `contexto.md` carrega as decisões para o módulo seguinte.
 

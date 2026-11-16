@@ -1,6 +1,6 @@
 ---
 name: source-intake-documentation
-description: "Documentar o material bruto de uma imersão antes do Discovery: converter documentos (PDF, Word, apresentações), áudio e vídeo, wireframes e desenhos de tela e boards do Miro em texto citável, com origem, método e situação de validação registrados. Etapa 0 da esteira. Use quando houver insumo que não esteja em texto, quando receber gravações, fotos de quadro, rascunhos de tela ou links de board, ou antes de executar o Módulo 1 com material de formatos variados."
+description: "Documentar o material bruto de uma imersão antes do Discovery: converter documentos (PDF, Word, apresentações), áudio e vídeo, wireframes e desenhos de tela, protótipos do Figma, do Paper e do Penpot e boards do Miro em texto citável, com origem, método e situação de validação registrados. Etapa 0 da esteira. Use quando houver insumo que não esteja em texto, quando receber gravações, fotos de quadro, rascunhos de tela, links de protótipo ou de board, ou antes de executar o Módulo 1 com material de formatos variados."
 ---
 
 # Entrada e Documentação de Insumos
@@ -9,7 +9,7 @@ Etapa 0 da Esteira de Produto AI-Enhanced. Transforma o que a imersão produziu 
 
 | | |
 | :--- | :--- |
-| **Entradas** | Arquivos em `00-insumos/originais/` e links de boards informados pelo usuário |
+| **Entradas** | Arquivos em `00-insumos/originais/` e links de protótipos e de boards informados pelo usuário |
 | **Saídas** | Um arquivo `.md` por original em `00-insumos/` e `00-insumos/INVENTARIO.md`, gerado por script |
 | **Próxima skill** | `discovery-product-strategy` |
 
@@ -21,7 +21,7 @@ A esteira exige que cada afirmação cite a linha de origem. Áudio, imagem e bo
 
 ```text
 00-insumos/
-├── originais/        arquivos como recebidos: gravações, imagens, PDFs, exportações de board
+├── originais/        arquivos como recebidos: gravações, imagens, PDFs, exportações de protótipo e de board, ou nota com o link lido
 ├── <nome>.md         texto citável derivado de um original, ou insumo recebido já em texto
 ├── INVENTARIO.md     gerado por script a partir do cabeçalho de cada insumo
 └── numerados/        gerado no Módulo 1
@@ -58,6 +58,7 @@ Abrir apenas o guia do tipo em mãos:
 | PDF, Word, apresentações, planilhas | `references/documentos.md` |
 | Gravações de áudio e de vídeo | `references/audio-video.md` |
 | Wireframes, rascunhos de tela, fotos de quadro com desenho | `references/wireframes.md` |
+| Protótipos e telas no Figma, no Paper e no Penpot | `references/prototipos.md` |
 | Boards do Miro e ferramentas semelhantes | `references/miro.md` |
 
 ### 3. Registrar
@@ -66,7 +67,7 @@ Gravar o arquivo com o cabeçalho preenchido e a seção "Limites desta convers�
 
 ### 4. Pedir a validação
 
-Apresentar ao usuário a lista de conversões pendentes, em ordem de risco: leitura de wireframe e extração de board primeiro, depois transcrições, depois documentos. Indicar em cada uma os trechos marcados como ilegíveis, inaudíveis ou inferidos.
+Apresentar ao usuário a lista de conversões pendentes, em ordem de risco: leitura de wireframe, de protótipo e extração de board primeiro, depois transcrições, depois documentos. Indicar em cada uma os trechos marcados como ilegíveis, inaudíveis ou inferidos.
 
 ## Efeito nos módulos seguintes
 
@@ -75,6 +76,7 @@ Apresentar ao usuário a lista de conversões pendentes, em ordem de risco: leit
 | Documento convertido | Dado, Restrição ou Decisão, conforme o conteúdo | Certeza, se o documento for fonte oficial |
 | Transcrição de áudio ou vídeo | Declaração ou Relato | Suposição; Certeza apenas com dado de suporte |
 | Leitura de wireframe | Esboço | Suposição ou Pedido; referência para o Módulo 5, nunca especificação |
+| Leitura de protótipo | Protótipo | Suposição ou Pedido; referência para o Módulo 5, nunca especificação. Estilos e componentes só viram Design System com confirmação do usuário |
 | Extração de board | Nota de dinâmica | Suposição; reflete o que o grupo escreveu, não um fato |
 
 Conversão não validada sustenta apenas Suposição, qualquer que seja o tipo. O script de verificação avisa enquanto houver conversão pendente de validação ou original sem texto citável.

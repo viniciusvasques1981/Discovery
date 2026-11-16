@@ -20,7 +20,7 @@ A conversa principal coordena; o conteúdo fica nos arquivos.
 
 ## Abertura
 
-1. Criar `iniciativas/<slug>/` com `contexto.md` e `aprovacoes.md` (modelos em `assets/`) e a pasta `00-insumos/`. Material já em texto fica em `00-insumos/`; gravações, imagens, documentos e exportações de board ficam em `00-insumos/originais/`.
+1. Criar `iniciativas/<slug>/` com `contexto.md` e `aprovacoes.md` (modelos em `assets/`) e a pasta `00-insumos/`. Material já em texto fica em `00-insumos/`; gravações, imagens, documentos e exportações de protótipo ou de board ficam em `00-insumos/originais/`; para protótipo lido por conector, uma nota com o link e os quadros lidos.
 2. Executar `python3 scripts/iniciativa.py inventariar iniciativas/<slug>`. Havendo original sem texto citável, delegar a Etapa 0 ao `source-documentalist` e pedir ao usuário a validação das conversões antes do Módulo 1. Conversão não validada não impede o avanço, mas suas evidências sustentam apenas Suposições.
 3. Definir a trilha e os aprovadores de cada módulo com o usuário. Registrar a trilha em `contexto.md`.
 

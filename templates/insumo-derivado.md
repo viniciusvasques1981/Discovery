@@ -1,6 +1,6 @@
 # [título do insumo]
 
-> **Origem:** `originais/[arquivo.ext]` · **Tipo:** Documento convertido / Transcrição de áudio / Transcrição de vídeo / Leitura de wireframe / Extração de board · **Método:** [ferramenta ou procedimento usado] · **Validação:** Pendente
+> **Origem:** `originais/[arquivo.ext]` · **Tipo:** Documento convertido / Transcrição de áudio / Transcrição de vídeo / Leitura de wireframe / Leitura de protótipo / Extração de board · **Método:** [ferramenta ou procedimento usado] · **Validação:** Pendente
 
 **Data do material:** [data, se conhecida] · **Participantes ou autor:** [se conhecidos]
 
