@@ -24,33 +24,39 @@ flowchart LR
     M8 -. revisão da Matriz CSD e dos OKRs .-> M1
 ```
 
-Linhas tracejadas indicam etapas opcionais e retroalimentação. `contexto.md` é lido e atualizado em todos os módulos; a revisão independente ocorre ao fim de cada um.
+Linhas tracejadas indicam etapas opcionais e retroalimentação. `contexto.md` é lido e atualizado em todos os módulos; a verificação por script ocorre ao fim de cada um e a revisão independente, ao fim dos módulos 2, 4, 6 e 8.
 
 ## Módulos, skills e agentes
 
-| Módulo / Etapa | Framework | Skill | Agente | Artefato |
+Tabela gerada a partir de `esteira.json`.
+
+<!-- gerado:modulos-mapa -->
+| Módulo / Etapa | Framework | Entrega principal | Skill | Agente | Artefato |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 — Discovery | Design Thinking (Empatia) | Base de evidências, Matriz CSD e dores validadas | [`discovery-product-strategy`](../skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](../agents/discovery-strategist.md) | `evidencias.md`, `01-discovery.md` |
+| 2 — Estratégia | Golden Circle, Lean UX | Visão de Produto, hipóteses e OKRs | [`discovery-product-strategy`](../skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](../agents/discovery-strategist.md) | `02-estrategia.md` |
+| 2B — Validação de Hipóteses (opcional) | Lean UX | Plano e resultado de validação | [`hypothesis-validation-research`](../skills/hypothesis-validation-research/SKILL.md) | [`discovery-strategist`](../agents/discovery-strategist.md) | `02b-validacao-hipoteses.md` |
+| 3 — Modelagem | UCD | Protopersona, Mapa de Empatia e Jornada To-Be | [`behavioral-modeling-feature-framing`](../skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](../agents/experience-modeler.md) | `03-modelagem.md` |
+| 3B — Árvore de Oportunidades (opcional) | Opportunity Solution Tree | Oportunidades e soluções comparadas | [`behavioral-modeling-feature-framing`](../skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](../agents/experience-modeler.md) | `03b-arvore-oportunidades.md` |
+| 4 — Feature Frame | Feature Frame, Lean Inception | Escopo delimitado, viabilidade técnica e recorte de MVP | [`behavioral-modeling-feature-framing`](../skills/behavioral-modeling-feature-framing/SKILL.md), [`technical-feasibility-check`](../skills/technical-feasibility-check/SKILL.md) | [`experience-modeler`](../agents/experience-modeler.md), [`handoff-tech-lead`](../agents/handoff-tech-lead.md) | `04-feature-frames.md` |
+| 5 — Prototipação | Agile Prototyping | Fluxo de telas, componentes e guia de UI | [`systemic-ui-interaction-design`](../skills/systemic-ui-interaction-design/SKILL.md) | [`interface-designer`](../agents/interface-designer.md) | `05-prototipacao.md` |
+| 5B — Teste de Usabilidade (opcional) | Teste baseado em tarefas | Roteiro, achados e ajustes | [`prototype-usability-testing`](../skills/prototype-usability-testing/SKILL.md) | [`interface-designer`](../agents/interface-designer.md) | `05b-teste-usabilidade.md` |
+| 6 — Handoff | Agile Handoff | Issues, BDD, plano de instrumentação e System Prompt | [`technical-handoff-prompt-engineering`](../skills/technical-handoff-prompt-engineering/SKILL.md) | [`handoff-tech-lead`](../agents/handoff-tech-lead.md) | `06-handoff.md` |
+| 7 — Medição | Heurísticas de usabilidade | Diagnóstico comportamental e correções de UX | [`behavioral-analytics-ux-fixes`](../skills/behavioral-analytics-ux-fixes/SKILL.md) | [`growth-analyst`](../agents/growth-analyst.md) | `07-diagnostico-comportamental.md` |
+| 8 — Experimentação | Experimentação A/B/n | Plano de experimento com métricas guardiãs | [`behavioral-experimentation-cro`](../skills/behavioral-experimentation-cro/SKILL.md) | [`growth-analyst`](../agents/growth-analyst.md) | `08-experimentos.md` |
+<!-- /gerado:modulos-mapa -->
+
+Componentes transversais:
+
+<!-- gerado:transversais-mapa -->
+| Componente | Tipo | Função | Skill | Agente |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 — Discovery | Design Thinking (Empatia) | [`discovery-product-strategy`](../skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](../agents/discovery-strategist.md) | `01-discovery.md` |
-| 2 — Estratégia | Golden Circle, Lean UX | [`discovery-product-strategy`](../skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](../agents/discovery-strategist.md) | `02-estrategia.md` |
-| 2B — Validação de Hipóteses (opcional) | Lean UX | [`hypothesis-validation-research`](../skills/hypothesis-validation-research/SKILL.md) | [`discovery-strategist`](../agents/discovery-strategist.md) | `02b-validacao-hipoteses.md` |
-| 3 — Modelagem | UCD | [`behavioral-modeling-feature-framing`](../skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](../agents/experience-modeler.md) | `03-modelagem.md` |
-| 3B — Árvore de Oportunidades (opcional) | Opportunity Solution Tree | [`behavioral-modeling-feature-framing`](../skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](../agents/experience-modeler.md) | `03b-arvore-oportunidades.md` |
-| 4 — Feature Frame | Feature Frame, Lean Inception | [`behavioral-modeling-feature-framing`](../skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](../agents/experience-modeler.md) e [`handoff-tech-lead`](../agents/handoff-tech-lead.md) (viabilidade) | `04-feature-frames.md` |
-| 5 — Prototipação | Agile Prototyping | [`systemic-ui-interaction-design`](../skills/systemic-ui-interaction-design/SKILL.md) | [`interface-designer`](../agents/interface-designer.md) | `05-prototipacao.md` |
-| 5B — Teste de Usabilidade (opcional) | Teste baseado em tarefas | [`prototype-usability-testing`](../skills/prototype-usability-testing/SKILL.md) | [`interface-designer`](../agents/interface-designer.md) | `05b-teste-usabilidade.md` |
-| 6 — Handoff | Agile Handoff | [`technical-handoff-prompt-engineering`](../skills/technical-handoff-prompt-engineering/SKILL.md) | [`handoff-tech-lead`](../agents/handoff-tech-lead.md) | `06-handoff.md` |
-| 7 — Medição | Heurísticas de usabilidade | [`behavioral-analytics-ux-fixes`](../skills/behavioral-analytics-ux-fixes/SKILL.md) | [`growth-analyst`](../agents/growth-analyst.md) | `07-diagnostico-comportamental.md` |
-| 8 — Experimentação | Experimentação A/B/n | [`behavioral-experimentation-cro`](../skills/behavioral-experimentation-cro/SKILL.md) | [`growth-analyst`](../agents/growth-analyst.md) | `08-experimentos.md` |
-| Revisão independente | — | [`artifact-evidence-review`](../skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](../agents/artifact-reviewer.md) | `revisoes.md` |
-
-Componentes sem agente:
-
-| Skill | Função |
-| :--- | :--- |
-| [`esteira-orchestration`](../skills/esteira-orchestration/SKILL.md) | Coordenação: trilha, delegação, revisão e aprovações |
-| [`pocket-feature-frame`](../skills/pocket-feature-frame/SKILL.md) | Trilha pocket: ajuste pequeno em um único documento |
-| [`get-more-perspectives`](../skills/get-more-perspectives/SKILL.md) | Painel de 3 a 5 pontos de vista para decisões com mais de uma opção viável |
-| [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md) | Aplicação do estilo de escrita do usuário em textos de comunicação |
+| Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](../skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](../agents/artifact-reviewer.md) |
+| Ajuste pequeno (trilha pocket) | Skill | Ajuste pequeno em um único documento curto | [`pocket-feature-frame`](../skills/pocket-feature-frame/SKILL.md) | — |
+| Orquestração | Skill | Define a trilha, delega cada módulo, aciona verificação e revisão e registra as aprovações | [`esteira-orchestration`](../skills/esteira-orchestration/SKILL.md) | — |
+| Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](../skills/get-more-perspectives/SKILL.md) | — |
+| Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md) | — |
+<!-- /gerado:transversais-mapa -->
 
 ## Trilha pocket
 
@@ -76,7 +82,8 @@ O Módulo 3 não tem bloco próprio: a trilha pocket usa a modelagem já existen
 | Checagem de viabilidade técnica (Módulo 4) | Sim | Baixo | Feita por agente na mesma sessão; confirmação do time no Módulo 6 |
 | Pontuação de valor e confiança (Módulo 4) | Sim | Baixo | Três campos por Feature Frame |
 | Plano de instrumentação e dados pessoais (Módulos 1 e 6) | Sim | Baixo | Seções adicionais em artefatos existentes |
-| Revisão independente e registro de aprovação | Sim | Baixo | Execução por agente; aprovação já era necessária |
+| Verificação por script e registro de aprovação | Sim | Baixo | Script a cada módulo; aprovação já era necessária |
+| Revisão independente por bloco | Sim | Baixo | Agente ao fim dos módulos 2, 4, 6 e 8 |
 | 2B — Validação de Hipóteses | Não | Dias | Exige coleta com pessoas ou dados |
 | 3B — Árvore de Oportunidades | Não | Horas | Exige gerar e comparar soluções alternativas |
 | 5B — Teste de Usabilidade | Não | Dias | Exige recrutamento e sessões |
@@ -111,6 +118,7 @@ Aplicação:
 | Revisão de artefatos | Skill + agente | O método é a skill; a independência exige o contexto separado do agente |
 | `discovery-strategist`, `growth-analyst` | Agente | Processam transcrições e telemetria volumosas |
 | `handoff-tech-lead` | Agente | Atua em dois módulos, e a checagem de viabilidade se beneficia de visão separada da de produto |
+| Checagem de viabilidade | Skill própria | Era uma seção da skill de handoff; separada para que o Módulo 4 não carregue o método do Módulo 6 |
 | `experience-modeler`, `interface-designer` | Agente | Caso mais fraco: insumos pequenos e validações frequentes com o usuário. Mantidos por uniformidade e porque, no Copilot, agentes funcionam como modos selecionáveis. Podem ser dispensados usando as skills diretamente |
 | `get-more-perspectives` | Skill | Método reutilizável; os pareceres são gerados em subagentes separados quando disponíveis, para preservar a independência |
 | `match-my-writing-style` | Skill | Instrução permanente de estilo; não há tarefa a delegar |
@@ -120,13 +128,33 @@ Aplicação:
 O guia determina que cada módulo receba o resumo do anterior. Neste repositório a regra é implementada por arquivo:
 
 1. Cada iniciativa tem uma pasta `iniciativas/<slug>/`.
-2. Cada módulo grava um artefato numerado nessa pasta.
-3. Ao concluir, o módulo atualiza `contexto.md` com o resumo do que foi decidido.
-4. O `artifact-reviewer` confronta o artefato com os insumos e grava o parecer em `revisoes.md`.
-5. Uma pessoa aprova; nome e data ficam na tabela de Aprovações de `contexto.md`.
-6. O módulo seguinte lê `contexto.md` antes de iniciar.
+2. O Módulo 1 numera os insumos e extrai a base de evidências (`evidencias.md`). O material bruto não é relido depois.
+3. Cada módulo grava um artefato numerado e atualiza apenas a própria seção de `contexto.md`.
+4. `iniciativa.py verificar` confere o artefato. Ao fim de cada bloco, o `artifact-reviewer` confere a sustentação das afirmações.
+5. Uma pessoa aprova; nome e data vão para `aprovacoes.md`.
+6. O módulo seguinte lê `contexto.md` e as entradas listadas na skill dele.
 
-O campo Out of Scope é transcrito sem alteração do Módulo 4 ao Módulo 6. A verificação de rastreabilidade do Módulo 6 e a revisão independente conferem essa integridade.
+O Out of Scope é escrito uma vez, no Feature Frame. `iniciativa.py montar` o copia para cada issue e para o System Prompt, o que torna a igualdade uma propriedade do processo, e não algo a conferir.
+
+## Uso de tokens
+
+Medidas adotadas para reduzir leitura e escrita repetidas:
+
+| Medida | O que evita |
+| :--- | :--- |
+| Base de evidências com referência de linha | Releitura do material bruto pelos módulos 2 a 6 e pelo revisor |
+| Leitura dos insumos um documento por vez | Carregar toda a imersão em um único contexto |
+| Montagem por script (`iniciativa.py montar`) | Geração repetida de Out of Scope, Escopo e Por quê em cada issue e no System Prompt |
+| Verificação por script (`iniciativa.py verificar`) | Uso do modelo para conferir campos, cálculos, cobertura e vínculos |
+| Revisão independente por bloco | Uma revisão por módulo, com releitura dos mesmos artefatos |
+| `contexto.md` como índice; aprovações em arquivo separado | Leitura de tabelas de registro e de cópias de artefatos em todo módulo |
+| Entradas explícitas por skill | Leitura de artefatos que o módulo não usa |
+| Skill de viabilidade separada | Carregar o método do Módulo 6 durante o Módulo 4 |
+| Resposta do agente em até dez linhas | Conteúdo dos artefatos trafegando pela conversa principal |
+| Nível de modelo por agente (`esteira.json`) | Uso do modelo mais caro em tarefas de formato fixo |
+| `AGENTS.md` só com regras de execução | Carregar instruções de manutenção em toda sessão |
+
+Os níveis de modelo valem para agentes. Skills rodam no modelo da conversa: para a trilha pocket e para a orquestração, um modelo menor tende a ser suficiente, a critério do usuário.
 
 ## Extensões em relação ao guia
 
@@ -154,7 +182,9 @@ Acréscimos que não constam no guia:
 | Valor, Confiança e índice de prioridade | Módulo 4 | Sim |
 | Plano de Instrumentação com linha de base | Módulo 6 | Sim |
 | Dados pessoais e conformidade | Módulos 1 e 6 | Sim |
-| Revisão independente | `artifact-evidence-review` | Sim |
+| Revisão independente por bloco | `artifact-evidence-review` | Sim |
+| Base de evidências, montagem e verificação por script | `scripts/iniciativa.py` | Sim |
+| Fonte única da tabela de módulos | `esteira.json` | — |
 | Aprovador por módulo | `contexto.md` | Sim |
 | Criação de issues e resumo do Clarity por script | `scripts/` | Não |
 | Iniciativa de exemplo | `iniciativas/exemplo-reserva-salas/` | — |

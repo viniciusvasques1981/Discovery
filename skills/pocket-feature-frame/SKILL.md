@@ -105,6 +105,6 @@ Ao escalonar, o documento pocket parcial é mantido como insumo da iniciativa.
 
 Usar o modelo `assets/pocket.md`. Nome do arquivo: `AJ-NN-<slug>.md`, com numeração sequencial na pasta de ajustes.
 
-## Passagem de contexto
+## Fechamento
 
-Havendo iniciativa relacionada, acrescentar uma linha ao "Registro de revisões" de `contexto.md`: data, identificador do ajuste, o que mudou e a evidência. Após a verificação pós-entrega, registrar o resultado no próprio documento do ajuste.
+Havendo iniciativa relacionada, acrescentar uma linha a "Alterações em artefatos já aprovados" de `aprovacoes.md`: data, identificador do ajuste, o que mudou e a evidência. Após a verificação pós-entrega, registrar o resultado no próprio documento do ajuste.

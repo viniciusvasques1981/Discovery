@@ -1,6 +1,6 @@
-# Contexto da Iniciativa: [nome]
+# Contexto: [nome]
 
-> Resumo acumulado da esteira. Atualizado ao fim de cada módulo e lido no início do seguinte.
+> Índice de decisões da iniciativa. Cada módulo acrescenta ou atualiza apenas a própria seção, em linhas curtas. Detalhes ficam nos artefatos; aqui entram decisões e ponteiros. Não copiar tabelas nem listas de Out of Scope. Aprovações ficam em `aprovacoes.md`.
 
 | | |
 | :--- | :--- |
@@ -10,83 +10,46 @@
 | **Módulo atual** | |
 | **Última atualização** | AAAA-MM-DD |
 
-## Aprovações
-
-Cada módulo é aprovado por uma pessoa antes do avanço. A revisão independente é feita pelo agente `artifact-reviewer` e não substitui a aprovação.
-
-| Módulo | Aprovador (papel) | Nome | Data | Revisão independente | Pendências aceitas |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 — Discovery | Sponsor | | | | |
-| 2 — Estratégia | Sponsor | | | | |
-| 3 — Modelagem | Product Manager | | | | |
-| 4 — Feature Frame | Product Manager e Tech Lead | | | | |
-| 5 — Prototipação | Product Designer | | | | |
-| 6 — Handoff | Tech Lead | | | | |
-| 7 — Medição | Product Manager | | | | |
-| 8 — Experimentação | Product Manager | | | | |
-
-## Etapas opcionais
-
-Etapa não executada é risco aceito: registrar quem decidiu e o motivo.
-
-| Etapa | Executada | Decisão de quem | Motivo / risco aceito |
-| :--- | :--- | :--- | :--- |
-| 2B — Validação de Hipóteses | Sim / Não | | |
-| 3B — Árvore de Oportunidades | Sim / Não | | |
-| 5B — Teste de Usabilidade | Sim / Não | | |
-
-## 1. Por quê (Módulos 1 e 2)
+## 1–2. Por quê
 
 - **Propósito:**
-- **Visão de Produto:** Para [cliente], cujo [problema], o [produto] é um [categoria] que [benefício].
-- **Dores validadas:**
-  1.
-- **OKRs:**
-  - Objetivo:
-  - KR1:
-  - KR2:
-  - KR3:
-- **Limitações técnicas:**
-- **Dados pessoais e conformidade:**
-- **Hipóteses e situação** (validada / refutada / não validada):
-  - H1:
+- **Visão de Produto:**
+- **Dores validadas:** P1 — ; P2 —
+- **OKRs:** KR1 — ; KR2 — ; KR3 —
+- **Restrições:** [técnicas e de dados pessoais, uma linha]
+- **Hipóteses:** H1 — [validada / refutada / não validada]
+- **Detalhes:** `evidencias.md`, `01-discovery.md`, `02-estrategia.md`
 
-## 2. Usuário e escopo (Módulos 3 e 4)
+## 3–4. Usuário e escopo
 
 - **Protopersona:**
-- **Estágios da Jornada To-Be:**
-- **Feature Frames do MVP:**
-  - FF-01:
-- **Out of Scope consolidado** (transcrever sem alteração até o Módulo 6):
-  - FF-01:
-- **Ressalvas de viabilidade técnica:**
+- **Jornada To-Be:** J1 — ; J2 —
+- **MVP:** FF-01 — ; FF-02 —
+- **Fora do MVP:**
+- **Ressalvas de viabilidade:**
+- **Detalhes e Out of Scope:** `03-modelagem.md`, `04-feature-frames.md`
 
-## 3. Interface (Módulo 5)
+## 5. Interface
 
-- **Telas:**
-- **Componentes obrigatórios:**
+- **Telas:** T-01 — ; T-02 —
 - **Lacunas do Design System:**
-- **Resultado do teste de usabilidade** (se executado):
+- **Teste de usabilidade:** [não executado / resultado]
+- **Detalhes:** `05-prototipacao.md`
 
-## 4. Handoff (Módulo 6)
+## 6. Handoff
 
 - **Issues:**
-- **Plano de instrumentação** (eventos por Key Result e situação da linha de base):
-- **Pendências `[a validar com o time técnico]`:**
+- **Instrumentação:** [eventos e linhas de base pendentes]
+- **Pendências técnicas:**
+- **Detalhes:** `06-handoff.md`
 
-## 5. Pós-entrega (Módulos 7 e 8)
+## 7–8. Pós-entrega
 
 - **Achados priorizados:**
 - **Experimentos:**
 
 ## Dúvidas abertas
 
-| # | Dúvida | Quem pode responder | Módulo de origem |
-| :--- | :--- | :--- | :--- |
-| | | | |
-
-## Registro de revisões
-
-| Data | Artefato | O que mudou | Motivo |
-| :--- | :--- | :--- | :--- |
-| | | | |
+| # | Dúvida | Quem pode responder |
+| :--- | :--- | :--- |
+| | | |

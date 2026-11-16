@@ -90,12 +90,23 @@ python3 scripts/clarity_resumo.py --dias 3 --dimensao URL > iniciativas/<slug>/0
 
 O `criar_issues.py` recusa a criação quando encontra campos do modelo não preenchidos ou issue sem Out of Scope, Por quê ou cenários BDD. O `clarity_resumo.py` foi testado com dados sintéticos no formato documentado pela Microsoft; não foi executado contra um projeto real do Clarity. A API cobre apenas os últimos 1 a 3 dias e tem cota diária de requisições por projeto.
 
-## Manutenção
+## Nível de modelo por agente
+
+Instalando com `scripts/install.sh` (ou `python3 scripts/esteira.py install`), cada agente copiado recebe o campo `model:` conforme `esteira.json > modelos`. Para o Claude Code os níveis já estão mapeados (`haiku`, `sonnet`, `opus`). Para Gemini CLI e Copilot os nomes estão vazios: preencha com os modelos disponíveis na sua conta, ou deixe em branco para usar o modelo da sessão. No uso como plugin ou extensão, sem instalação por script, os agentes usam o modelo da sessão.
+
+## Scripts de iniciativa
+
+Cada skill que precisa de script leva uma cópia em `scripts/`, dentro da própria pasta, de modo que funcione depois de instalada em outro projeto.
 
 | Comando | Função |
 | :--- | :--- |
-| `python3 scripts/esteira.py sync` | Copia `templates/` para `skills/<skill>/assets/` |
-| `python3 scripts/esteira.py validate` | Valida frontmatter, referências entre skills e agentes, sincronização de modelos e links |
-| `python3 scripts/esteira.py package` | Gera `dist/<skill>.zip` |
+| `iniciativa.py numerar <dir>` | Numera as linhas dos insumos |
+| `iniciativa.py citar <dir> --evidencias` | Mostra cada evidência ao lado das linhas de origem |
+| `iniciativa.py montar <dir>` | Preenche os blocos derivados do handoff |
+| `iniciativa.py verificar <dir>` | Confere os artefatos da iniciativa |
 
-`templates/` é a fonte única dos modelos. Após editar um modelo, execute `sync`. A validação roda em cada push e pull request (`.github/workflows/validate.yml`).
+Em aplicativos de chat sem execução de código, as skills indicam o procedimento manual equivalente.
+
+## Manutenção
+
+Comandos e rotinas em [manutencao.md](manutencao.md).

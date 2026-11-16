@@ -62,6 +62,6 @@ Usar o modelo `assets/07-diagnostico-comportamental.md`.
 - **Tabela de Diagnóstico Comportamental:** Métrica avaliada, elemento/tela afetada, causa raiz e heurística violada.
 - **Matriz de Intervenção de UX:** Solução técnica proposta, microcopy de ajuste e nível de prioridade.
 
-## Passagem de contexto
+## Fechamento
 
-Ao concluir, atualizar `iniciativas/<slug>/contexto.md` com os achados priorizados e a lista de oportunidades encaminhadas para experimentação. Achados que contradizem Certezas ou confirmam/refutam Suposições da Matriz CSD devem ser registrados como revisão do Módulo 1.
+Atualizar apenas a seção "7–8. Pós-entrega" de `contexto.md` com os achados priorizados e as oportunidades encaminhadas para experimentação. Achados que contradizem Certezas ou confirmam/refutam Suposições da Matriz CSD são registrados como revisão do Módulo 1 em `aprovacoes.md`.

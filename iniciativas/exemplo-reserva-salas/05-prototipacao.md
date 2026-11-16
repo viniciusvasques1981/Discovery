@@ -1,7 +1,7 @@
 # Módulo 5 — Prototipação: Reserva de salas (exemplo fictício)
 
 **Entrada:** `contexto.md`, `04-feature-frames.md`
-**Design System:** não fornecido — tokens provisórios. O sistema de membros existe (L10), mas sua biblioteca de componentes não consta nos insumos.
+**Design System:** não fornecido — tokens provisórios. O sistema de membros existe (E010), mas sua biblioteca de componentes não consta nos insumos.
 
 ## Fluxo de Telas
 

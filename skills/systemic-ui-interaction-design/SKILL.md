@@ -10,7 +10,7 @@ Módulo 5 da Esteira de Produto AI-Enhanced.
 | | |
 | :--- | :--- |
 | **Framework** | Agile Prototyping |
-| **Entradas** | `contexto.md`, `04-feature-frames.md` e o Design System da empresa (documentação, tokens ou biblioteca de componentes) |
+| **Entradas** | `contexto.md`, `04-feature-frames.md` e o Design System da empresa (documentação, tokens ou biblioteca de componentes). Não ler outros artefatos |
 | **Saída** | `05-prototipacao.md` em `iniciativas/<slug>/` |
 | **Skill anterior** | `behavioral-modeling-feature-framing` |
 | **Próxima skill** | `technical-handoff-prompt-engineering`; antes dela, opcionalmente, `prototype-usability-testing` (Etapa 5B) |
@@ -67,8 +67,9 @@ Usar o modelo `assets/05-prototipacao.md`.
 - **Guia de Microcopy:** Tabela com rótulos de botões, mensagens de erro contextuais e tratamentos de empty state.
 - **Guia de UI para o Assistente de Código.**
 
-## Passagem de contexto
+## Fechamento
 
-Ao concluir, atualizar `iniciativas/<slug>/contexto.md` com: lista de telas, componentes obrigatórios, lacunas do Design System e o Guia de UI. Esse resumo é a entrada do Módulo 6.
+1. Executar `python3 scripts/iniciativa.py verificar iniciativas/<slug>` e corrigir os erros apontados.
+2. Atualizar apenas a seção "5. Interface" de `contexto.md`, em linhas curtas: telas, lacunas do Design System e a decisão sobre a Etapa 5B.
 
-Antes do handoff, a especificação pode ser testada com usuários pela Etapa 5B, opcional (`prototype-usability-testing`). Se a etapa não for executada, registrar a decisão em `contexto.md`: a usabilidade passa a ser verificada apenas em produção, no Módulo 7.
+Antes do handoff, a especificação pode ser testada com usuários pela Etapa 5B, opcional (`prototype-usability-testing`). Se não for executada, a usabilidade passa a ser verificada apenas em produção, no Módulo 7.

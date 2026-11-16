@@ -10,7 +10,7 @@ Módulos 3 e 4 da Esteira de Produto AI-Enhanced.
 | | |
 | :--- | :--- |
 | **Frameworks** | User Centered Design (UCD), Feature Frame, Lean Inception |
-| **Entradas** | `contexto.md`, `01-discovery.md` e `02-estrategia.md` da iniciativa; `02b-validacao-hipoteses.md`, se a Etapa 2B foi executada |
+| **Entradas** | `contexto.md`, `01-discovery.md` e `02-estrategia.md`; `02b-validacao-hipoteses.md`, se existir. Não ler `00-insumos/` |
 | **Saídas** | `03-modelagem.md` e `04-feature-frames.md` em `iniciativas/<slug>/`; `03b-arvore-oportunidades.md`, se a Etapa 3B for executada |
 | **Skill anterior** | `discovery-product-strategy` |
 | **Próxima skill** | `systemic-ui-interaction-design` |
@@ -18,9 +18,9 @@ Módulos 3 e 4 da Esteira de Produto AI-Enhanced.
 ## Regras de execução
 
 1. Ler `contexto.md` antes de iniciar. Sem dores validadas e Visão de Produto, interromper e solicitar a execução dos Módulos 1 e 2.
-2. Toda dor da Protopersona deve corresponder a uma dor validada no Módulo 1. Atributos não sustentados pelos insumos recebem a marca `[inferência]`.
+2. Toda dor da Protopersona deve corresponder a uma dor validada no Módulo 1. Atributos não sustentados por evidência (E001…) recebem a marca `[inferência]`.
 3. Cada Feature Frame deve referenciar o estágio da Jornada To-Be que atende e o Key Result que influencia. Funcionalidade sem esse vínculo não entra no catálogo.
-4. O campo Out of Scope é obrigatório e não pode ficar vazio.
+4. O campo Out of Scope é obrigatório, não pode ficar vazio e é escrito uma única vez, no bloco do Feature Frame. Não repetir em tabela consolidada nem em `contexto.md`: o handoff recebe esses limites por script.
 5. Feature Frame derivado de hipótese não validada recebe a marca `[não validada]` e Confiança Baixa.
 6. O recorte de MVP só é fechado depois da checagem de viabilidade técnica.
 
@@ -38,7 +38,7 @@ Protopersona é hipótese de perfil, não persona validada por pesquisa. Registr
 
 ### Etapa 3B (opcional) — Árvore de Oportunidades
 
-Indicada quando há mais de uma solução plausível por dor ou quando os stakeholders chegam com soluções prontas. Acrescenta tempo ao ciclo; se não for executada, registrar a decisão em `contexto.md` e derivar as funcionalidades diretamente da Jornada To-Be.
+Indicada quando há mais de uma solução plausível por dor ou quando os stakeholders chegam com soluções prontas. Acrescenta tempo ao ciclo; se não for executada, registrar a decisão em `aprovacoes.md` e derivar as funcionalidades diretamente da Jornada To-Be.
 
 1. **Resultado:** partir de um Key Result do Módulo 2.
 2. **Oportunidades:** listar dores e necessidades do usuário que, resolvidas, movem o Key Result. Vincular cada uma a uma dor do Módulo 1 e a um estágio da jornada; classificar por frequência e severidade.
@@ -67,9 +67,7 @@ Para cada funcionalidade proposta, estruturar a matriz de delimitação:
 
 #### 4. Checagem de Viabilidade Técnica
 
-Antes do recorte de MVP, submeter o catálogo ao Tech Lead (pessoa do time ou agente `handoff-tech-lead`). Para cada Feature Frame: esforço revisado, dependências e restrições (integrações, dados, infraestrutura, conformidade), risco técnico e parecer (Viável / Viável com ressalva / Inviável neste ciclo).
-
-Feature Frame com parecer "Inviável neste ciclo" sai do MVP. Ressalvas são registradas em `contexto.md`. Parecer emitido por agente é preliminar e deve ser confirmado pelo time técnico no Módulo 6.
+Antes do recorte de MVP, submeter o catálogo ao Tech Lead (pessoa do time ou agente `handoff-tech-lead`), que executa a skill `technical-feasibility-check` e preenche a seção correspondente de `04-feature-frames.md`. Feature Frame com parecer "Inviável neste ciclo" sai do MVP.
 
 #### 5. Priorização e Recorte de MVP
 
@@ -92,6 +90,9 @@ Usar os modelos `assets/03-modelagem.md` e `assets/04-feature-frames.md`.
 - **Matriz de priorização:** Funcionalidade, estágio da jornada, Key Result relacionado, valor, confiança, esforço, índice e MVP.
 - **Recorte de MVP:** lista final do que entra e do que fica para ciclos seguintes.
 
-## Passagem de contexto
+Os títulos dos blocos seguem o padrão `### FF-01 — nome`, e as linhas da tabela usam os rótulos do modelo: os scripts de montagem e de verificação leem esse formato.
 
-Ao concluir, atualizar `iniciativas/<slug>/contexto.md` com: Protopersona resumida, estágios da Jornada To-Be, lista de Feature Frames do MVP, ressalvas de viabilidade técnica e a consolidação de todos os limites Out of Scope. Os limites Out of Scope devem ser transcritos sem alteração até o Módulo 6.
+## Fechamento
+
+1. Executar `python3 scripts/iniciativa.py verificar iniciativas/<slug>` e corrigir os erros apontados.
+2. Atualizar apenas a seção "3–4. Usuário e escopo" de `contexto.md`, em linhas curtas: protopersona, estágios da jornada, Feature Frames do MVP e o que ficou fora. Não copiar Out of Scope.

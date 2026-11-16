@@ -1,22 +1,30 @@
 # Módulo 6 — Handoff Técnico: Reserva de salas (exemplo fictício)
 
-**Entrada:** `contexto.md`, `04-feature-frames.md`, `05-prototipacao.md`. A Etapa 5B não foi executada.
+**Entrada:** `contexto.md`, `02-estrategia.md`, `04-feature-frames.md`, `05-prototipacao.md`. A Etapa 5B não foi executada.
+
+> Os blocos entre marcadores `montar:` são preenchidos por `iniciativa.py montar <dir>`. Não escreva dentro deles.
 
 ## Backlog Técnico
 
 ### ISSUE FF-01 — Consulta de disponibilidade de salas
 
-**Por quê:** O membro precisa confiar que a sala reservada estará disponível quando chegar. Contribui para KR2 (proporção de reservas por autoatendimento).
+<!-- montar:por-que -->
+**Por quê:** O membro precisa confiar que a sala reservada estará disponível quando chegar. Contribui para KR2 (Proporção das reservas feitas por autoatendimento).
+<!-- /montar:por-que -->
 
+<!-- montar:escopo -->
 **Escopo:** Grade com as salas da unidade selecionada, por dia e faixa de horário, indicando livre ou ocupado. Abre no dia corrente.
+<!-- /montar:escopo -->
 
 **Telas:** T-01
 
+<!-- montar:out-of-scope -->
 **Out of Scope** (transcrito do Feature Frame):
 
 - Não exibe quem reservou cada horário.
 - Não exibe disponibilidade de mais de uma unidade na mesma tela.
 - Não sincroniza com agendas externas.
+<!-- /montar:out-of-scope -->
 
 **Critérios de aceite:**
 
@@ -50,12 +58,17 @@ Funcionalidade: Consulta de disponibilidade de salas
 
 ### ISSUE FF-02 — Reserva por autoatendimento com bloqueio de conflito
 
-**Por quê:** O membro precisa confiar que a sala reservada estará disponível quando chegar. Contribui para KR1 (zero conflitos) e KR2 (proporção de reservas por autoatendimento).
+<!-- montar:por-que -->
+**Por quê:** O membro precisa confiar que a sala reservada estará disponível quando chegar. Contribui para KR1 (Reduzir os conflitos de reserva registrados por mês), KR2 (Proporção das reservas feitas por autoatendimento).
+<!-- /montar:por-que -->
 
+<!-- montar:escopo -->
 **Escopo:** O membro confirma sala, data, início e fim. O sistema grava a reserva somente se o intervalo estiver livre; se outro membro reservou antes, informa o conflito e mantém a grade atualizada.
+<!-- /montar:escopo -->
 
 **Telas:** T-02, T-03
 
+<!-- montar:out-of-scope -->
 **Out of Scope** (transcrito do Feature Frame):
 
 - Não desconta nem verifica créditos de horas do plano.
@@ -63,6 +76,7 @@ Funcionalidade: Consulta de disponibilidade de salas
 - Não permite reservar em nome de outro membro.
 - Não cria reservas recorrentes.
 - Não libera fechadura de sala.
+<!-- /montar:out-of-scope -->
 
 **Critérios de aceite:**
 
@@ -109,17 +123,23 @@ Funcionalidade: Reserva por autoatendimento
 
 ### ISSUE FF-03 — Minhas reservas e cancelamento
 
-**Por quê:** O membro precisa confiar que a sala reservada estará disponível quando chegar. Contribui para KR1 (zero conflitos), ao manter a disponibilidade fiel ao uso real.
+<!-- montar:por-que -->
+**Por quê:** O membro precisa confiar que a sala reservada estará disponível quando chegar. Contribui para KR1 (Reduzir os conflitos de reserva registrados por mês).
+<!-- /montar:por-que -->
 
+<!-- montar:escopo -->
 **Escopo:** Lista das reservas futuras do membro, com opção de cancelar. O horário cancelado volta a ficar livre na grade.
+<!-- /montar:escopo -->
 
 **Telas:** T-04
 
+<!-- montar:out-of-scope -->
 **Out of Scope** (transcrito do Feature Frame):
 
 - Não aplica antecedência mínima nem penalidade de cancelamento.
 - Não permite editar a reserva; alterar exige cancelar e reservar de novo.
 - Não exibe reservas passadas.
+<!-- /montar:out-of-scope -->
 
 **Critérios de aceite:**
 
@@ -158,7 +178,7 @@ Funcionalidade: Minhas reservas e cancelamento
 
 ## Especificação de Arquitetura
 
-Os insumos informam apenas a stack (L10). Todos os contratos abaixo são proposta.
+Os insumos informam apenas a stack (E010). Todos os contratos abaixo são proposta.
 
 ### APIs e Endpoints
 
@@ -188,19 +208,18 @@ Os insumos informam apenas a stack (L10). Todos os contratos abaixo são propost
 
 ### Infraestrutura e Integrações
 
-- Reuso da autenticação existente por e-mail e senha (L10).
+- Reuso da autenticação existente por e-mail e senha (E010).
 - Carga inicial: reservas futuras da planilha precisam ser importadas antes do lançamento; durante a transição, a recepção registra no sistema com `canal = recepcao`. `[a validar com o time técnico]`
-- Sem integração com fechaduras (L17), agenda externa (L16) ou pagamento (L14).
+- Sem integração com fechaduras (E017), agenda externa (E016) ou pagamento (E014).
 
 ## System Prompt para Coding Assistant
 
 ```text
 # Contexto do produto
-Módulo de reserva de salas do sistema de membros da Nimbo Coworking.
-Por quê: o membro precisa confiar que a sala reservada estará disponível quando chegar.
-Visão: para membros da Nimbo Coworking, cujo problema é não saber se há sala livre e perder
-salas já reservadas, a Reserva de Salas é um módulo de autoatendimento do sistema de membros
-que mostra a disponibilidade das 14 salas e garante que cada horário tenha uma única reserva.
+# >>> montar:contexto-produto
+Por quê: O membro precisa confiar que a sala reservada estará disponível quando chegar.
+Visão: Para membros da Nimbo Coworking, cujo problema é não saber se há sala livre e perder salas já reservadas, a Reserva de Salas é um módulo de autoatendimento do sistema de membros que mostra a disponibilidade das 14 salas e garante que cada horário tenha uma única reserva.
+# <<< montar:contexto-produto
 
 # Stack e bibliotecas permitidas
 Frontend React; API Node; banco Postgres. Usar as bibliotecas já presentes no projeto.
@@ -219,12 +238,22 @@ teclado. Botão "Confirmar reserva" desabilitado e em Loading após o primeiro c
 4. A consulta de disponibilidade não devolve a identidade de quem reservou.
 
 # Limites de escopo — não implementar
-FF-01: Não exibe quem reservou cada horário. Não exibe disponibilidade de mais de uma unidade
-na mesma tela. Não sincroniza com agendas externas.
-FF-02: Não desconta nem verifica créditos de horas do plano. Não cobra excedente. Não permite
-reservar em nome de outro membro. Não cria reservas recorrentes. Não libera fechadura de sala.
-FF-03: Não aplica antecedência mínima nem penalidade de cancelamento. Não permite editar a
-reserva; alterar exige cancelar e reservar de novo. Não exibe reservas passadas.
+# >>> montar:limites
+FF-01 — Consulta de disponibilidade:
+- Não exibe quem reservou cada horário.
+- Não exibe disponibilidade de mais de uma unidade na mesma tela.
+- Não sincroniza com agendas externas.
+FF-02 — Reserva por autoatendimento com bloqueio de conflito:
+- Não desconta nem verifica créditos de horas do plano.
+- Não cobra excedente.
+- Não permite reservar em nome de outro membro.
+- Não cria reservas recorrentes.
+- Não libera fechadura de sala.
+FF-03 — Minhas reservas e cancelamento:
+- Não aplica antecedência mínima nem penalidade de cancelamento.
+- Não permite editar a reserva; alterar exige cancelar e reservar de novo.
+- Não exibe reservas passadas.
+# <<< montar:limites
 
 # Definição de pronto
 Os cenários BDD das issues FF-01, FF-02 e FF-03 devem passar.
@@ -245,9 +274,9 @@ Os cenários BDD das issues FF-01, FF-02 e FF-03 devem passar.
 
 | Key Result | Linha de base atual | Fonte | Situação |
 | :--- | :--- | :--- | :--- |
-| KR1 | 41 conflitos em outubro/2026 | Planilha de reservas (L03) | Coletada — um único mês |
-| KR2 | 0% | Processo atual (L02) | Coletada |
-| KR3 | Inexistente | L08 | A coletar: medição manual começa no lançamento |
+| KR1 | 41 conflitos em outubro/2026 | Planilha de reservas (E003) | Coletada — um único mês |
+| KR2 | 0% | Processo atual (E002) | Coletada |
+| KR3 | Inexistente | E008 | A coletar: medição manual começa no lançamento |
 
 O KR3 não tem evento no sistema neste ciclo porque FF-05 ficou fora do MVP. A medição é manual. A propriedade "antecedência em horas" permite testar a hipótese H4 sem custo adicional.
 
@@ -255,7 +284,7 @@ O KR3 não tem evento no sistema neste ciclo porque FF-05 ficou fora do MVP. A m
 
 | Dado pessoal | Finalidade | Onde é armazenado | Quem acessa | Retenção | Situação |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Nome, e-mail e telefone do membro | Identificar o titular da reserva; já constam do cadastro (L18) | Banco do sistema de membros | Recepção e o próprio membro | Não informada | `[a validar com o responsável por privacidade]` — responsável não identificado (D3) |
+| Nome, e-mail e telefone do membro | Identificar o titular da reserva; já constam do cadastro (E018) | Banco do sistema de membros | Recepção e o próprio membro | Não informada | `[a validar com o responsável por privacidade]` — responsável não identificado (D3) |
 | Histórico de reservas por membro | Operação das salas | Banco do sistema de membros | Recepção e o próprio membro | Não informada | `[a validar com o responsável por privacidade]` |
 
 - A consulta de disponibilidade não expõe a identidade de quem reservou (Out of Scope de FF-01).
@@ -268,7 +297,7 @@ O KR3 não tem evento no sistema neste ciclo porque FF-05 ficou fora do MVP. A m
 | :--- | :--- | :--- |
 | Todo Feature Frame do MVP tem uma issue | Conforme | FF-01, FF-02, FF-03 |
 | Toda issue tem caminho feliz, exceção e borda | Conforme | — |
-| Out of Scope idêntico em Feature Frame, issue e System Prompt | Conforme | — |
+| Blocos derivados montados por script (`iniciativa.py montar`) | Conforme | Por quê, Escopo, Out of Scope e limites do System Prompt |
 | Por quê e Key Result presentes em cada issue | Conforme | — |
 | Todo Key Result tem evento no plano de instrumentação | Conforme com ressalva | KR3 medido manualmente, fora do sistema |
 | Todo dado pessoal tem finalidade e responsável | Pendente | Responsável por privacidade não identificado (D3) |

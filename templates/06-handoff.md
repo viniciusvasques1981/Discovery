@@ -2,19 +2,22 @@
 
 **Entrada:** `contexto.md`, `04-feature-frames.md`, `05-prototipacao.md`
 
+> Os blocos entre marcadores `montar:` são preenchidos por `iniciativa.py montar <dir>` a partir dos Feature Frames e da estratégia. Não escreva dentro deles.
+
 ## Backlog Técnico
 
 ### ISSUE FF-01 — [título]
 
-**Por quê:** [propósito da iniciativa] — contribui para [KR_].
+<!-- montar:por-que -->
+<!-- /montar:por-que -->
 
-**Escopo:** [solução do Feature Frame]
+<!-- montar:escopo -->
+<!-- /montar:escopo -->
 
 **Telas:** T-_
 
-**Out of Scope** (transcrito do Feature Frame):
-
-- Não [limite].
+<!-- montar:out-of-scope -->
+<!-- /montar:out-of-scope -->
 
 **Critérios de aceite:**
 
@@ -67,7 +70,8 @@ Funcionalidade: [nome]
 
 ```text
 # Contexto do produto
-[Por quê e Visão de Produto]
+# >>> montar:contexto-produto
+# <<< montar:contexto-produto
 
 # Stack e bibliotecas permitidas
 [lista]. Não adicionar dependências fora desta lista sem aprovação.
@@ -79,7 +83,8 @@ Funcionalidade: [nome]
 [lista]
 
 # Limites de escopo — não implementar
-[Out of Scope consolidado, transcrito literalmente]
+# >>> montar:limites
+# <<< montar:limites
 
 # Definição de pronto
 Os cenários BDD de cada issue devem passar.
@@ -115,7 +120,7 @@ Eventos do plano de instrumentação não devem carregar dados pessoais em propr
 | :--- | :--- | :--- |
 | Todo Feature Frame do MVP tem uma issue | | |
 | Toda issue tem caminho feliz, exceção e borda | | |
-| Out of Scope idêntico em Feature Frame, issue e System Prompt | | |
+| Blocos derivados montados por script (`iniciativa.py montar`) | | |
 | Por quê e Key Result presentes em cada issue | | |
 | Todo Key Result tem evento no plano de instrumentação | | |
 | Todo dado pessoal tem finalidade e responsável | | |

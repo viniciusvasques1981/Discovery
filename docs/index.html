@@ -220,7 +220,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
         <span class="rl">Do material bruto da imersão ao handoff técnico</span>
       </h1>
       <p class="sub">Um conjunto de agentes e skills de IA que conduz uma iniciativa de produto em módulos encadeados. Cada módulo recebe o resumo do anterior, para que o propósito definido com o sponsor chegue intacto aos critérios de aceite e ao assistente de código.</p>
-      <p class="proof"><span><b>13</b> skills</span><span><b>6</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
+      <p class="proof"><span><b>14</b> skills</span><span><b>6</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
       <div class="btns">
         <a class="btn primary" href="https://github.com/viniciusvasques1981/Discovery" target="_blank" rel="noopener">Ver o repositório</a>
         <a class="btn" href="#uso">Como usar</a>
@@ -253,15 +253,15 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
       <div class="features">
         <article class="card">
           <p class="ft">Regra de Ouro</p>
-          <p>Nenhum módulo começa sem ler <code>contexto.md</code>, o resumo acumulado da iniciativa. Todo módulo termina atualizando esse arquivo.</p>
+          <p>Nenhum módulo começa sem ler <code>contexto.md</code>, o índice de decisões da iniciativa. Todo módulo termina atualizando a própria seção desse arquivo.</p>
         </article>
         <article class="card">
           <p class="ft">Out of Scope imutável</p>
-          <p>Cada funcionalidade declara o que não faz. Esses limites são copiados sem alteração do Feature Frame até a issue e o prompt do assistente de código.</p>
+          <p>Cada funcionalidade declara o que não faz. Esses limites são escritos uma vez, no Feature Frame, e um script os copia para a issue e para o prompt do assistente de código.</p>
         </article>
         <article class="card">
           <p class="ft">Fato separado de suposição</p>
-          <p>Todo item cita a origem no material bruto. O que não tem origem recebe a marca <code>[inferência]</code>, e um agente revisor independente confere antes da aprovação humana.</p>
+          <p>O material bruto vira uma base de evidências com referência de linha. Todo item cita a evidência que o sustenta; o que vai além recebe a marca <code>[inferência]</code>.</p>
         </article>
       </div>
     </div>
@@ -320,8 +320,8 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
       <ol class="journey">
         <li>
           <div class="stop">
-            <div><h3><small>1</small>Discovery</h3><p>Organiza transcrições e documentos em Certezas, Suposições e Dúvidas. Lista as dores com evidência e identifica dados pessoais envolvidos.</p></div>
-            <div class="chips"><span class="chip dot">Matriz CSD</span><span class="chip">01-discovery.md</span></div>
+            <div><h3><small>1</small>Discovery</h3><p>Lê o material bruto uma única vez e extrai a base de evidências. A partir dela, organiza Certezas, Suposições e Dúvidas, lista as dores e identifica dados pessoais envolvidos.</p></div>
+            <div class="chips"><span class="chip dot">Evidências e Matriz CSD</span><span class="chip">evidencias.md</span><span class="chip">01-discovery.md</span></div>
             <p class="who">Agente <code>discovery-strategist</code> · aprovação do sponsor</p>
           </div>
         </li>
@@ -401,10 +401,10 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
         <h3 style="font-weight:500;font-size:1.25rem">Como cada módulo se encerra</h3>
       </div>
       <ol class="close">
-        <li><b>Artefato</b>O agente do módulo grava o arquivo numerado e atualiza o contexto.</li>
-        <li><b>Revisão independente</b>O <code>artifact-reviewer</code> confronta o artefato com o material bruto.</li>
+        <li><b>Artefato</b>O agente do módulo grava o arquivo numerado e atualiza a própria seção do contexto.</li>
+        <li><b>Verificação por script</b>Campos, cálculos, cobertura e vínculos são conferidos sem uso do modelo.</li>
+        <li><b>Revisão independente</b>Ao fim dos módulos 2, 4, 6 e 8, o <code>artifact-reviewer</code> confere se cada afirmação é sustentada pela evidência citada.</li>
         <li><b>Aprovação humana</b>Uma pessoa aprova ou devolve. Nenhum agente aprova em nome dela.</li>
-        <li><b>Próximo módulo</b>Começa pela leitura do contexto atualizado.</li>
       </ol>
     </div>
   </section>
@@ -529,13 +529,13 @@ segundo o Clarity.</pre></div>
         <li>
           <h3><small>Passo 4</small>Valide módulo a módulo</h3>
           <div>
-            <p>Ao fim de cada módulo você recebe o artefato, o parecer do revisor independente e os pontos em aberto. Aprove ou devolva antes de seguir. Entrevistas, testes e dados de uso são sempre informados por você; os agentes planejam e registram, sem simular respostas.</p>
+            <p>Ao fim de cada módulo você recebe um resumo, o resultado da verificação por script e os pontos em aberto; ao fim de cada bloco, também o parecer do revisor independente. Aprove ou devolva antes de seguir. Entrevistas, testes e dados de uso são sempre informados por você; os agentes planejam e registram, sem simular respostas.</p>
           </div>
         </li>
         <li>
           <h3><small>Passo 5</small>Leve o handoff ao time</h3>
           <div>
-            <p>O script abaixo lê o <code>06-handoff.md</code> e cria uma issue por funcionalidade no GitHub. Sem <code>--criar</code>, ele apenas mostra o que seria criado.</p>
+            <p>No handoff, o agente escreve cenários e contratos; um script preenche Por quê, Escopo e Out of Scope a partir dos Feature Frames. O comando abaixo lê o <code>06-handoff.md</code> e cria uma issue por funcionalidade no GitHub. Sem <code>--criar</code>, ele apenas mostra o que seria criado.</p>
             <div class="code"><button class="cp" type="button">Copiar</button><pre>python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo dono/repositorio
 python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo dono/repositorio --criar</pre></div>
           </div>
@@ -558,6 +558,7 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
             <li>discovery-product-strategy<span>Módulos 1 e 2</span></li>
             <li>hypothesis-validation-research<span>Etapa 2B</span></li>
             <li>behavioral-modeling-feature-framing<span>Módulos 3 e 4, etapa 3B</span></li>
+            <li>technical-feasibility-check<span>Viabilidade no Módulo 4</span></li>
             <li>systemic-ui-interaction-design<span>Módulo 5</span></li>
             <li>prototype-usability-testing<span>Etapa 5B</span></li>
             <li>technical-handoff-prompt-engineering<span>Módulo 6</span></li>
@@ -568,7 +569,7 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
         <div>
           <h3>Skills transversais</h3>
           <ul>
-            <li>esteira-orchestration<span>Trilha, delegação e aprovações</span></li>
+            <li>esteira-orchestration<span>Trilha, delegação, verificação e aprovações</span></li>
             <li>pocket-feature-frame<span>Trilha pocket</span></li>
             <li>artifact-evidence-review<span>Método da revisão independente</span></li>
             <li>get-more-perspectives<span>Painel de 3 a 5 pontos de vista</span></li>

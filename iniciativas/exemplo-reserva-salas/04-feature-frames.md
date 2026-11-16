@@ -110,7 +110,7 @@
 | **Dor atendida** | Nenhuma dor validada; deriva de S2 |
 | **Hipótese de origem e situação** | H3 — não validada `[não validada]` |
 | **Contexto** | Início do horário reservado. |
-| **Problema** | Não há registro de não comparecimento (L08). |
+| **Problema** | Não há registro de não comparecimento (E008). |
 | **Solução** | A recepção marca no sistema se o membro compareceu. |
 | **MVP** | Não |
 | **Valor (1–5)** | 3 |
@@ -133,7 +133,7 @@
 | FF-02 | 5 | 8 | Bloqueio de conflito precisa ser garantido no banco, não apenas na interface; carga inicial das reservas da planilha | Médio | Viável com ressalva |
 | FF-03 | 2 | 2 | Depende de D1; implementado sem regra de antecedência | Baixo | Viável |
 | FF-04 | 8 | 8 | Migração dos saldos da planilha; regras de plano não documentadas | Alto | Viável com ressalva |
-| FF-05 | 5 | 5 | Sem integração com fechaduras (L17); registro manual | Médio | Viável |
+| FF-05 | 5 | 5 | Sem integração com fechaduras (E017); registro manual | Médio | Viável |
 
 **Responsável pela checagem:** agente `handoff-tech-lead` — 04/11/2026. Parecer preliminar: o esquema atual do banco não foi fornecido. `[a validar com o time técnico]`
 
@@ -155,12 +155,4 @@ FF-02 tem índice menor que FF-03, mas permanece no MVP: sem ele a jornada não 
 
 - **Entra no MVP:** FF-01, FF-02, FF-03.
 - **Ciclos seguintes:** FF-04, FF-05.
-- **Candidatos fora do ciclo:** integração com Google Agenda (L15, sem decisão — D5); cobrança automática de excedente (L13, bloqueada por L14).
-
-## Out of Scope consolidado
-
-| Feature Frame | Limites |
-| :--- | :--- |
-| FF-01 | Não exibe quem reservou cada horário. Não exibe disponibilidade de mais de uma unidade na mesma tela. Não sincroniza com agendas externas. |
-| FF-02 | Não desconta nem verifica créditos de horas do plano. Não cobra excedente. Não permite reservar em nome de outro membro. Não cria reservas recorrentes. Não libera fechadura de sala. |
-| FF-03 | Não aplica antecedência mínima nem penalidade de cancelamento. Não permite editar a reserva; alterar exige cancelar e reservar de novo. Não exibe reservas passadas. |
+- **Candidatos fora do ciclo:** integração com Google Agenda (E015, sem decisão — D5); cobrança automática de excedente (E013, bloqueada por E014).

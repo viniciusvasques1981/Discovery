@@ -4,9 +4,9 @@
 
 ## Alinhamento Estratégico (Golden Circle)
 
-- **Por quê (Propósito):** O membro precisa confiar que a sala reservada estará disponível quando chegar (P1, L04, L05).
+- **Por quê (Propósito):** O membro precisa confiar que a sala reservada estará disponível quando chegar (P1, E004, E005).
 - **Como (Diferencial):** Uma única fonte de disponibilidade, consultada e alterada pelo próprio membro, com bloqueio de conflito no momento da reserva `[inferência]` — decorre de P1, P2 e S4.
-- **O quê (Entrega):** Reserva de salas por autoatendimento dentro do sistema web de membros existente (L10).
+- **O quê (Entrega):** Reserva de salas por autoatendimento dentro do sistema web de membros existente (E010).
 
 ## Declaração de Visão de Produto
 
@@ -29,8 +29,8 @@ Situação: nenhuma hipótese foi validada. A Etapa 2B não foi executada (ver `
 
 | Key Result | Tipologia de Medição | Linha de Base | Meta | Janela |
 | :--- | :--- | :--- | :--- | :--- |
-| KR1 — Reduzir os conflitos de reserva registrados por mês | Evolutivo | 41 em outubro/2026 (L03) | 0 (L04) | 1º mês completo após o lançamento |
-| KR2 — Proporção das reservas feitas por autoatendimento | Razão | 0%: todas passam pela recepção (L02) | 70% (L09) | 2º mês após o lançamento |
-| KR3 — Estabelecer a medição da taxa de não comparecimento | Instrumentação | Inexistente (L08) | Medição ativa com 4 semanas de dados | Até o fim do 1º mês após o lançamento |
+| KR1 — Reduzir os conflitos de reserva registrados por mês | Evolutivo | 41 em outubro/2026 (E003) | 0 (E004) | 1º mês completo após o lançamento |
+| KR2 — Proporção das reservas feitas por autoatendimento | Razão | 0%: todas passam pela recepção (E002) | 70% (E009) | 2º mês após o lançamento |
+| KR3 — Estabelecer a medição da taxa de não comparecimento | Instrumentação | Inexistente (E008) | Medição ativa com 4 semanas de dados | Até o fim do 1º mês após o lançamento |
 
 A linha de base do KR1 refere-se a um único mês; a variação entre meses é desconhecida. O KR3 é de Instrumentação porque não há registro que permita definir meta para o não comparecimento.

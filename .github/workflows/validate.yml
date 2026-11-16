@@ -16,3 +16,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/esteira.py validate
+      - run: python3 scripts/iniciativa.py verificar iniciativas/exemplo-reserva-salas

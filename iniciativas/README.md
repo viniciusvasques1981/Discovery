@@ -8,7 +8,7 @@ Ajustes pequenos não abrem iniciativa: usam a skill `pocket-feature-frame` e ge
 
 Para abrir uma iniciativa:
 
-1. Criar `iniciativas/<slug>/` e copiar [`templates/contexto.md`](../templates/contexto.md) para dentro dela.
+1. Criar `iniciativas/<slug>/` e copiar [`templates/contexto.md`](../templates/contexto.md) e [`templates/aprovacoes.md`](../templates/aprovacoes.md) para dentro dela.
 2. Colocar o material bruto em `iniciativas/<slug>/00-insumos/`.
 3. Acionar a skill `esteira-orchestration`, que conduz a iniciativa módulo a módulo, ou diretamente a skill `discovery-product-strategy`.
 

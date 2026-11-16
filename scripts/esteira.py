@@ -2,13 +2,18 @@
 """Manutenção do repositório da Esteira de Produto AI-Enhanced.
 
 Uso:
-    python3 scripts/esteira.py sync       copia templates/ para skills/<skill>/assets/
-    python3 scripts/esteira.py validate   valida frontmatter, referências e sincronização
-    python3 scripts/esteira.py package    gera dist/<skill>.zip para upload em Gemini ou Claude
+    python3 scripts/esteira.py sync                        gera tabelas e copia modelos e scripts para as skills
+    python3 scripts/esteira.py validate                    valida registro, frontmatter, sincronização e links
+    python3 scripts/esteira.py package                     gera dist/<skill>.zip para upload em Gemini ou Claude
+    python3 scripts/esteira.py install <plataforma> <dir>  copia skills e agentes para um projeto
+                                                           plataformas: claude, gemini, copilot, agents, all
+
+A fonte única é esteira.json (módulos, skills, agentes, modelos de artefato, scripts e nível de modelo).
 """
 from __future__ import annotations
 
 import filecmp
+import json
 import re
 import shutil
 import sys
@@ -19,35 +24,72 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 AGENTS = ROOT / "agents"
 TEMPLATES = ROOT / "templates"
+SCRIPTS = ROOT / "scripts"
 DIST = ROOT / "dist"
 
-# Fonte única: templates/. Cada skill recebe uma cópia dos modelos que utiliza.
-SKILL_TEMPLATES = {
-    "discovery-product-strategy": ["01-discovery.md", "02-estrategia.md", "contexto.md"],
-    "hypothesis-validation-research": ["02b-validacao-hipoteses.md", "contexto.md"],
-    "behavioral-modeling-feature-framing": [
-        "03-modelagem.md", "03b-arvore-oportunidades.md", "04-feature-frames.md", "contexto.md",
-    ],
-    "systemic-ui-interaction-design": ["05-prototipacao.md", "contexto.md"],
-    "prototype-usability-testing": ["05b-teste-usabilidade.md", "contexto.md"],
-    "technical-handoff-prompt-engineering": ["04-feature-frames.md", "06-handoff.md", "contexto.md"],
-    "behavioral-analytics-ux-fixes": ["07-diagnostico-comportamental.md", "contexto.md"],
-    "behavioral-experimentation-cro": ["08-experimentos.md", "contexto.md"],
-    "artifact-evidence-review": ["revisoes.md", "contexto.md"],
-    "esteira-orchestration": ["contexto.md"],
-    "pocket-feature-frame": ["pocket.md"],
-    "match-my-writing-style": ["voice-card.md"],
-    "get-more-perspectives": [],
-}
-
-SKILL_PREFIXES = (
-    "discovery-", "behavioral-", "systemic-", "technical-", "get-more", "match-my",
-    "hypothesis-", "prototype-", "artifact-evidence", "esteira-", "pocket-",
-)
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+REGION_RE = re.compile(r"(<!-- gerado:([a-z-]+) -->\n)(.*?)(<!-- /gerado:\2 -->)", re.S)
 AGENT_SUFFIXES = ("-strategist", "-modeler", "-designer", "-lead", "-analyst", "-orchestrator", "-reviewer")
 
-NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+# Arquivos que contêm tabelas geradas a partir de esteira.json
+GENERATED_FILES = ["AGENTS.md", "README.md", "docs/mapa-da-esteira.md", "skills/esteira-orchestration/SKILL.md"]
 
+
+def registry() -> dict:
+    return json.loads((ROOT / "esteira.json").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- tabelas geradas
+
+def _label(m: dict) -> str:
+    return f"{m['id']} — {m['nome']}" + (" (opcional)" if m["opcional"] else "")
+
+
+def _names(items: list[str], kind: str, prefix: str | None) -> str:
+    if not items:
+        return "—"
+    if prefix is None:
+        return ", ".join(f"`{i}`" for i in items)
+    path = (lambda i: f"{prefix}skills/{i}/SKILL.md") if kind == "skill" else (lambda i: f"{prefix}agents/{i}.md")
+    return ", ".join(f"[`{i}`]({path(i)})" for i in items)
+
+
+def _files(items: list[str]) -> str:
+    return ", ".join(f"`{i}`" for i in items) if items else "—"
+
+
+def _table(header: list[str], rows: list[list[str]]) -> str:
+    out = ["| " + " | ".join(header) + " |", "| " + " | ".join(":---" for _ in header) + " |"]
+    out += ["| " + " | ".join(r) + " |" for r in rows]
+    return "\n".join(out) + "\n"
+
+
+def render(view: str, reg: dict) -> str:
+    mods, trans = reg["modulos"], reg["transversais"]
+    if view == "modulos-agents":
+        rows = [[_label(m), _names(m["skills"], "skill", None), _names(m["agentes"], "agent", None), _files(m["artefatos"])] for m in mods]
+        rows += [[t["nome"], _names(t["skills"], "skill", None), _names(t["agentes"], "agent", None), _files(t["artefatos"])] for t in trans]
+        return _table(["Módulo / Etapa", "Skill", "Agente", "Artefato"], rows)
+    if view in ("modulos-readme", "modulos-mapa"):
+        prefix = "" if view == "modulos-readme" else "../"
+        rows = [[_label(m), m["framework"], m["entrega"], _names(m["skills"], "skill", prefix), _names(m["agentes"], "agent", prefix), _files(m["artefatos"])] for m in mods]
+        return _table(["Módulo / Etapa", "Framework", "Entrega principal", "Skill", "Agente", "Artefato"], rows)
+    if view in ("transversais-readme", "transversais-mapa"):
+        prefix = "" if view == "transversais-readme" else "../"
+        rows = [[t["nome"], t["tipo"], t["funcao"], _names(t["skills"], "skill", prefix), _names(t["agentes"], "agent", prefix)] for t in trans]
+        return _table(["Componente", "Tipo", "Função", "Skill", "Agente"], rows)
+    if view == "delegacao":
+        rows = [[_label(m), _names(m["agentes"], "agent", None), _names(m["skills"], "skill", None), _files(m["artefatos"]),
+                 "Sim" if m["revisao"] else "—", m["aprovador"]] for m in mods]
+        return _table(["Módulo / Etapa", "Agente", "Skill", "Artefato", "Revisão independente", "Aprovador padrão"], rows)
+    raise KeyError(view)
+
+
+def regenerate(text: str, reg: dict) -> str:
+    return REGION_RE.sub(lambda m: m.group(1) + render(m.group(2), reg) + m.group(4), text)
+
+
+# ---------------------------------------------------------------- utilidades
 
 def frontmatter(path: Path) -> dict[str, str]:
     """Lê o frontmatter YAML simples (chave: valor em uma linha)."""
@@ -68,21 +110,45 @@ def frontmatter(path: Path) -> dict[str, str]:
     return data
 
 
+def _mirror(skill: str, sub: str, source: Path, names: list[str]) -> None:
+    target = SKILLS / skill / sub
+    if target.exists():
+        shutil.rmtree(target)
+    if not names:
+        return
+    target.mkdir(parents=True)
+    for name in names:
+        shutil.copyfile(source / name, target / name)
+
+
+def _mirror_ok(skill: str, sub: str, source: Path, names: list[str]) -> bool:
+    target = SKILLS / skill / sub
+    existing = {p.name for p in target.iterdir() if p.is_file()} if target.exists() else set()
+    if existing != set(names):
+        return False
+    return all(filecmp.cmp(source / n, target / n, shallow=False) for n in names)
+
+
+# ---------------------------------------------------------------- comandos
+
 def sync() -> int:
-    for skill, names in SKILL_TEMPLATES.items():
-        assets = SKILLS / skill / "assets"
-        if assets.exists():
-            shutil.rmtree(assets)
-        if not names:
-            continue
-        assets.mkdir(parents=True)
-        for name in names:
-            shutil.copyfile(TEMPLATES / name, assets / name)
-        print(f"sync  {skill}: {', '.join(names)}")
+    reg = registry()
+    for skill, cfg in reg["skills"].items():
+        _mirror(skill, "assets", TEMPLATES, cfg["assets"])
+        _mirror(skill, "scripts", SCRIPTS, cfg["scripts"])
+    for rel in GENERATED_FILES:
+        path = ROOT / rel
+        old = path.read_text(encoding="utf-8")
+        new = regenerate(old, reg)
+        if new != old:
+            path.write_text(new, encoding="utf-8")
+            print(f"gerado  {rel}")
+    print(f"sync    {len(reg['skills'])} skills (modelos e scripts) e {len(GENERATED_FILES)} arquivos com tabelas")
     return 0
 
 
 def validate() -> int:
+    reg = registry()
     errors: list[str] = []
 
     skill_dirs = sorted(p for p in SKILLS.iterdir() if p.is_dir())
@@ -90,14 +156,33 @@ def validate() -> int:
     agent_files = sorted(AGENTS.glob("*.md"))
     agent_names = {p.stem for p in agent_files}
 
+    # registro x arquivos
+    used_skills = {s for g in reg["modulos"] + reg["transversais"] for s in g["skills"]}
+    used_agents = {a for g in reg["modulos"] + reg["transversais"] for a in g["agentes"]}
+    for name in sorted(skill_names - set(reg["skills"])):
+        errors.append(f"skills/{name}: pasta sem entrada em esteira.json > skills")
+    for name in sorted(set(reg["skills"]) - skill_names):
+        errors.append(f"esteira.json: skill '{name}' sem pasta em skills/")
+    for name in sorted(skill_names - used_skills):
+        errors.append(f"skills/{name}: skill não referenciada em modulos nem em transversais")
+    for name in sorted(used_skills - skill_names):
+        errors.append(f"esteira.json: skill '{name}' referenciada e inexistente")
+    for name in sorted(agent_names - used_agents):
+        errors.append(f"agents/{name}.md: agente órfão, não referenciado em esteira.json (remova o arquivo ou registre-o)")
+    for name in sorted(used_agents - agent_names):
+        errors.append(f"esteira.json: agente '{name}' referenciado e inexistente")
+    for name in sorted(set(reg["modelos"]["papeis"]) ^ agent_names):
+        errors.append(f"esteira.json > modelos.papeis: divergência com agents/ em '{name}'")
+
+    # skills
+    first_segments = {n.split("-")[0] + "-" for n in skill_names}
     for folder in skill_dirs:
         skill_md = folder / "SKILL.md"
         if not skill_md.exists():
             errors.append(f"{folder.name}: SKILL.md ausente")
             continue
         meta = frontmatter(skill_md)
-        name = meta.get("name", "")
-        desc = meta.get("description", "")
+        name, desc = meta.get("name", ""), meta.get("description", "")
         if name != folder.name:
             errors.append(f"{folder.name}: name '{name}' difere do nome da pasta")
         if not NAME_RE.match(name) or len(name) > 64:
@@ -106,46 +191,58 @@ def validate() -> int:
             errors.append(f"{folder.name}: description ausente")
         elif len(desc) > 1024:
             errors.append(f"{folder.name}: description com {len(desc)} caracteres (máx. 1024)")
-        if folder.name not in SKILL_TEMPLATES:
-            errors.append(f"{folder.name}: skill sem entrada em SKILL_TEMPLATES")
-
         body = skill_md.read_text(encoding="utf-8")
-        for ref in re.findall(r"`assets/([^`]+)`", body):
-            if not (folder / "assets" / ref).exists():
-                errors.append(f"{folder.name}: referência a assets/{ref} inexistente")
-        for ref in re.findall(r"`([a-z0-9-]+)`", body):
-            if ref.count("-") >= 2 and ref not in skill_names | agent_names and ref.startswith(SKILL_PREFIXES):
-                errors.append(f"{folder.name}: referência a skill inexistente '{ref}'")
+        for sub in ("assets", "scripts"):
+            for ref in re.findall(rf"`{sub}/([^`\s]+)", body):
+                if not (folder / sub / ref).exists():
+                    errors.append(f"{folder.name}: referência a {sub}/{ref} inexistente")
+        cfg = reg["skills"].get(folder.name)
+        if cfg:
+            if not _mirror_ok(folder.name, "assets", TEMPLATES, cfg["assets"]):
+                errors.append(f"{folder.name}: assets/ fora de sincronia (execute: esteira.py sync)")
+            if not _mirror_ok(folder.name, "scripts", SCRIPTS, cfg["scripts"]):
+                errors.append(f"{folder.name}: scripts/ fora de sincronia (execute: esteira.py sync)")
 
-    for skill, names in SKILL_TEMPLATES.items():
-        if skill not in skill_names:
-            errors.append(f"SKILL_TEMPLATES: skill '{skill}' não existe em skills/")
-            continue
-        assets = SKILLS / skill / "assets"
-        existing = {p.name for p in assets.iterdir()} if assets.exists() else set()
-        if existing != set(names):
-            errors.append(f"{skill}: assets/ fora de sincronia (execute: esteira.py sync)")
-            continue
-        for name in names:
-            if not filecmp.cmp(TEMPLATES / name, assets / name, shallow=False):
-                errors.append(f"{skill}: assets/{name} difere de templates/{name} (execute: esteira.py sync)")
-
+    # agentes
     for path in agent_files:
         meta = frontmatter(path)
         if meta.get("name") != path.stem:
             errors.append(f"agents/{path.name}: name difere do nome do arquivo")
         if not meta.get("description"):
             errors.append(f"agents/{path.name}: description ausente")
-        body = path.read_text(encoding="utf-8")
-        for ref in set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", body)):
+        if "model" in meta:
+            errors.append(f"agents/{path.name}: não fixe `model:` no arquivo canônico; use esteira.json > modelos")
+
+    # referências cruzadas em skills e agentes
+    for path in [d / "SKILL.md" for d in skill_dirs] + agent_files:
+        if not path.exists():
+            continue
+        for ref in set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", path.read_text(encoding="utf-8"))):
             if ref in skill_names | agent_names:
                 continue
             if ref.endswith(AGENT_SUFFIXES):
-                errors.append(f"agents/{path.name}: referência a agente inexistente '{ref}'")
-            if ref.startswith(SKILL_PREFIXES):
-                errors.append(f"agents/{path.name}: referência a skill inexistente '{ref}'")
+                errors.append(f"{path.relative_to(ROOT)}: referência a agente inexistente '{ref}'")
+            elif ref.count("-") >= 2 and ref.startswith(tuple(first_segments)):
+                errors.append(f"{path.relative_to(ROOT)}: referência a skill inexistente '{ref}'")
 
-    # Links relativos em Markdown
+    # tabelas geradas
+    for rel in GENERATED_FILES:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if not REGION_RE.search(text):
+            errors.append(f"{rel}: nenhuma região <!-- gerado:... --> encontrada")
+        elif regenerate(text, reg) != text:
+            errors.append(f"{rel}: tabela gerada desatualizada (execute: esteira.py sync)")
+
+    # contagens na página de apresentação
+    page = ROOT / "docs" / "index.html"
+    if page.exists():
+        html = page.read_text(encoding="utf-8")
+        for label, expected in (("skills", len(skill_names)), ("agentes", len(agent_names))):
+            m = re.search(rf"<b>(\d+)</b> {label}", html)
+            if m and int(m.group(1)) != expected:
+                errors.append(f"docs/index.html: informa {m.group(1)} {label}; o repositório tem {expected}")
+
+    # links relativos em Markdown
     for md in ROOT.rglob("*.md"):
         if any(part in {".git", "dist", "node_modules"} for part in md.parts):
             continue
@@ -156,7 +253,7 @@ def validate() -> int:
     if errors:
         print("\n".join(f"ERRO  {e}" for e in errors))
         return 1
-    print(f"ok  {len(skill_dirs)} skills, {len(agent_files)} agentes, templates sincronizados, links válidos")
+    print(f"ok  {len(skill_dirs)} skills, {len(agent_files)} agentes, registro consistente, tabelas e cópias sincronizadas, links válidos")
     return 0
 
 
@@ -166,18 +263,68 @@ def package() -> int:
         target = DIST / f"{folder.name}.zip"
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as zf:
             for file in sorted(folder.rglob("*")):
-                if file.is_file():
+                if file.is_file() and "__pycache__" not in file.parts:
                     zf.write(file, Path(folder.name) / file.relative_to(folder))
         print(f"zip   {target.relative_to(ROOT)}")
     return 0
 
 
-def main() -> int:
-    commands = {"sync": sync, "validate": validate, "package": package}
-    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+PLATFORMS = {
+    "claude": {"skills": ".claude/skills", "agents": ".claude/agents", "suffix": ".md"},
+    "gemini": {"skills": ".gemini/skills", "agents": ".gemini/agents", "suffix": ".md"},
+    "copilot": {"skills": ".github/skills", "agents": ".github/agents", "suffix": ".agent.md"},
+    "agents": {"skills": ".agents/skills", "agents": None, "suffix": ".md"},
+}
+
+
+def install(platform: str, target_dir: str) -> int:
+    target = Path(target_dir).expanduser().resolve()
+    if not target.is_dir():
+        print(f"Diretório não encontrado: {target}", file=sys.stderr)
+        return 1
+    names = list(PLATFORMS) if platform == "all" else [platform]
+    if any(n not in PLATFORMS for n in names):
         print(__doc__)
         return 2
-    return commands[sys.argv[1]]()
+    reg = registry()
+    for name in names:
+        cfg = PLATFORMS[name]
+        dest = target / cfg["skills"]
+        dest.mkdir(parents=True, exist_ok=True)
+        for skill in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
+            if (dest / skill.name).exists():
+                shutil.rmtree(dest / skill.name)
+            shutil.copytree(skill, dest / skill.name, ignore=shutil.ignore_patterns("__pycache__"))
+        print(f"skills  -> {cfg['skills']}")
+        if not cfg["agents"]:
+            continue
+        dest = target / cfg["agents"]
+        dest.mkdir(parents=True, exist_ok=True)
+        levels = reg["modelos"]["plataformas"].get(name, {})
+        routed = 0
+        for agent in sorted(AGENTS.glob("*.md")):
+            text = agent.read_text(encoding="utf-8")
+            model = levels.get(reg["modelos"]["papeis"].get(agent.stem, ""), "")
+            if model:
+                end = text.find("\n---", 4)
+                text = text[:end] + f"\nmodel: {model}" + text[end:]
+                routed += 1
+            (dest / f"{agent.stem}{cfg['suffix']}").write_text(text, encoding="utf-8")
+        print(f"agentes -> {cfg['agents']} ({routed} com modelo definido)")
+    (target / "iniciativas").mkdir(exist_ok=True)
+    print(f"Concluído. Artefatos das iniciativas: {target}/iniciativas/<slug>/")
+    return 0
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if args[:1] == ["install"] and len(args) == 3:
+        return install(args[1], args[2])
+    commands = {"sync": sync, "validate": validate, "package": package}
+    if len(args) != 1 or args[0] not in commands:
+        print(__doc__)
+        return 2
+    return commands[args[0]]()
 
 
 if __name__ == "__main__":

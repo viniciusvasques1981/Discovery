@@ -7,15 +7,15 @@
 > Hipótese de perfil construída a partir de um único membro presente na imersão (Caio). Não substitui persona validada por pesquisa.
 
 - **Nome e função:** Membro que organiza reuniões da própria equipe.
-- **Perfil operacional:** Usa as salas de reunião do coworking e decide a reserva perto do horário de uso (L22).
+- **Perfil operacional:** Usa as salas de reunião do coworking e decide a reserva perto do horário de uso (E022).
 - **Responsabilidades no ecossistema:** Garantir sala para as reuniões da equipe `[inferência]`.
 - **Dores centrais no fluxo atual:**
-  1. [P1] Chegar e encontrar a sala ocupada por outra equipe (L05).
-  2. [P2] Não saber se há sala livre sem perguntar (L06).
-  3. [P2] Esperar a resposta da recepção (L06).
+  1. [P1] Chegar e encontrar a sala ocupada por outra equipe (E005).
+  2. [P2] Não saber se há sala livre sem perguntar (E006).
+  3. [P2] Esperar a resposta da recepção (E006).
 - **Necessidades imediatas:** Ver a disponibilidade e reservar sem intermediário.
 - **Motivações:** Previsibilidade para as reuniões `[inferência]`.
-- **Medos:** Passar constrangimento diante de convidados ao perder a sala `[inferência]` — derivado de L05; não declarado.
+- **Medos:** Passar constrangimento diante de convidados ao perder a sala `[inferência]` — derivado de E005; não declarado.
 
 Uma segunda protopersona (recepcionista) é afetada por P3, mas não é usuária do autoatendimento neste ciclo.
 
@@ -23,10 +23,10 @@ Uma segunda protopersona (recepcionista) é afetada por P3, mas não é usuária
 
 | Dimensão | Conteúdo |
 | :--- | :--- |
-| Pensa e sente | Insegurança sobre a reserva valer de fato `[inferência]` (L05) |
-| Vê | Outra equipe na sala que reservou (L05) |
+| Pensa e sente | Insegurança sobre a reserva valer de fato `[inferência]` (E005) |
+| Vê | Outra equipe na sala que reservou (E005) |
 | Ouve | Sem registro nos insumos |
-| Fala e faz | Pergunta pelo WhatsApp se há sala; reserva no mesmo dia (L06, L22) |
+| Fala e faz | Pergunta pelo WhatsApp se há sala; reserva no mesmo dia (E006, E022) |
 | Dores | P1 e P2 |
 | Ganhos | Confirmação imediata e sala garantida `[inferência]` |
 

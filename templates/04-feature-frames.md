@@ -50,9 +50,3 @@ Preenchida pelo Tech Lead (pessoa ou agente `handoff-tech-lead`) antes do recort
 - **Entra no MVP:**
 - **Ciclos seguintes:**
 - **Candidatos fora do ciclo** (pedidos sem dor validada correspondente):
-
-## Out of Scope consolidado
-
-| Feature Frame | Limites |
-| :--- | :--- |
-| FF-01 | |

@@ -17,7 +17,7 @@ Etapa 5B — opcional — da Esteira de Produto AI-Enhanced.
 
 ## Por que é opcional
 
-A etapa exige recrutamento e sessões com usuários e acrescenta dias ao ciclo. Não cabe na imersão de 2 dias. Quando não executada, a usabilidade passa a ser verificada apenas em produção (Módulo 7), com custo de correção maior, e a decisão é registrada em `contexto.md` como risco aceito.
+A etapa exige recrutamento e sessões com usuários e acrescenta dias ao ciclo. Não cabe na imersão de 2 dias. Quando não executada, a usabilidade passa a ser verificada apenas em produção (Módulo 7), com custo de correção maior, e a decisão é registrada em `aprovacoes.md` como risco aceito.
 
 Critério para recomendar a execução: o fluxo é novo para a Protopersona, envolve tarefa crítica ou irreversível, ou há Feature Frame com Confiança Baixa.
 
@@ -58,7 +58,7 @@ Consolidar os problemas observados com: tarefa e tela, número de ocorrências, 
 
 - Listar os ajustes em `05-prototipacao.md` (telas e microcopy) e aplicá-los após aprovação do usuário.
 - Tarefa reprovada com achado Bloqueante impede o avanço ao Módulo 6 até a correção ou o aceite registrado do risco.
-- Achados não corrigidos são registrados em `contexto.md`.
+- Achados não corrigidos são registrados em `aprovacoes.md`.
 
 ## Padrão de Entrega (Markdown)
 
@@ -68,6 +68,6 @@ Usar o modelo `assets/05b-teste-usabilidade.md`.
 - **Registro das Sessões**, **Achados** e **Resultado por Tarefa** (após as sessões).
 - **Efeito na esteira.**
 
-## Passagem de contexto
+## Fechamento
 
-Atualizar `iniciativas/<slug>/contexto.md`: resultado do teste, ajustes aplicados, achados aceitos como risco e a linha da Etapa 5B na tabela de etapas opcionais.
+Atualizar em `contexto.md` apenas a linha "Teste de usabilidade" da seção "5. Interface" e registrar a decisão da Etapa 5B, com os achados aceitos como risco, em `aprovacoes.md`.

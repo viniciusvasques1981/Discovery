@@ -61,6 +61,6 @@ Usar o modelo `assets/08-experimentos.md`.
 - **Critérios de Amostragem:** Definição do público elegível e gatilhos de ativação.
 - **Critério de Decisão:** condições para implementar, descartar ou iterar.
 
-## Passagem de contexto
+## Fechamento
 
-Ao concluir o plano, registrar o experimento em `iniciativas/<slug>/contexto.md`. Após a execução, registrar o resultado e reclassificar na Matriz CSD a Suposição correspondente (para Certeza, se confirmada; removida ou reformulada, se refutada).
+Registrar o experimento na seção "7–8. Pós-entrega" de `contexto.md`. Após a execução, registrar o resultado e reclassificar na Matriz CSD a Suposição correspondente (para Certeza, se confirmada; removida ou reformulada, se refutada), anotando a alteração em `aprovacoes.md`.

@@ -1,10 +1,12 @@
 # Revisões Independentes: [iniciativa]
 
-Registro cumulativo das revisões feitas pelo agente `artifact-reviewer`. Uma seção por artefato revisado.
+Registro cumulativo das revisões feitas pelo agente `artifact-reviewer`. Uma seção por bloco revisado.
 
-## Revisão de `[NN-artefato.md]` — AAAA-MM-DD
+## Revisão do bloco do Módulo [N] — AAAA-MM-DD
 
-**Comparado com:** [insumos e artefatos anteriores usados na conferência]
+**Artefatos revisados:** [lista]
+**Comparados com:** [evidências e artefatos anteriores]
+**Verificação mecânica:** [n erro(s), n aviso(s)]
 
 ### Parecer
 

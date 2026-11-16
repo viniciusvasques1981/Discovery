@@ -6,30 +6,37 @@ A esteira encadeia oito módulos e três etapas opcionais. Cada módulo recebe o
 
 ## Módulos
 
-| Módulo / Etapa | Framework | Entrega principal | Skill | Agente |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 — Discovery | Design Thinking | Matriz CSD, dores validadas, dados pessoais | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) |
-| 2 — Estratégia | Golden Circle, Lean UX | Visão de Produto, hipóteses e OKRs | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) |
-| 2B — Validação de Hipóteses *(opcional)* | Lean UX | Plano e resultado de validação | [`hypothesis-validation-research`](skills/hypothesis-validation-research/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) |
-| 3 — Modelagem | UCD | Protopersona, Mapa de Empatia e Jornada To-Be | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md) |
-| 3B — Árvore de Oportunidades *(opcional)* | Opportunity Solution Tree | Oportunidades e soluções comparadas | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md) |
-| 4 — Feature Frame | Feature Frame, Lean Inception | Escopo delimitado, viabilidade técnica e recorte de MVP | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md) |
-| 5 — Prototipação | Agile Prototyping | Fluxo de telas, componentes e guia de UI | [`systemic-ui-interaction-design`](skills/systemic-ui-interaction-design/SKILL.md) | [`interface-designer`](agents/interface-designer.md) |
-| 5B — Teste de Usabilidade *(opcional)* | Teste baseado em tarefas | Roteiro, achados e ajustes | [`prototype-usability-testing`](skills/prototype-usability-testing/SKILL.md) | [`interface-designer`](agents/interface-designer.md) |
-| 6 — Handoff | Agile Handoff | Issues, BDD, plano de instrumentação e System Prompt | [`technical-handoff-prompt-engineering`](skills/technical-handoff-prompt-engineering/SKILL.md) | [`handoff-tech-lead`](agents/handoff-tech-lead.md) |
-| 7 — Medição | Heurísticas de usabilidade | Diagnóstico comportamental e correções de UX | [`behavioral-analytics-ux-fixes`](skills/behavioral-analytics-ux-fixes/SKILL.md) | [`growth-analyst`](agents/growth-analyst.md) |
-| 8 — Experimentação | Experimentação A/B/n | Plano de experimento com métricas guardiãs | [`behavioral-experimentation-cro`](skills/behavioral-experimentation-cro/SKILL.md) | [`growth-analyst`](agents/growth-analyst.md) |
+Tabela gerada a partir de `esteira.json`.
+
+<!-- gerado:modulos-readme -->
+| Módulo / Etapa | Framework | Entrega principal | Skill | Agente | Artefato |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 — Discovery | Design Thinking (Empatia) | Base de evidências, Matriz CSD e dores validadas | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) | `evidencias.md`, `01-discovery.md` |
+| 2 — Estratégia | Golden Circle, Lean UX | Visão de Produto, hipóteses e OKRs | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) | `02-estrategia.md` |
+| 2B — Validação de Hipóteses (opcional) | Lean UX | Plano e resultado de validação | [`hypothesis-validation-research`](skills/hypothesis-validation-research/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) | `02b-validacao-hipoteses.md` |
+| 3 — Modelagem | UCD | Protopersona, Mapa de Empatia e Jornada To-Be | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md) | `03-modelagem.md` |
+| 3B — Árvore de Oportunidades (opcional) | Opportunity Solution Tree | Oportunidades e soluções comparadas | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md) | `03b-arvore-oportunidades.md` |
+| 4 — Feature Frame | Feature Frame, Lean Inception | Escopo delimitado, viabilidade técnica e recorte de MVP | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md), [`technical-feasibility-check`](skills/technical-feasibility-check/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md), [`handoff-tech-lead`](agents/handoff-tech-lead.md) | `04-feature-frames.md` |
+| 5 — Prototipação | Agile Prototyping | Fluxo de telas, componentes e guia de UI | [`systemic-ui-interaction-design`](skills/systemic-ui-interaction-design/SKILL.md) | [`interface-designer`](agents/interface-designer.md) | `05-prototipacao.md` |
+| 5B — Teste de Usabilidade (opcional) | Teste baseado em tarefas | Roteiro, achados e ajustes | [`prototype-usability-testing`](skills/prototype-usability-testing/SKILL.md) | [`interface-designer`](agents/interface-designer.md) | `05b-teste-usabilidade.md` |
+| 6 — Handoff | Agile Handoff | Issues, BDD, plano de instrumentação e System Prompt | [`technical-handoff-prompt-engineering`](skills/technical-handoff-prompt-engineering/SKILL.md) | [`handoff-tech-lead`](agents/handoff-tech-lead.md) | `06-handoff.md` |
+| 7 — Medição | Heurísticas de usabilidade | Diagnóstico comportamental e correções de UX | [`behavioral-analytics-ux-fixes`](skills/behavioral-analytics-ux-fixes/SKILL.md) | [`growth-analyst`](agents/growth-analyst.md) | `07-diagnostico-comportamental.md` |
+| 8 — Experimentação | Experimentação A/B/n | Plano de experimento com métricas guardiãs | [`behavioral-experimentation-cro`](skills/behavioral-experimentation-cro/SKILL.md) | [`growth-analyst`](agents/growth-analyst.md) | `08-experimentos.md` |
+<!-- /gerado:modulos-readme -->
 
 Os módulos 1 a 6 seguem o [Guia da Esteira](docs/guia-da-esteira.md). Os módulos 7 e 8 e as etapas opcionais estendem o guia.
 
 Componentes transversais:
 
-| Componente | Tipo | Função |
-| :--- | :--- | :--- |
-| [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | Skill | Define a trilha, delega cada módulo, aciona a revisão e registra as aprovações |
-| [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) + [`artifact-reviewer`](agents/artifact-reviewer.md) | Skill + agente | Revisão independente: confronta cada artefato com os insumos |
-| [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | Skill | Painel de 3 a 5 pontos de vista para decisões |
-| [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | Skill | Aplica o estilo de escrita do usuário a textos de comunicação |
+<!-- gerado:transversais-readme -->
+| Componente | Tipo | Função | Skill | Agente |
+| :--- | :--- | :--- | :--- | :--- |
+| Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](agents/artifact-reviewer.md) |
+| Ajuste pequeno (trilha pocket) | Skill | Ajuste pequeno em um único documento curto | [`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md) | — |
+| Orquestração | Skill | Define a trilha, delega cada módulo, aciona verificação e revisão e registra as aprovações | [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | — |
+| Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | — |
+| Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | — |
+<!-- /gerado:transversais-readme -->
 
 ## Trilhas
 
@@ -45,16 +52,17 @@ A trilha pocket tem uma triagem de sete critérios; um "Não" encaminha a demand
 
 ```text
 .
-├── AGENTS.md                 instruções gerais (lidas por Copilot, Gemini CLI e Claude Code)
+├── esteira.json              fonte única: módulos, skills, agentes, modelos e scripts
+├── AGENTS.md                 regras de execução (lidas por Copilot, Gemini CLI e Claude Code)
 ├── CLAUDE.md / GEMINI.md     importam AGENTS.md
 ├── .claude-plugin/           manifesto de plugin do Claude Code
 ├── gemini-extension.json     manifesto de extensão do Gemini CLI
-├── skills/                   13 skills (SKILL.md + assets/)
-├── agents/                   6 agentes
+├── skills/                   skills (SKILL.md + assets/ + scripts/)
+├── agents/                   agentes
 ├── templates/                modelos de artefato (fonte única)
+├── scripts/                  manutenção do repositório e operações de iniciativa
 ├── iniciativas/              artefatos por iniciativa; inclui um exemplo fictício completo
-├── docs/                     guia, mapa da esteira e instalação
-└── scripts/                  instalação, validação, empacotamento, issues e Clarity
+└── docs/                     guia, mapa da esteira, instalação, manutenção e página de apresentação
 ```
 
 ## Uso
@@ -62,7 +70,7 @@ A trilha pocket tem uma triagem de sete critérios; um "Não" encaminha a demand
 1. Instale conforme a plataforma: [docs/instalacao.md](docs/instalacao.md).
 2. Crie `iniciativas/<slug>/` e coloque o material bruto em `00-insumos/`.
 3. Acione a skill `esteira-orchestration`, ou a skill do módulo desejado.
-4. Ao fim de cada módulo, o artefato passa pela revisão independente e pela aprovação de uma pessoa. O arquivo `contexto.md` carrega o resumo para o módulo seguinte.
+4. Ao fim de cada módulo, um script confere o artefato e uma pessoa aprova. Ao fim dos módulos 2, 4, 6 e 8, um agente revisor independente confere a sustentação das afirmações. O arquivo `contexto.md` carrega as decisões para o módulo seguinte.
 
 Exemplo de solicitação inicial:
 
@@ -87,12 +95,26 @@ Referência de preenchimento: [iniciativas/exemplo-reserva-salas](iniciativas/ex
 | [docs/guia-da-esteira.md](docs/guia-da-esteira.md) | Processo de referência, prompts sugeridos e cronograma da imersão de 2 dias |
 | [docs/mapa-da-esteira.md](docs/mapa-da-esteira.md) | Módulos, skills, agentes e artefatos; critério skill ou agente; extensões ao guia |
 | [docs/instalacao.md](docs/instalacao.md) | Instalação em Claude Code, Gemini CLI, GitHub Copilot e aplicativos de chat; automações |
+| [docs/manutencao.md](docs/manutencao.md) | Fonte única, comandos e rotinas de manutenção |
 | [AGENTS.md](AGENTS.md) | Regras gerais seguidas pelos agentes |
+
+## Uso de tokens
+
+O desenho evita que o modelo releia ou copie o que um script pode fazer:
+
+- o material bruto é lido uma vez; os módulos seguintes usam a base de evidências, com referência de linha;
+- Out of Scope e Por quê são copiados para o handoff por script;
+- conferências mecânicas são feitas por script, e a revisão por agente ocorre por bloco;
+- `contexto.md` guarda decisões e ponteiros, sem tabelas copiadas.
+
+Detalhes em [docs/mapa-da-esteira.md](docs/mapa-da-esteira.md).
 
 ## Manutenção
 
 ```bash
-python3 scripts/esteira.py sync       # copia templates/ para skills/<skill>/assets/
-python3 scripts/esteira.py validate   # valida frontmatter, referências e links
+python3 scripts/esteira.py sync       # gera tabelas e copia modelos e scripts para as skills
+python3 scripts/esteira.py validate   # valida registro, referências, cópias e links
 python3 scripts/esteira.py package    # gera dist/<skill>.zip para upload
 ```
+
+Rotinas e detalhes em [docs/manutencao.md](docs/manutencao.md).

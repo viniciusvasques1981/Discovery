@@ -17,7 +17,7 @@ Etapa 2B — opcional — da Esteira de Produto AI-Enhanced.
 
 ## Por que é opcional
 
-A etapa depende de coleta com pessoas ou dados reais e acrescenta dias ao ciclo. Não cabe na imersão de 2 dias: ocorre no intervalo entre os dias ou depois dela. Quando não executada, as hipóteses seguem com a situação "não validada", os Feature Frames derivados recebem Confiança Baixa e a decisão é registrada em `contexto.md` como risco aceito.
+A etapa depende de coleta com pessoas ou dados reais e acrescenta dias ao ciclo. Não cabe na imersão de 2 dias: ocorre no intervalo entre os dias ou depois dela. Quando não executada, as hipóteses seguem com a situação "não validada", os Feature Frames derivados recebem Confiança Baixa e a decisão é registrada em `aprovacoes.md` como risco aceito.
 
 Critério para recomendar a execução: existe ao menos uma hipótese de risco alto cuja refutação mudaria a Visão de Produto ou o recorte de MVP.
 
@@ -68,6 +68,6 @@ Usar o modelo `assets/02b-validacao-hipoteses.md`.
 - **Resultado**, quando houver dados.
 - **Efeito na esteira.**
 
-## Passagem de contexto
+## Fechamento
 
-Atualizar `iniciativas/<slug>/contexto.md`: situação de cada hipótese, linha da Etapa 2B na tabela de etapas opcionais e, se houve alteração na Matriz CSD ou nos OKRs, o registro de revisões.
+Atualizar em `contexto.md` apenas a linha de Hipóteses da seção "1–2. Por quê" e registrar a decisão da Etapa 2B em `aprovacoes.md`. Se a Matriz CSD ou os OKRs mudarem, registrar a alteração em `aprovacoes.md`.

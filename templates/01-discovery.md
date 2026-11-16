@@ -1,6 +1,6 @@
 # Módulo 1 — Discovery: [iniciativa]
 
-**Insumos analisados:** [lista de documentos, com data e participantes]
+**Entrada:** `evidencias.md`. A coluna Origem cita identificadores de evidência (E001, E002).
 
 ## Download do Problema
 
