@@ -27,6 +27,7 @@
 - **MVP:** FF-01 — ; FF-02 —
 - **Fora do MVP:**
 - **Ressalvas de viabilidade:**
+- **Integrações com outros produtos:** [nenhuma / dependências e fornecimentos, uma linha]
 - **Detalhes e Out of Scope:** `03-modelagem.md`, `04-feature-frames.md`
 
 ## 5. Interface

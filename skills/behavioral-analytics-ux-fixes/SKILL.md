@@ -64,4 +64,4 @@ Usar o modelo `assets/07-diagnostico-comportamental.md`.
 
 ## Fechamento
 
-Atualizar apenas a seção "7–8. Pós-entrega" de `contexto.md` com os achados priorizados e as oportunidades encaminhadas para experimentação. Achados que contradizem Certezas ou confirmam/refutam Suposições da Matriz CSD são registrados como revisão do Módulo 1 em `aprovacoes.md`.
+Atualizar apenas a seção "7–8. Pós-entrega" de `contexto.md` com os achados priorizados e as oportunidades encaminhadas para experimentação. Achados que contradizem Certezas ou confirmam/refutam Suposições da Matriz CSD são registrados como revisão do Módulo 1 em `aprovacoes.md`. Em produto derivado de imersão com vários produtos, a reclassificação é registrada também no tronco e propagada pela skill `cross-product-alignment`.

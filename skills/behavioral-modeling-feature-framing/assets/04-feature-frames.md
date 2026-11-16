@@ -19,6 +19,8 @@
 | **Valor (1–5)** | |
 | **Confiança** | Alta / Média / Baixa |
 | **Esforço (Fibonacci)** | 1 / 2 / 3 / 5 / 8 / 13 |
+| **Depende de** | — ou `produto:FF-NN`, quando precisa de uma funcionalidade de outro produto da mesma imersão |
+| **Fornece para** | — ou `produto` / `produto:FF-NN`, quando outro produto usa esta funcionalidade |
 
 **Out of Scope (Limites Rígidos):**
 

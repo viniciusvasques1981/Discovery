@@ -104,8 +104,24 @@ Cada skill que precisa de script leva uma cópia em `scripts/`, dentro da própr
 | `iniciativa.py citar <dir> --evidencias` | Mostra cada evidência ao lado das linhas de origem |
 | `iniciativa.py montar <dir>` | Preenche os blocos derivados do handoff |
 | `iniciativa.py verificar <dir>` | Confere os artefatos da iniciativa |
+| `iniciativa.py derivar <tronco> <produto> <destino>` | Cria a instância de um produto a partir da iniciativa da imersão |
+| `iniciativa.py publicar <dir>` | Gera `interface.md`, o resumo lido pelos produtos vizinhos |
+| `iniciativa.py vizinhos <dir>` | Lê as interfaces dos vizinhos e cruza dependências |
 
 Em aplicativos de chat sem execução de código, as skills indicam o procedimento manual equivalente.
+
+## Vários produtos da mesma imersão
+
+1. Instale a esteira no repositório da imersão e em cada repositório de produto.
+2. No repositório da imersão, execute os Módulos 1 a 3 e feche o `partilha.md`.
+3. Com os repositórios clonados lado a lado, derive cada produto:
+
+```bash
+python3 scripts/iniciativa.py derivar iniciativas/<imersao> <produto> ../<repo-do-produto>/iniciativas/<produto>
+```
+
+4. Em cada produto, confira `vizinhos.json`. Para repositórios no GitHub, a derivação preenche o endereço do `interface.md` na branch `main`; ajuste se a branch ou o caminho forem outros. Repositórios privados exigem um caminho local para um clone.
+5. Ao fim dos Módulos 4 e 6 de cada produto, execute `iniciativa.py vizinhos`.
 
 ## Manutenção
 

@@ -54,6 +54,7 @@ Componentes transversais:
 | Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](../skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](../agents/artifact-reviewer.md) |
 | Ajuste pequeno (trilha pocket) | Skill | Ajuste pequeno em um único documento curto | [`pocket-feature-frame`](../skills/pocket-feature-frame/SKILL.md) | — |
 | Orquestração | Skill | Define a trilha, delega cada módulo, aciona verificação e revisão e registra as aprovações | [`esteira-orchestration`](../skills/esteira-orchestration/SKILL.md) | — |
+| Alinhamento entre produtos | Skill | Em imersões com mais de um produto: publica a interface do produto, lê a dos vizinhos e trata dependências e sobreposições | [`cross-product-alignment`](../skills/cross-product-alignment/SKILL.md) | — |
 | Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](../skills/get-more-perspectives/SKILL.md) | — |
 | Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md) | — |
 <!-- /gerado:transversais-mapa -->
@@ -73,6 +74,45 @@ Para ajustes pequenos em produto existente. Condensa os Módulos 1 a 7 em um ún
 | 6. Verificação pós-entrega | 7 — Medição | O que conferir, onde e quando |
 
 O Módulo 3 não tem bloco próprio: a trilha pocket usa a modelagem já existente na iniciativa. Critérios de triagem (todos devem ser atendidos): um único ponto do fluxo; uma única issue com esforço até 5; sem dados pessoais novos; sem integração nem mudança de modelo de dados; reversível; sem alteração de Visão, OKRs ou Out of Scope vigente; ao menos uma evidência.
+
+## Imersão com mais de um produto
+
+```mermaid
+flowchart LR
+    subgraph Imersao[Repositório da imersão: tronco]
+        M1[1 Discovery] --> M2[2 Estratégia por produto]
+        M2 --> M3[3 Modelagem conjunta]
+        M3 --> PT[partilha.md fechado]
+    end
+    PT -- derivar --> A4
+    PT -- derivar --> B4
+    subgraph ProdutoA[Repositório do produto A]
+        A4[4 Feature Frame] --> A5[5] --> A6[6 Handoff] --> A7[7 e 8]
+    end
+    subgraph ProdutoB[Repositório do produto B]
+        B4[4 Feature Frame] --> B5[5] --> B6[6 Handoff] --> B7[7 e 8]
+    end
+    A6 <-. interface.md .-> B6
+    A7 -. reclassificação de suposições .-> M1
+    B7 -. reclassificação de suposições .-> M1
+```
+
+| Peça | Arquivo ou comando | Função |
+| :--- | :--- | :--- |
+| Tronco | Iniciativa no repositório da imersão | Dono das evidências, da Matriz CSD e da estratégia; guarda o material bruto |
+| Estratégia por produto | `02-estrategia.md`, com uma seção por produto | Visão e OKRs de cada produto; propósito e hipóteses comuns |
+| Mapa de partilha | `partilha.md` | Produtos, ponto de separação, dono de cada dor, suposição e estágio, pontos de integração previstos |
+| Derivação | `iniciativa.py derivar <tronco> <produto> <destino>` | Cria a instância do produto com os artefatos herdados e a estratégia no formato padrão |
+| Origem | `origem.json` | Registra de onde a instância veio e a assinatura dos artefatos herdados |
+| Interface | `interface.md`, por `iniciativa.py publicar` | Resumo do produto para os vizinhos: Feature Frames, Out of Scope, eventos, contratos, entidades, reclassificações |
+| Vizinhança | `iniciativa.py vizinhos <dir>` | Lê as interfaces dos vizinhos, mostra o que mudou e cruza os dois lados |
+| Dependência declarada | Linhas "Depende de" e "Fornece para" do Feature Frame | Liga funcionalidades de produtos diferentes |
+
+**Ponto de separação.** O padrão é a entrada do Módulo 4: a fronteira entre produtos é uma decisão de escopo, e a jornada conjunta já mostra onde o usuário passa de um produto para o outro, que são os pontos de integração. A entrada do Módulo 3 é usada quando os produtos não compartilham usuário nem jornada. Depois do Módulo 4 não há separação: MVP e viabilidade dependem de cada time.
+
+**O que o cruzamento acusa.** Dependência de funcionalidade inexistente, removida ou fora do MVP do vizinho; dois produtos com funcionalidade no MVP para a mesma dor; evento ou entidade parecida com nomes diferentes; suposição do tronco reclassificada pelo outro produto; produtos derivados de versões diferentes do tronco.
+
+**Limites.** A conexão é eventual: cada produto vê o vizinho no estado da última leitura. A leitura exige acesso ao `interface.md` do outro repositório. O cruzamento é par a par; com muitos produtos da mesma imersão, um índice central passa a ser necessário. O script compara identificadores e nomes; conflito de significado (um produto pressupõe algo que o outro declarou fora de escopo com outras palavras) depende de leitura.
 
 ## Trilhas e impacto no prazo
 
@@ -189,6 +229,7 @@ Acréscimos que não constam no guia:
 | Criação de issues e resumo do Clarity por script | `scripts/` | Não |
 | Iniciativa de exemplo | `iniciativas/exemplo-reserva-salas/` | — |
 | Trilha pocket para ajustes pequenos | `pocket-feature-frame` | Alternativa às demais trilhas |
+| Vários produtos por imersão: partilha, derivação, interface e vizinhança | `cross-product-alignment`, `scripts/iniciativa.py` | Quando a imersão origina mais de um produto |
 
 Pontos em que guia e skills divergem e a decisão adotada:
 

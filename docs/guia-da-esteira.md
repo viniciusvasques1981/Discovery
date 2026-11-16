@@ -148,5 +148,6 @@ O texto acima reproduz o guia original. O repositório acrescenta:
 | Checagem de viabilidade técnica, valor e confiança no Módulo 4 | Obrigatório | Baixo |
 | Plano de instrumentação e dados pessoais nos Módulos 1 e 6 | Obrigatório | Baixo |
 | Revisão independente e aprovador por módulo | Obrigatório | Baixo |
+| Vários produtos por imersão, com separação na entrada do Módulo 4 | Quando aplicável | Nenhum na imersão; cada produto segue em repositório próprio |
 
 A trilha expressa (Módulos 1 a 6, sem etapas opcionais) mantém o cronograma do guia. Detalhes em [mapa-da-esteira.md](mapa-da-esteira.md).

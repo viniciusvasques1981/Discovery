@@ -68,6 +68,28 @@ Com subagentes disponíveis, delegar ao agente indicado. Sem subagentes (aplicat
 
 Skills de apoio, acionáveis em qualquer ponto: `get-more-perspectives` (decisões com mais de uma opção viável) e `match-my-writing-style` (textos de comunicação em nome do usuário).
 
+## Imersão com mais de um produto
+
+Uma imersão pode originar vários produtos. A imersão tem repositório próprio, dono da origem; cada produto segue em seu repositório.
+
+| Etapa | Onde | O que acontece |
+| :--- | :--- | :--- |
+| Módulos 1 e 2 | Repositório da imersão (tronco) | Evidências e Matriz CSD comuns; Visão e OKRs por produto; `partilha.md` preliminar e ponto de separação |
+| Módulo 3 | Tronco, se a separação for no Módulo 4 (padrão) | Protopersona e jornada conjuntas; estágios com produto dono; `partilha.md` fechado |
+| Derivação | Do tronco para cada produto | `iniciativa.py derivar <tronco> <produto> <destino>` copia os artefatos herdados e gera a estratégia do produto |
+| Módulos 4 a 8 | Repositório de cada produto | Execução normal; `cross-product-alignment` ao fim dos Módulos 4 e 6 |
+
+Condução:
+
+1. Ao fim do Módulo 2, se houver mais de um produto, aplicar as duas perguntas do modelo `assets/partilha.md` e registrar o ponto de separação. Padrão: Módulo 4. Módulo 3 apenas se os produtos não compartilham usuário nem jornada.
+2. No ponto de separação, executar `iniciativa.py verificar` no tronco: ele acusa dor ou suposição sem atribuição, produto sem seção de estratégia e estágio sem dono.
+3. Derivar cada produto. O destino é a pasta `iniciativas/<produto>/` no clone do repositório do produto, que precisa ter a esteira instalada.
+4. Conferir `vizinhos.json` em cada produto: ele aponta para o `interface.md` dos demais.
+5. Em cada produto, seguir a trilha a partir do módulo indicado pela derivação. Os artefatos herdados são somente leitura; o script acusa alteração.
+6. Mudança na origem (nova evidência, reclassificação da Matriz CSD) é feita no tronco, com aprovação do sponsor, e os produtos são derivados de novo ou registram a diferença.
+
+O material bruto (`00-insumos/`) permanece só no repositório da imersão.
+
 ## Fechamento de cada módulo
 
 1. O agente entrega o artefato e atualiza a própria seção de `contexto.md`.

@@ -95,6 +95,16 @@ Estruturar 1 Objetivo qualitativo e inspirador acompanhado de 3 Key Results com 
 
 Quando a linha de base for desconhecida, não estimar: usar um KR de Instrumentação. Iniciativas com mais de uma frente estratégica podem ter até 3 Objetivos. Na tabela de OKRs, a primeira coluna de cada linha começa por `KR1 — `, `KR2 — `: o script de montagem do handoff lê esse formato.
 
+## Imersão com mais de um produto
+
+Quando as evidências apontam para mais de um produto, o Módulo 2 muda em três pontos:
+
+1. **Estratégia por produto.** Usar o modelo `assets/02-estrategia-varios-produtos.md`: propósito comum e Matriz de Hipóteses primeiro; depois, uma seção por produto, com o título no formato do modelo,, com Golden Circle, Visão de Produto e OKRs próprios. Não há limite de produtos. Os Key Results são numerados dentro de cada produto (KR1, KR2…).
+2. **Mapa de partilha preliminar.** Criar `partilha.md` (modelo `assets/partilha.md`) com a lista de produtos e a atribuição de cada dor e suposição do Módulo 1: Exclusivo, Compartilhado ou Sem dono. Dor sem dono é apontada ao sponsor.
+3. **Ponto de separação.** Responder, com evidência, às duas perguntas do modelo. O padrão é o Módulo 4: Protopersona e Jornada To-Be são feitas em conjunto e cada estágio recebe um produto dono. Usar o Módulo 3 somente quando os produtos não compartilham usuário nem jornada.
+
+A iniciativa da imersão é o tronco: fica no repositório da imersão e não segue além do ponto de separação. Cada produto continua no próprio repositório, a partir de `iniciativa.py derivar`.
+
 ## Padrão de Entrega (Markdown)
 
 Modelos em `assets/evidencias.md`, `assets/01-discovery.md` e `assets/02-estrategia.md`.

@@ -12,6 +12,11 @@ Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores
     iniciativa.py citar     <dir> --nao-citadas   exibe as linhas dos insumos que nenhuma evidência cita
     iniciativa.py montar    <dir> [--checar]      preenche os blocos derivados de 06-handoff.md
     iniciativa.py verificar <dir>                 confere os artefatos; sai com código 1 se houver erro
+
+Imersão com mais de um produto (o tronco é a iniciativa no repositório da imersão):
+    iniciativa.py derivar   <tronco> <produto> <destino>   cria a instância do produto a partir do tronco
+    iniciativa.py publicar  <dir> [--checar]               gera interface.md, o resumo lido pelos produtos vizinhos
+    iniciativa.py vizinhos  <dir>                          lê as interfaces dos vizinhos e cruza dependências
 """
 from __future__ import annotations
 
@@ -299,7 +304,7 @@ def verificar(root: Path) -> int:
                 missing = [f"D{d}:L{l:04d}" for d, l in keys if (d, l) not in numbered]
                 if missing:
                     err.append(f"evidencias.md: {eid} cita linha inexistente: {', '.join(missing[:3])}")
-        if not numbered:
+        if not numbered and not exists("origem.json"):
             warn.append("insumos não numerados: referências D:L não puderam ser conferidas")
         for p in artefatos:
             if p.name == "evidencias.md":
@@ -392,6 +397,8 @@ def verificar(root: Path) -> int:
                 err.append(f"06-handoff.md: {kr} sem evento ou medida no Plano de Instrumentação")
         done.append(f"{len(issues)} issues: cobertura do MVP, cenários, blocos derivados e instrumentação")
 
+    verificar_produtos(root, err, warn, done)
+
     if exists("contexto.md"):
         size = len(read(root / "contexto.md"))
         if size > 6000:
@@ -407,9 +414,386 @@ def verificar(root: Path) -> int:
     return 1 if err else 0
 
 
+# ---------------------------------------------------------------- vários produtos
+
+PROD_RE = re.compile(r"^## Produto: `([a-z0-9-]+)` — (.+)$", re.M)
+ABERTO_RE = re.compile(r"`([a-z0-9-]+)`")
+
+
+def partilha(root: Path) -> dict | None:
+    """Lê partilha.md: produtos, ponto de separação, partilha de itens e donos dos estágios."""
+    path = root / "partilha.md"
+    if not path.exists():
+        return None
+    text = read(path)
+    sep = re.search(r"\*\*Ponto de separação:\*\*\s*Módulo\s*(\d)", text)
+    produtos = {}
+    for line in _section(text, "Produtos").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        m = ABERTO_RE.fullmatch(cells[0]) if cells else None
+        if m and len(cells) >= 3:
+            produtos[m.group(1)] = {"nome": cells[1], "repo": cells[2].strip("`")}
+    itens = {}
+    for m in re.finditer(r"^\|\s*([PSD]\d+)\s*\|(.*)$", _section(text, "Partilha"), re.M):
+        cells = [c.strip() for c in m.group(2).strip("|").split("|")]
+        itens[m.group(1)] = {"produtos": ABERTO_RE.findall(cells[1]) if len(cells) > 1 else [],
+                             "situacao": cells[2] if len(cells) > 2 else ""}
+    estagios = {}
+    for m in re.finditer(r"^\|\s*(J\d+)\s*\|(.*)$", _section(text, "Estágios da jornada"), re.M):
+        cells = [c.strip() for c in m.group(2).strip("|").split("|")]
+        estagios[m.group(1)] = {"dono": ABERTO_RE.findall(cells[0]) if cells else [],
+                                "passagem": ABERTO_RE.findall(cells[1]) if len(cells) > 1 else []}
+    return {"separacao": int(sep.group(1)) if sep else None, "produtos": produtos, "itens": itens, "estagios": estagios}
+
+
+def _sha(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def _git(root: Path, *args: str) -> str:
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() if r.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def estrategia_do_produto(text: str, slug: str, nome: str) -> str | None:
+    """Converte a estratégia de vários produtos na estratégia de um produto, no formato padrão."""
+    heads = list(PROD_RE.finditer(text))
+    if not heads:
+        return None
+    comum = text[:heads[0].start()]
+    comum = re.sub(r"^# .*$", f"# Módulo 2 — Estratégia: {nome}", comum, count=1, flags=re.M)
+    for i, h in enumerate(heads):
+        if h.group(1) != slug:
+            continue
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        bloco = re.sub(r"^###(?!#)", "##", text[h.end():end].strip("\n"), flags=re.M)
+        nota = (f"> Derivado da estratégia da imersão para o produto `{slug}`. As seções comuns vêm do tronco; "
+                "as seções deste produto estão no formato padrão da esteira.\n")
+        return f"{comum.rstrip()}\n\n{nota}\n{bloco}\n"
+    return None
+
+
+APROVACOES_VAZIO = """# Aprovações e Registro: {nome}
+
+> Arquivo de registro. Recebe linhas novas; linhas existentes não são reescritas. As aprovações dos módulos herdados estão no repositório da imersão.
+
+## Aprovações
+
+| Módulo | Aprovador (papel) | Nome | Data | Verificação | Revisão independente | Pendências aceitas |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+
+## Etapas opcionais
+
+| Etapa | Executada | Decisão de quem | Motivo / risco aceito |
+| :--- | :--- | :--- | :--- |
+
+## Alterações em artefatos já aprovados
+
+| Data | Artefato | O que mudou | Motivo |
+| :--- | :--- | :--- | :--- |
+"""
+
+
+def _interface_url(repo: str, slug: str) -> str:
+    m = re.match(r"https://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$", repo)
+    if m:
+        return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/main/iniciativas/{slug}/interface.md"
+    return f"{repo.rstrip('/')}/iniciativas/{slug}/interface.md" if repo and repo != "—" else ""
+
+
+def derivar(tronco: Path, slug: str, destino: Path) -> int:
+    from datetime import date
+    mapa = partilha(tronco)
+    if not mapa:
+        print("partilha.md não encontrado no tronco.", file=sys.stderr)
+        return 1
+    if slug not in mapa["produtos"]:
+        print(f"Produto '{slug}' não consta em partilha.md. Produtos: {', '.join(mapa['produtos']) or 'nenhum'}", file=sys.stderr)
+        return 1
+    sep = mapa["separacao"]
+    if sep not in (3, 4):
+        print("partilha.md: informe '**Ponto de separação:** Módulo 3' ou 'Módulo 4'.", file=sys.stderr)
+        return 1
+    herdar = ["evidencias.md", "01-discovery.md", "partilha.md"] + (["03-modelagem.md"] if sep == 4 else [])
+    faltam = [f for f in herdar + ["02-estrategia.md"] if not (tronco / f).exists()]
+    if faltam:
+        print(f"Tronco incompleto para a separação no Módulo {sep}: falta {', '.join(faltam)}", file=sys.stderr)
+        return 1
+    if destino.exists() and any(destino.iterdir()):
+        print(f"Destino já existe e não está vazio: {destino}", file=sys.stderr)
+        return 1
+    nome = mapa["produtos"][slug]["nome"]
+    estr = estrategia_do_produto(read(tronco / "02-estrategia.md"), slug, nome)
+    if estr is None:
+        print(f"02-estrategia.md do tronco não tem a seção '## Produto: `{slug}` — ...'.", file=sys.stderr)
+        return 1
+    destino.mkdir(parents=True, exist_ok=True)
+    for f in herdar:
+        (destino / f).write_bytes((tronco / f).read_bytes())
+    (destino / "02-estrategia.md").write_text(estr, encoding="utf-8")
+    if (tronco / "contexto.md").exists():
+        ctx = read(tronco / "contexto.md")
+        ctx = re.sub(r"(\*\*Slug\*\* \| )`[^`]*`", rf"\1`{slug}`", ctx, count=1)
+        (destino / "contexto.md").write_text(ctx, encoding="utf-8")
+    (destino / "aprovacoes.md").write_text(APROVACOES_VAZIO.format(nome=nome), encoding="utf-8")
+    herdados = herdar + ["02-estrategia.md"]
+    origem = {
+        "produto": slug, "nome": nome, "separacao": sep, "data": date.today().isoformat(),
+        "tronco": {"repositorio": _git(tronco, "config", "--get", "remote.origin.url"),
+                   "commit": _git(tronco, "rev-parse", "--short", "HEAD"), "iniciativa": tronco.resolve().name},
+        "herdados": {f: _sha(destino / f) for f in herdados},
+    }
+    (destino / "origem.json").write_text(json.dumps(origem, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    viz = [{"produto": s, "interface": _interface_url(p["repo"], s)} for s, p in mapa["produtos"].items() if s != slug]
+    (destino / "vizinhos.json").write_text(json.dumps(viz, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    meus = sorted(k for k, v in mapa["itens"].items() if slug in v["produtos"])
+    estagios = sorted(k for k, v in mapa["estagios"].items() if slug in v["dono"])
+    print(f"derivado  {slug} -> {destino}")
+    print(f"herdados  {', '.join(herdados)} (somente leitura; alterações são feitas no tronco)")
+    print(f"itens     {', '.join(meus) or 'nenhum atribuído'}")
+    if sep == 4:
+        print(f"estágios  {', '.join(estagios) or 'nenhum atribuído'}")
+    print(f"vizinhos  {', '.join(v['produto'] for v in viz) or 'nenhum'} (confira os caminhos em vizinhos.json)")
+    print(f"próximo   Módulo {sep}")
+    return 0
+
+
+# ---------------------------------------------------------------- interface e vizinhança
+
+def _ff_extra(root: Path) -> dict[str, dict]:
+    """Campos do Feature Frame usados na interface: dor, situação, dependências."""
+    path = root / "04-feature-frames.md"
+    out: dict[str, dict] = {}
+    if not path.exists():
+        return out
+    text = read(path)
+    heads = list(re.finditer(r"^### (FF-\d+) — (.+)$", text, re.M))
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        block = text[h.end():end]
+        field = lambda name: (re.search(rf"^\|\s*\*\*{re.escape(name)}[^|]*\*\*\s*\|\s*(.*?)\s*\|\s*$", block, re.M) or [None, ""])[1]
+        out[h.group(1)] = {
+            "dor": ", ".join(re.findall(r"\bP\d+\b", field("Dor atendida"))) or "—",
+            "situacao": field("Situação"),
+            "depende": re.findall(r"([a-z0-9-]+):(FF-\d+)", field("Depende de")),
+            "fornece": re.findall(r"([a-z0-9-]+)(?::(FF-\d+))?", field("Fornece para").replace("`", "")) if field("Fornece para") not in ("", "—") else [],
+        }
+    return out
+
+
+def interface_texto(root: Path) -> str:
+    origem = json.loads(read(root / "origem.json")) if (root / "origem.json").exists() else {}
+    slug = origem.get("produto", root.name)
+    frames = feature_frames(root)
+    extra = _ff_extra(root)
+    t06 = read(root / "06-handoff.md") if (root / "06-handoff.md").exists() else ""
+    t07 = read(root / "07-diagnostico-comportamental.md") if (root / "07-diagnostico-comportamental.md").exists() else ""
+    issues = set(re.findall(r"^### ISSUE (FF-\d+)", t06, re.M))
+    L = [f"# Interface do produto: `{slug}`", "",
+         "> Gerado por `iniciativa.py publicar`. Não editar: altere os artefatos e gere de novo. "
+         "É o único arquivo deste produto que os produtos vizinhos leem.", "",
+         f"- **Tronco:** {origem.get('tronco', {}).get('iniciativa') or '—'}, versão {origem.get('tronco', {}).get('commit') or 'não registrada'}", "",
+         "## Feature Frames", "",
+         "| ID | Nome | MVP | Situação | Dor | Estágio | Depende de | Fornece para |", "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |"]
+    for f in frames:
+        e = extra.get(f["id"], {})
+        sit = e.get("situacao") or ("Especificado" if f["id"] in issues else "Proposto")
+        dep = ", ".join(f"{p}:{i}" for p, i in e.get("depende", [])) or "—"
+        forn = ", ".join(f"{p}:{i}" if i else p for p, i in e.get("fornece", []) if p) or "—"
+        L.append(f"| {f['id']} | {f['nome']} | {'Sim' if f['mvp'] else 'Não'} | {sit} | {e.get('dor', '—')} | "
+                 f"{', '.join(re.findall(r'J[0-9]+', f['estagio'])) or '—'} | {dep} | {forn} |")
+    L += ["", "## Out of Scope", "", "| Feature Frame | Limite |", "| :--- | :--- |"]
+    L += [f"| {f['id']} | {l} |" for f in frames for l in f["oos"]]
+    eventos = sorted(set(re.findall(r"`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`", _section(t06, "Plano de Instrumentação"))))
+    L += ["", "## Eventos instrumentados", ""] + ([f"- `{e}`" for e in eventos] or ["Nenhum registrado."])
+    apis = re.findall(r"^\|\s*(GET|POST|PUT|PATCH|DELETE)\s*\|\s*`([^`]+)`\s*\|\s*([^|]*)\|", t06, re.M)
+    L += ["", "## Contratos de API", ""]
+    L += (["| Método | Caminho | Descrição |", "| :--- | :--- | :--- |"] + [f"| {m} | `{p}` | {d.strip()} |" for m, p, d in apis]) if apis else ["Nenhum registrado."]
+    m_dados = re.search(r"^### Estrutura de Dados\s*\n(.*?)(?=^#{2,3} |\Z)", t06, re.M | re.S)
+    entidades = sorted(set(re.findall(r"^\|\s*([A-ZÀ-Ú][\wÀ-ú]+)\s*\|\s*`", m_dados.group(1) if m_dados else "", re.M)))
+    L += ["", "## Entidades de dados", ""] + ([f"- {e}" for e in entidades] or ["Nenhuma registrada."])
+    recl = re.findall(r"^\|\s*([SC]\d+)[^|]*\|\s*([^|]+)\|\s*([^|]+)\|", _section(t07, "Revisão da Matriz CSD"), re.M)
+    L += ["", "## Itens do tronco reclassificados por este produto", ""]
+    L += (["| Item | De | Para |", "| :--- | :--- | :--- |"] + [f"| {i} | {a.strip()} | {b.strip()} |" for i, a, b in recl]) if recl else ["Nenhum."]
+    return "\n".join(L) + "\n"
+
+
+def publicar(root: Path, check: bool) -> int:
+    if not (root / "04-feature-frames.md").exists():
+        print("04-feature-frames.md não encontrado: não há o que publicar.", file=sys.stderr)
+        return 1
+    new = interface_texto(root)
+    path = root / "interface.md"
+    old = read(path) if path.exists() else ""
+    if check:
+        if old != new:
+            print("ERRO  interface.md desatualizado (execute: iniciativa.py publicar)")
+        return 0 if old == new else 1
+    if old != new:
+        path.write_text(new, encoding="utf-8")
+        print("publicado  interface.md")
+    else:
+        print("ok  interface.md já está atualizado")
+    return 0
+
+
+def _ler_interface(text: str) -> dict:
+    ffs = {}
+    for m in re.finditer(r"^\|\s*(FF-\d+)\s*\|(.*)$", _section(text, "Feature Frames"), re.M):
+        c = [x.strip() for x in m.group(2).strip("|").split("|")]
+        if len(c) >= 7:
+            ffs[m.group(1)] = {"nome": c[0], "mvp": c[1] == "Sim", "situacao": c[2], "dor": re.findall(r"P\d+", c[3]),
+                               "depende": re.findall(r"([a-z0-9-]+):(FF-\d+)", c[5])}
+    return {
+        "ffs": ffs,
+        "eventos": set(re.findall(r"^- `([^`]+)`", _section(text, "Eventos instrumentados"), re.M)),
+        "entidades": set(re.findall(r"^- (.+)$", _section(text, "Entidades de dados"), re.M)),
+        "recl": re.findall(r"^\|\s*([SC]\d+)\s*\|\s*([^|]+)\|\s*([^|]+)\|", _section(text, "Itens do tronco reclassificados"), re.M),
+        "tronco": (re.search(r"\*\*Tronco:\*\*\s*(.+)", text) or [None, ""])[1].strip(),
+    }
+
+
+def vizinhos(root: Path) -> int:
+    import difflib
+    import urllib.request
+    cfg_path = root / "vizinhos.json"
+    if not cfg_path.exists():
+        print("vizinhos.json não encontrado: esta iniciativa não tem produtos vizinhos registrados.")
+        return 0
+    if publicar(root, False):
+        return 1
+    meu_slug = json.loads(read(root / "origem.json")).get("produto", root.name) if (root / "origem.json").exists() else root.name
+    eu = _ler_interface(read(root / "interface.md"))
+    cache = root / "vizinhos"
+    cache.mkdir(exist_ok=True)
+    err, warn = [], []
+    for v in json.loads(read(cfg_path)):
+        slug, src = v["produto"], v.get("interface", "")
+        try:
+            if src.startswith(("http://", "https://")):
+                with urllib.request.urlopen(src, timeout=30) as resp:
+                    novo = resp.read().decode("utf-8")
+            else:
+                p = Path(src) if Path(src).is_absolute() else (root / src)
+                novo = read(p)
+        except Exception as exc:  # leitura do vizinho é melhor esforço
+            warn.append(f"{slug}: interface não acessível em '{src}' ({type(exc).__name__}); usando a última cópia, se houver")
+            novo = None
+        arq = cache / f"{slug}.md"
+        antigo = read(arq) if arq.exists() else ""
+        if novo is None:
+            if not antigo:
+                continue
+            novo = antigo
+        elif novo != antigo:
+            diff = [l for l in difflib.unified_diff(antigo.splitlines(), novo.splitlines(), lineterm="", n=0)
+                    if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+            if antigo:
+                print(f"MUDOU  {slug}: {len(diff)} linha(s) desde a última leitura")
+                for l in diff[:40]:
+                    print(f"    {l}")
+                if len(diff) > 40:
+                    print(f"    ... mais {len(diff) - 40} linha(s); veja vizinhos/{slug}.md")
+            else:
+                print(f"NOVO   {slug}: primeira leitura da interface, gravada em vizinhos/{slug}.md")
+            arq.write_text(novo, encoding="utf-8")
+        else:
+            print(f"igual  {slug}: sem mudanças desde a última leitura")
+        ele = _ler_interface(novo)
+        for fid, f in eu["ffs"].items():
+            for prod, dep in f["depende"]:
+                if prod != slug:
+                    continue
+                alvo = ele["ffs"].get(dep)
+                if not alvo:
+                    err.append(f"{fid} depende de {slug}:{dep}, que não existe na interface de {slug}")
+                elif "remov" in alvo["situacao"].lower():
+                    err.append(f"{fid} depende de {slug}:{dep}, marcado como removido")
+                elif not alvo["mvp"]:
+                    warn.append(f"{fid} depende de {slug}:{dep} ({alvo['nome']}), que está fora do MVP de {slug}")
+        for fid, f in ele["ffs"].items():
+            for prod, dep in f["depende"]:
+                if prod == meu_slug and dep not in eu["ffs"]:
+                    err.append(f"{slug}:{fid} depende de {meu_slug}:{dep}, que não existe neste produto")
+        for fid, f in eu["ffs"].items():
+            for oid, o in ele["ffs"].items():
+                comuns = set(f["dor"]) & set(o["dor"])
+                if comuns and f["mvp"] and o["mvp"]:
+                    warn.append(f"sobreposição: {fid} e {slug}:{oid} atendem a mesma dor ({', '.join(sorted(comuns))})")
+        norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+        for kind, a, b in (("evento", eu["eventos"], ele["eventos"]), ("entidade", eu["entidades"], ele["entidades"])):
+            for x in sorted(a):
+                for y in sorted(b):
+                    if x != y and (norm(x) == norm(y) or difflib.SequenceMatcher(None, norm(x), norm(y)).ratio() >= 0.85):
+                        warn.append(f"vocabulário: {kind} '{x}' aqui e '{y}' em {slug} parecem a mesma coisa com nomes diferentes")
+        for item, de, para in ele["recl"]:
+            warn.append(f"{slug} reclassificou {item} do tronco: {de.strip()} → {para.strip()}; confira se este produto depende desse item")
+        if eu["tronco"] and ele["tronco"] and eu["tronco"] != ele["tronco"]:
+            warn.append(f"versões diferentes do tronco: aqui '{eu['tronco']}', em {slug} '{ele['tronco']}'")
+    for w in warn:
+        print(f"AVISO  {w}")
+    for e in err:
+        print(f"ERRO   {e}")
+    print(f"\n{len(err)} erro(s), {len(warn)} aviso(s)")
+    return 1 if err else 0
+
+
+def verificar_produtos(root: Path, err: list[str], warn: list[str], done: list[str]) -> None:
+    mapa = partilha(root)
+    origem_path = root / "origem.json"
+    if origem_path.exists():
+        origem = json.loads(read(origem_path))
+        for f, h in origem.get("herdados", {}).items():
+            if not (root / f).exists():
+                err.append(f"{f}: artefato herdado do tronco ausente")
+            elif _sha(root / f) != h:
+                err.append(f"{f}: artefato herdado foi alterado neste produto; mudanças devem ser feitas no tronco e derivadas de novo")
+        slug = origem["produto"]
+        if mapa and mapa["estagios"]:
+            for f in feature_frames(root):
+                for j in re.findall(r"J\d+", f["estagio"]):
+                    dono = mapa["estagios"].get(j, {}).get("dono", [])
+                    if dono and slug not in dono:
+                        warn.append(f"04-feature-frames.md: {f['id']} atua no estágio {j}, que pertence a {', '.join(dono)}")
+        if (root / "04-feature-frames.md").exists():
+            if not (root / "interface.md").exists() or read(root / "interface.md") != interface_texto(root):
+                err.append("interface.md ausente ou desatualizado (execute: iniciativa.py publicar)")
+        done.append(f"instância do produto {slug}: artefatos herdados íntegros, estágios e interface")
+    elif mapa:
+        if mapa["separacao"] not in (3, 4):
+            err.append("partilha.md: ponto de separação ausente (Módulo 3 ou Módulo 4)")
+        if len(mapa["produtos"]) < 2:
+            warn.append("partilha.md: menos de dois produtos; o mapa de partilha só é necessário com mais de um")
+        if (root / "01-discovery.md").exists():
+            itens01 = set(re.findall(r"^\|\s*([PS]\d+)\s*\|", read(root / "01-discovery.md"), re.M))
+            for i in sorted(itens01 - set(mapa["itens"]), key=lambda s: (s[0], int(s[1:]))):
+                err.append(f"partilha.md: {i} não foi atribuído a nenhum produto nem marcado como sem dono")
+        for i, v in sorted(mapa["itens"].items()):
+            for p in v["produtos"]:
+                if p not in mapa["produtos"]:
+                    err.append(f"partilha.md: {i} atribuído a produto inexistente '{p}'")
+            if i.startswith("P") and not v["produtos"]:
+                warn.append(f"partilha.md: a dor {i} está sem dono")
+        if (root / "02-estrategia.md").exists():
+            secoes = {m[0] for m in PROD_RE.findall(read(root / "02-estrategia.md"))}
+            for p in sorted(set(mapa["produtos"]) - secoes):
+                err.append(f"02-estrategia.md: falta a seção '## Produto: `{p}` — ...' com Visão e OKRs")
+        if mapa["separacao"] == 4 and (root / "03-modelagem.md").exists():
+            estagios03 = set(re.findall(r"^\|\s*(J\d+)\s*\|", read(root / "03-modelagem.md"), re.M))
+            for j in sorted(estagios03 - {k for k, v in mapa["estagios"].items() if v["dono"]}):
+                err.append(f"partilha.md: estágio {j} da jornada sem produto dono")
+        done.append(f"mapa de partilha: {len(mapa['produtos'])} produtos, {len(mapa['itens'])} itens, {len(mapa['estagios'])} estágios")
+
+
 def main() -> int:
     args = sys.argv[1:]
-    if len(args) < 2 or args[0] not in ("numerar", "citar", "montar", "verificar"):
+    comandos = ("numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos")
+    if len(args) < 2 or args[0] not in comandos:
         print(__doc__)
         return 2
     root = Path(args[1])
@@ -422,6 +806,15 @@ def main() -> int:
         return citar(root, args[2:])
     if args[0] == "montar":
         return montar(root, "--checar" in args[2:])
+    if args[0] == "derivar":
+        if len(args) != 4:
+            print("Uso: iniciativa.py derivar <tronco> <produto> <destino>", file=sys.stderr)
+            return 2
+        return derivar(root, args[2], Path(args[3]))
+    if args[0] == "publicar":
+        return publicar(root, "--checar" in args[2:])
+    if args[0] == "vizinhos":
+        return vizinhos(root)
     return verificar(root)
 
 

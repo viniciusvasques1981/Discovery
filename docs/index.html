@@ -198,6 +198,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <li><a href="#trilhas">Trilhas</a></li>
           <li><a href="#jornada-completa">Médios e grandes</a></li>
           <li><a href="#jornada-pocket">Pequenas melhorias</a></li>
+          <li><a href="#varios-produtos">Vários produtos</a></li>
           <li><a href="#uso">Como usar</a></li>
           <li><a href="#componentes">Componentes</a></li>
         </ul>
@@ -220,7 +221,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
         <span class="rl">Do material bruto da imersão ao handoff técnico</span>
       </h1>
       <p class="sub">Um conjunto de agentes e skills de IA que conduz uma iniciativa de produto em módulos encadeados. Cada módulo recebe o resumo do anterior, para que o propósito definido com o sponsor chegue intacto aos critérios de aceite e ao assistente de código.</p>
-      <p class="proof"><span><b>14</b> skills</span><span><b>6</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
+      <p class="proof"><span><b>15</b> skills</span><span><b>6</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
       <div class="btns">
         <a class="btn primary" href="https://github.com/viniciusvasques1981/Discovery" target="_blank" rel="noopener">Ver o repositório</a>
         <a class="btn" href="#uso">Como usar</a>
@@ -481,6 +482,42 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
     </div>
   </section>
 
+  <section class="section" id="varios-produtos">
+    <div class="wrap">
+      <div class="sh">
+        <span class="eyebrow">Vários produtos da mesma imersão</span>
+        <h2>Uma origem, repositórios separados, produtos conectados</h2>
+        <p>Quando a imersão aponta para mais de um produto, ela ganha um repositório próprio, dono da origem. Cada produto segue no seu, a partir do Módulo 4, e continua sabendo como o outro evolui.</p>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <p class="panel-t">Da imersão aos produtos</p>
+        <p class="panel-n">Persona e jornada são feitas em conjunto. A passagem do usuário de um produto para o outro já revela os pontos de integração.</p>
+        <ol class="rail" style="--n:6">
+          <li class="key"><span class="num">1</span><b>Discovery</b><span>Evidências comuns</span></li>
+          <li><span class="num">2</span><b>Estratégia</b><span>Visão e OKRs por produto</span></li>
+          <li><span class="num">3</span><b>Modelagem</b><span>Jornada conjunta</span></li>
+          <li class="key"><span class="num">Separação</span><b>Mapa de partilha</b><span>Dono de cada dor e estágio</span></li>
+          <li><span class="num">4 a 6</span><b>Cada produto</b><span>Escopo, telas e handoff</span></li>
+          <li class="post"><span class="num">Contínuo</span><b>Interface</b><span>Resumo lido pelo vizinho</span></li>
+        </ol>
+      </div>
+      <div class="features" style="margin-top:1.25rem">
+        <article class="card">
+          <h3>Mapa de partilha</h3>
+          <p>Declara qual produto assume cada dor, suposição e estágio da jornada. O script acusa o que ficou sem dono antes da separação.</p>
+        </article>
+        <article class="card">
+          <h3>Derivação</h3>
+          <p>Um comando cria a instância do produto com os artefatos herdados, que ficam somente leitura, e a estratégia já no formato de um produto.</p>
+        </article>
+        <article class="card">
+          <h3>Interface e vizinhança</h3>
+          <p>Cada produto publica um resumo gerado por script. O cruzamento aponta dependência quebrada, sobreposição e vocabulário divergente, sem ler os artefatos do outro.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="uso">
     <div class="wrap">
       <div class="sh">
@@ -571,6 +608,7 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
           <ul>
             <li>esteira-orchestration<span>Trilha, delegação, verificação e aprovações</span></li>
             <li>pocket-feature-frame<span>Trilha pocket</span></li>
+            <li>cross-product-alignment<span>Alinhamento entre produtos da mesma imersão</span></li>
             <li>artifact-evidence-review<span>Método da revisão independente</span></li>
             <li>get-more-perspectives<span>Painel de 3 a 5 pontos de vista</span></li>
             <li>match-my-writing-style<span>Textos no estilo do usuário</span></li>

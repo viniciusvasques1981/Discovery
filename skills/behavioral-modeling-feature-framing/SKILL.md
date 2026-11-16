@@ -75,6 +75,26 @@ Antes do recorte de MVP, submeter o catálogo ao Tech Lead (pessoa do time ou ag
 - **MVP (Sim/Não):** Classificar com base no menor conjunto funcional viável para entrega de valor. Critério: sem a funcionalidade, a Jornada To-Be não se completa de ponta a ponta para a Protopersona principal.
 - O índice ordena; não decide sozinho. Uma funcionalidade de índice baixo permanece no MVP quando a jornada não se completa sem ela.
 
+## Imersão com mais de um produto
+
+Aplicável quando existe `partilha.md` na iniciativa.
+
+**No tronco, com separação no Módulo 4.** O Módulo 3 é feito uma vez, para todos os produtos. A Jornada To-Be cobre o percurso completo do usuário, inclusive a passagem de um produto para outro. Ao concluir, fechar o mapa de partilha:
+
+- em "Estágios da jornada", atribuir um produto dono a cada estágio e marcar as passagens;
+- em "Pontos de integração previstos", registrar o que passa de um produto ao outro em cada passagem;
+- revisar a partilha de dores e suposições feita no Módulo 2.
+
+O tronco termina aqui. Não executar o Módulo 4 no tronco.
+
+**Na instância de um produto** (existe `origem.json`). Os artefatos herdados não são alterados. Na separação pelo Módulo 4, o Módulo 3 já veio pronto: começar pelo Módulo 4. Na separação pelo Módulo 3, executar o Módulo 3 apenas para este produto.
+
+No Módulo 4 de um produto:
+
+- derivar funcionalidades somente dos estágios que pertencem ao produto;
+- para cada ponto de integração previsto em `partilha.md`, preencher "Fornece para" no Feature Frame que entrega e "Depende de" (`produto:FF-NN`) no que consome; quando o identificador do outro lado ainda não existe, citar só o produto e completar depois;
+- ao concluir, executar a skill `cross-product-alignment`.
+
 ## Padrão de Entrega (Markdown)
 
 Usar os modelos `assets/03-modelagem.md` e `assets/04-feature-frames.md`.

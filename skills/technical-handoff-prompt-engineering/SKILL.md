@@ -106,4 +106,5 @@ python3 scripts/criar_issues.py iniciativas/<slug>/06-handoff.md --repo dono/rep
 ## Fechamento
 
 1. Executar `python3 scripts/iniciativa.py verificar iniciativas/<slug>`. O script confere: uma issue por Feature Frame do MVP, mínimo de três cenários por issue, blocos derivados atualizados e um evento para cada Key Result. Corrigir os erros e registrar o resultado na tabela "Verificação de rastreabilidade" do artefato.
-2. Atualizar apenas a seção "6. Handoff" de `contexto.md`, em linhas curtas: issues, eventos de instrumentação, linhas de base pendentes e pendências técnicas.
+2. Em produto derivado de imersão com vários produtos (existe `origem.json`), executar a skill `cross-product-alignment`: eventos, contratos e entidades passam a constar na interface lida pelos vizinhos.
+3. Atualizar apenas a seção "6. Handoff" de `contexto.md`, em linhas curtas: issues, eventos de instrumentação, linhas de base pendentes e pendências técnicas.
