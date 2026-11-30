@@ -207,6 +207,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <li><a href="#jornada-completa">Médios e grandes</a></li>
           <li><a href="#jornada-pocket">Pequenas melhorias</a></li>
           <li><a href="#varios-produtos">Vários produtos</a></li>
+          <li><a href="#frentes">Design e Produto</a></li>
           <li><a href="#uso">Como usar</a></li>
           <li><a href="#componentes">Componentes</a></li>
         </ul>
@@ -229,7 +230,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
         <span class="rl">Do material bruto da imersão ao handoff técnico</span>
       </h1>
       <p class="sub">Um conjunto de agentes e skills de IA que conduz uma iniciativa de produto em módulos encadeados. Cada módulo recebe o resumo do anterior, para que o propósito definido com o sponsor chegue intacto aos critérios de aceite e ao assistente de código.</p>
-      <p class="proof"><span><b>16</b> skills</span><span><b>7</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
+      <p class="proof"><span><b>22</b> skills</span><span><b>7</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
       <div class="btns">
         <a class="btn primary" href="https://github.com/viniciusvasques1981/Discovery" target="_blank" rel="noopener">Ver o repositório</a>
         <a class="btn" href="#uso">Como usar</a>
@@ -533,6 +534,59 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
     </div>
   </section>
 
+  <section class="section" id="frentes">
+    <div class="wrap">
+      <div class="sh">
+        <span class="eyebrow">Design e Produto em paralelo</span>
+        <h2>Duas frentes sobre a mesma iniciativa</h2>
+        <p>A trilha mede o tamanho da demanda; a frente indica quem produz cada artefato. As duas partilham o tronco e os arquivos de estado, trabalham em paralelo entre os módulos e convergem no Feature Frame e no Handoff.</p>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <p class="panel-t">Onde as frentes se encontram</p>
+        <p class="panel-n">Os pontos destacados exigem a aprovação das duas. Entre eles, cada frente atualiza só a própria seção do contexto.</p>
+        <ol class="rail" style="--n:5">
+          <li><span class="num">0 a 2</span><b>Tronco partilhado</b><span>Insumos, Discovery e Estratégia</span></li>
+          <li><span class="num">Em paralelo</span><b>Modelagem e One-Pager</b><span>Design: Módulo 3. Produto: One-Pager, Business Case (benefício) e Decision Memos</span></li>
+          <li class="key"><span class="num">4</span><b>Feature Frame</b><span>Recorte de MVP com as duas frentes</span></li>
+          <li><span class="num">Em paralelo</span><b>Prototipação e Roadmap</b><span>Design: Módulos 5 e 5B. Produto: Roadmap e Business Case (custo e retorno)</span></li>
+          <li class="key"><span class="num">6</span><b>Handoff</b><span>Issues, critérios e instrumentação</span></li>
+        </ol>
+      </div>
+      <div class="features" style="margin-top:1.25rem">
+        <article class="card">
+          <p class="ft">Frente de Design</p>
+          <p class="when">Exclusivos de Design: o que só a função produz.</p>
+          <ul>
+            <li><span>Módulos</span><span>3, 5 e 5B</span></li>
+            <li><span>Skills</span><span>systemic-ui-interaction-design, prototype-usability-testing</span></li>
+            <li><span>Agente</span><span>interface-designer</span></li>
+          </ul>
+        </article>
+        <article class="card pick">
+          <p class="ft">Partilhado</p>
+          <p class="when">As duas funções contribuem para o conteúdo.</p>
+          <ul>
+            <li><span>Módulos</span><span>0, 1, 2, 3B, 4, 6, 7 e 8</span></li>
+            <li><span>Agentes</span><span>source-documentalist, discovery-strategist, experience-modeler, handoff-tech-lead, growth-analyst</span></li>
+            <li><span>Transversais</span><span>orquestração, revisão independente, pocket</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="ft">Frente de Produto</p>
+          <p class="when">Documentos para quem decide, derivados dos módulos.</p>
+          <ul>
+            <li><span>One-Pager</span><span>Vale investir?</span></li>
+            <li><span>Business Case</span><span>O benefício paga o custo?</span></li>
+            <li><span>Decision Memo</span><span>O que se escolhe e o que se perde</span></li>
+            <li><span>Roadmap Narrative</span><span>Ordem, sem prometer data</span></li>
+            <li><span>Resumo Executivo</span><span>Conclusão em 250 palavras</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="panel-n" style="margin-top:1.25rem">Valores financeiros e datas só entram com fonte ou confirmação de uma pessoa; sem dado, o documento registra a lacuna. Um documento de Produto avisa quando o artefato de que deriva muda depois dele.</p>
+    </div>
+  </section>
+
   <section class="section" id="uso">
     <div class="wrap">
       <div class="sh">
@@ -643,6 +697,19 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
           </ul>
         </div>
       </div>
+      <div class="stack" style="margin-top:2rem">
+        <div>
+          <h3>Skills da frente de Produto</h3>
+          <ul>
+            <li>doc-brief<span>Leitor, decisão pedida e extensão, antes de escrever</span></li>
+            <li>product-one-pager<span>Aposta em uma página, após o Módulo 2</span></li>
+            <li>business-case<span>Benefício, custo e retorno, sem estimar o que falta</span></li>
+            <li>decision-memo<span>Decisão com opções, trade-off e reversibilidade</span></li>
+            <li>roadmap-narrative<span>Horizontes sem datas, após o Módulo 4</span></li>
+            <li>executive-summary<span>Conclusão primeiro, até 250 palavras</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -660,6 +727,10 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
         <article class="card">
           <h3>Depende do material bruto</h3>
           <p>Uma reunião mal conduzida ou mal transcrita produz uma Matriz CSD fraca. A leitura de imagens, boards e gravações varia conforme o modelo e precisa de validação humana.</p>
+        </article>
+        <article class="card">
+          <h3>Paralelismo entre frentes não foi testado</h3>
+          <p>A divisão em frentes e a classificação do que é partilhado são uma proposta. O trabalho concorrente de duas pessoas, conversas ou subagentes não foi testado nas plataformas.</p>
         </article>
         <article class="card">
           <h3>Ainda é uma hipótese de processo</h3>

@@ -29,6 +29,8 @@ O trabalho é dividido em duas partes. O script confere tudo o que é mecânico.
 
 Artefatos de etapas opcionais (2B, 3B, 5B) entram no bloco em que foram produzidos.
 
+Documentos de `produto/` existentes (frente de Produto) entram no bloco em que foram elaborados. Conferir se cada afirmação do documento está sustentada pelo artefato de base e pela evidência citada, e se o documento não acrescenta fato que os artefatos não contêm (em especial o Resumo Executivo e o Business Case).
+
 ## Regras de execução
 
 1. O revisor aponta; não corrige. A correção cabe ao agente do módulo.

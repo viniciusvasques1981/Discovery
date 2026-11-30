@@ -18,7 +18,11 @@
         "00-insumos/INVENTARIO.md"
       ],
       "aprovador": "Product Manager",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "1",
@@ -37,7 +41,11 @@
         "01-discovery.md"
       ],
       "aprovador": "Sponsor",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "2",
@@ -55,7 +63,11 @@
         "02-estrategia.md"
       ],
       "aprovador": "Sponsor",
-      "revisao": true
+      "revisao": true,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "2B",
@@ -73,7 +85,11 @@
         "02b-validacao-hipoteses.md"
       ],
       "aprovador": "Product Manager",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "3",
@@ -91,7 +107,10 @@
         "03-modelagem.md"
       ],
       "aprovador": "Product Manager",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design"
+      ]
     },
     {
       "id": "3B",
@@ -109,7 +128,11 @@
         "03b-arvore-oportunidades.md"
       ],
       "aprovador": "Product Manager",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "4",
@@ -129,7 +152,11 @@
         "04-feature-frames.md"
       ],
       "aprovador": "Product Manager e Tech Lead",
-      "revisao": true
+      "revisao": true,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "5",
@@ -147,7 +174,10 @@
         "05-prototipacao.md"
       ],
       "aprovador": "Product Designer",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design"
+      ]
     },
     {
       "id": "5B",
@@ -165,7 +195,10 @@
         "05b-teste-usabilidade.md"
       ],
       "aprovador": "Product Designer",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design"
+      ]
     },
     {
       "id": "6",
@@ -183,7 +216,11 @@
         "06-handoff.md"
       ],
       "aprovador": "Tech Lead",
-      "revisao": true
+      "revisao": true,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "7",
@@ -201,7 +238,11 @@
         "07-diagnostico-comportamental.md"
       ],
       "aprovador": "Product Manager",
-      "revisao": false
+      "revisao": false,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "id": "8",
@@ -219,7 +260,11 @@
         "08-experimentos.md"
       ],
       "aprovador": "Product Manager",
-      "revisao": true
+      "revisao": true,
+      "frentes": [
+        "design",
+        "produto"
+      ]
     }
   ],
   "transversais": [
@@ -235,6 +280,10 @@
       ],
       "artefatos": [
         "revisoes.md"
+      ],
+      "frentes": [
+        "design",
+        "produto"
       ]
     },
     {
@@ -247,6 +296,10 @@
       "agentes": [],
       "artefatos": [
         "ajustes/AJ-NN-<slug>.md"
+      ],
+      "frentes": [
+        "design",
+        "produto"
       ]
     },
     {
@@ -260,6 +313,10 @@
       "artefatos": [
         "contexto.md",
         "aprovacoes.md"
+      ],
+      "frentes": [
+        "design",
+        "produto"
       ]
     },
     {
@@ -273,6 +330,10 @@
       "artefatos": [
         "interface.md",
         "vizinhos/"
+      ],
+      "frentes": [
+        "design",
+        "produto"
       ]
     },
     {
@@ -283,7 +344,11 @@
         "get-more-perspectives"
       ],
       "agentes": [],
-      "artefatos": []
+      "artefatos": [],
+      "frentes": [
+        "design",
+        "produto"
+      ]
     },
     {
       "nome": "Estilo de escrita",
@@ -293,7 +358,82 @@
         "match-my-writing-style"
       ],
       "agentes": [],
-      "artefatos": []
+      "artefatos": [],
+      "frentes": [
+        "design",
+        "produto"
+      ]
+    },
+    {
+      "nome": "Comunicação e decisão (frente de Produto)",
+      "tipo": "Skills",
+      "funcao": "Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira",
+      "skills": [
+        "doc-brief",
+        "product-one-pager",
+        "business-case",
+        "decision-memo",
+        "roadmap-narrative",
+        "executive-summary"
+      ],
+      "agentes": [],
+      "artefatos": [
+        "produto/*.md",
+        "produto/decisoes/DEC-NN-<slug>.md"
+      ],
+      "frentes": [
+        "produto"
+      ]
+    }
+  ],
+  "documentos_produto": [
+    {
+      "skill": "doc-brief",
+      "documento": "Brief do documento",
+      "artefato": "bloco `## Brief` de cada documento",
+      "quando": "Antes de qualquer documento da frente de Produto",
+      "le": "—",
+      "responde": "Quem lê, o que decide e quanto cabe?"
+    },
+    {
+      "skill": "product-one-pager",
+      "documento": "One-Pager",
+      "artefato": "produto/one-pager.md",
+      "quando": "Após o Módulo 2",
+      "le": "01-discovery.md, 02-estrategia.md",
+      "responde": "Vale investir nesta aposta?"
+    },
+    {
+      "skill": "business-case",
+      "documento": "Business Case",
+      "artefato": "produto/business-case.md",
+      "quando": "Benefício após o Módulo 2; custo e retorno após o Módulo 4",
+      "le": "02-estrategia.md, 04-feature-frames.md",
+      "responde": "O benefício justifica o custo?"
+    },
+    {
+      "skill": "decision-memo",
+      "documento": "Decision Memo (com trade-off)",
+      "artefato": "produto/decisoes/DEC-NN-<slug>.md",
+      "quando": "Em cada decisão com mais de uma opção viável",
+      "le": "O artefato que originou a decisão",
+      "responde": "O que foi decidido, por quem, o que se perde e se pode ser desfeito?"
+    },
+    {
+      "skill": "roadmap-narrative",
+      "documento": "Roadmap Narrative",
+      "artefato": "produto/roadmap.md",
+      "quando": "Após o Módulo 4",
+      "le": "02-estrategia.md, 04-feature-frames.md",
+      "responde": "Em que ordem e por quê, sem prometer datas?"
+    },
+    {
+      "skill": "executive-summary",
+      "documento": "Resumo Executivo",
+      "artefato": "produto/resumo-executivo.md",
+      "quando": "Ao fim de cada bloco (módulos 2, 4, 6 e 8) ou sob demanda",
+      "le": "contexto.md e o artefato do bloco",
+      "responde": "Qual é a conclusão e o que se pede?"
     }
   ],
   "skills": {
@@ -413,6 +553,52 @@
     "source-intake-documentation": {
       "assets": [
         "insumo-derivado.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
+    "doc-brief": {
+      "assets": [
+        "produto-brief.md"
+      ],
+      "scripts": []
+    },
+    "product-one-pager": {
+      "assets": [
+        "produto-one-pager.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
+    "business-case": {
+      "assets": [
+        "produto-business-case.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
+    "decision-memo": {
+      "assets": [
+        "produto-decisao.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
+    "roadmap-narrative": {
+      "assets": [
+        "produto-roadmap.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
+    "executive-summary": {
+      "assets": [
+        "produto-resumo-executivo.md"
       ],
       "scripts": [
         "iniciativa.py"

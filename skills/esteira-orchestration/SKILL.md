@@ -23,6 +23,7 @@ A conversa principal coordena; o conteúdo fica nos arquivos.
 1. Criar `iniciativas/<slug>/` com `contexto.md` e `aprovacoes.md` (modelos em `assets/`) e a pasta `00-insumos/`. Material já em texto fica em `00-insumos/`; gravações, imagens, documentos e exportações de protótipo ou de board ficam em `00-insumos/originais/`; para protótipo lido por conector, uma nota com o link e os quadros lidos.
 2. Executar `python3 scripts/iniciativa.py inventariar iniciativas/<slug>`. Havendo original sem texto citável, delegar a Etapa 0 ao `source-documentalist` e pedir ao usuário a validação das conversões antes do Módulo 1. Conversão não validada não impede o avanço, mas suas evidências sustentam apenas Suposições.
 3. Definir a trilha e os aprovadores de cada módulo com o usuário. Registrar a trilha em `contexto.md`.
+4. Perguntar quais frentes estão ativas (Design, Produto ou ambas) e quem responde por cada uma. Uma pessoa pode acumular as duas. Registrar em `contexto.md`, na linha Frentes.
 
 ## Trilhas
 
@@ -44,6 +45,42 @@ As etapas opcionais podem ser escolhidas individualmente. Ao chegar ao ponto de 
 | 2B — Validação de Hipóteses | Há hipótese de risco alto cuja refutação mudaria a Visão de Produto ou o MVP | Funcionalidades construídas sobre suposição; validação só em produção |
 | 3B — Árvore de Oportunidades | Há mais de uma solução plausível por dor, ou stakeholders chegaram com soluções prontas | Primeira solução proposta é adotada sem comparação |
 | 5B — Teste de Usabilidade | Fluxo novo para a Protopersona, tarefa crítica ou Feature Frame com Confiança Baixa | Problemas de usabilidade detectados só em produção |
+
+## Frentes paralelas: Design e Produto
+
+A trilha define o tamanho da iniciativa. A **frente** define quem produz o quê. As duas frentes trabalham sobre a mesma iniciativa e os mesmos arquivos de estado (`contexto.md`, `evidencias.md`, `aprovacoes.md`). Os componentes partilhados e os exclusivos de cada frente estão em `docs/mapa-da-esteira.md`, gerados de `esteira.json`.
+
+| Trecho | Design | Produto |
+| :--- | :--- | :--- |
+| Tronco partilhado | Módulos 0, 1 e 2 | Módulos 0, 1 e 2 |
+| Primeira janela paralela (após o 2, antes do 4) | Módulo 3 (3B, se escolhida) | One-Pager, Business Case (benefício), Decision Memos |
+| Convergência | Módulo 4: o recorte de MVP exige as duas frentes | Módulo 4 |
+| Segunda janela paralela (após o 4, antes do 6) | Módulos 5 e 5B | Roadmap Narrative, Business Case (custo e retorno) |
+| Convergência | Módulo 6 | Módulo 6 |
+| Pós-entrega | Módulos 7 e 8, em conjunto | Módulos 7 e 8, em conjunto |
+
+Documentos da frente de Produto, gerados a partir dos artefatos dos módulos:
+
+<!-- gerado:documentos-produto -->
+| Documento | Skill | Quando |
+| :--- | :--- | :--- |
+| Brief do documento | `doc-brief` | Antes de qualquer documento da frente de Produto |
+| One-Pager | `product-one-pager` | Após o Módulo 2 |
+| Business Case | `business-case` | Benefício após o Módulo 2; custo e retorno após o Módulo 4 |
+| Decision Memo (com trade-off) | `decision-memo` | Em cada decisão com mais de uma opção viável |
+| Roadmap Narrative | `roadmap-narrative` | Após o Módulo 4 |
+| Resumo Executivo | `executive-summary` | Ao fim de cada bloco (módulos 2, 4, 6 e 8) ou sob demanda |
+<!-- /gerado:documentos-produto -->
+
+Regras:
+
+1. Nenhuma frente avança sozinha no tronco partilhado.
+2. Cada frente atualiza apenas a própria seção de `contexto.md`: a de Design, as seções 3 e 5; a de Produto, a seção Produto. As seções partilhadas são atualizadas pelo módulo executado.
+3. Roadmap e a parte de custo do Business Case só começam com o Módulo 4 aprovado, pois dependem do recorte de MVP e do esforço revisado.
+4. Documento de `produto/` deriva dos artefatos e leva um carimbo de base (`iniciativa.py carimbar`). Se um artefato partilhado muda depois da aprovação, a alteração é registrada em `aprovacoes.md` e `verificar` avisa os documentos de produto desatualizados, que são revisados e carimbados de novo.
+5. O Resumo Executivo é elaborado ao fim de cada bloco de revisão (módulos 2, 4, 6 e 8) quando houver leitor que dependa dele; não é obrigatório.
+6. A aprovação de cada documento é de quem decide o conteúdo (sponsor, finanças, liderança). Decisões aprovadas entram na tabela Decisões de produto de `aprovacoes.md`.
+7. O paralelismo real exige duas pessoas, duas conversas ou subagentes concorrentes. Em uma conversa única, executar as frentes em sequência, ambas partindo da leitura de `contexto.md`. O comportamento com subagentes concorrentes não foi testado nas plataformas.
 
 ## Delegação
 
@@ -91,6 +128,8 @@ Condução:
 6. Mudança na origem (nova evidência, reclassificação da Matriz CSD) é feita no tronco, com aprovação do sponsor, e os produtos são derivados de novo ou registram a diferença.
 
 O material bruto (`00-insumos/`) permanece só no repositório da imersão.
+
+Frente de Produto em imersão com vários produtos (convenção ainda não testada): o One-Pager é elaborado no tronco, um por produto, com a Visão e os Key Results do produto; Business Case, Roadmap e Decision Memos pertencem ao repositório de cada produto, após a derivação, pois dependem do recorte de MVP e do esforço de cada um.
 
 ## Fechamento de cada módulo
 

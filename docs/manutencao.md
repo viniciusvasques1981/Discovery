@@ -51,6 +51,12 @@ A validação e a verificação do exemplo rodam em cada push e pull request (`.
 
 **Alterar a página `docs/index.html`.** Ela não é gerada. A validação confere apenas as contagens de skills e agentes.
 
+## Frentes de Design e de Produto
+
+Cada módulo e cada componente transversal em `esteira.json` tem o campo `frentes` (`design`, `produto` ou ambos). Skills e agentes herdam a classificação dos módulos e componentes que os citam: quem aparece nas duas frentes é partilhado.
+
+Critério: **partilhado** quando as duas funções contribuem para o conteúdo do artefato; **exclusivo** quando só uma o produz e a outra apenas o lê. A validação acusa módulo ou componente sem `frentes`, e skill de `documentos_produto` fora de um componente exclusivo da frente de Produto. Ao mudar a classificação, execute `sync`: as tabelas de partilha são geradas.
+
 ## Skill ou agente
 
 Critério em [mapa-da-esteira.md](mapa-da-esteira.md), seção "Skill ou agente".

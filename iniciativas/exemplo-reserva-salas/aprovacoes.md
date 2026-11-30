@@ -23,6 +23,12 @@
 | 3B — Árvore de Oportunidades | Não | Helena | As dores levam a uma solução direta; não havia soluções concorrentes na imersão |
 | 5B — Teste de Usabilidade | Não | Helena | Prazo. Risco aceito: problemas de usabilidade detectados só no Módulo 7 — o que ocorreu (achados A1 e A2) |
 
+## Decisões de produto
+
+| DEC | Decisão | Decisor | Data |
+| :--- | :--- | :--- | :--- |
+| DEC-01 | Recorte do MVP: FF-01, FF-02 e FF-03 (opção A) | Helena e Bianca | 2026-11-04 |
+
 ## Alterações em artefatos já aprovados
 
 | Data | Artefato | O que mudou | Motivo |

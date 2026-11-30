@@ -7,6 +7,7 @@
 | **Slug** | `[slug]` |
 | **Sponsor** | |
 | **Trilha** | Expressa / Completa |
+| **Frentes** | Design — [responsável]; Produto — [responsável] |
 | **Módulo atual** | |
 | **Última atualização** | AAAA-MM-DD |
 
@@ -48,6 +49,17 @@
 
 - **Achados priorizados:**
 - **Experimentos:**
+
+## Produto (comunicação e decisão)
+
+Seção da frente de Produto. A frente de Design não a altera, e a de Produto não altera as demais.
+
+- **One-Pager:** [não elaborado / uma linha]
+- **Business Case:** [não elaborado / benefício / completo, e o que está pendente de dados]
+- **Decisões:** DEC-01 — ; DEC-02 —
+- **Roadmap:** [não elaborado / uma linha]
+- **Resumo executivo:** [não elaborado / bloco resumido]
+- **Detalhes:** `produto/`
 
 ## Dúvidas abertas
 

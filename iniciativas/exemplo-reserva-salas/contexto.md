@@ -7,6 +7,7 @@
 | **Slug** | `exemplo-reserva-salas` |
 | **Sponsor** | Helena (Diretora de Operações) |
 | **Trilha** | Expressa |
+| **Frentes** | Design e Produto, ambas com Helena (sem designer no time) |
 | **Módulo atual** | 8 — plano de experimento elaborado; execução pendente |
 | **Última atualização** | 2027-02-15 |
 
@@ -47,6 +48,15 @@
 
 - **Achados priorizados:** A2 — rage click em "Confirmar reserva" (defeito em relação à especificação); A1 — dead click em células ocupadas (tratado no ajuste AJ-01).
 - **Experimentos:** EXP-01 — destaque do próximo horário livre; aguarda as correções I1 e I2, nova linha de base e cálculo de amostra.
+
+## Produto (comunicação e decisão)
+
+- **One-Pager:** elaborado após o Módulo 2; pede a confirmação do investimento do ciclo.
+- **Business Case:** versão de benefício e custo; retorno não calculado, faltam custo de conflito, tempo da recepção e custo da equipe `[pendente de dados]`.
+- **Decisões:** DEC-01 — recorte do MVP (opção A), aprovada.
+- **Roadmap:** FF-01, FF-03 e FF-02 em Agora; FF-04 em Próximo; FF-05 em Depois; sem datas.
+- **Resumo executivo:** bloco do Módulo 4.
+- **Detalhes:** `produto/`
 
 ## Dúvidas abertas
 
