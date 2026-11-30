@@ -13,7 +13,7 @@ Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores
     iniciativa.py citar     <dir> --evidencias    exibe cada evidência ao lado das linhas de origem
     iniciativa.py citar     <dir> --nao-citadas   exibe as linhas dos insumos que nenhuma evidência cita
     iniciativa.py montar    <dir> [--checar]      preenche os blocos derivados de 06-handoff.md
-    iniciativa.py verificar <dir>                 confere os artefatos; sai com código 1 se houver erro
+    iniciativa.py verificar <dir> [--parado-dias N]  confere os artefatos; sai com código 1 se houver erro. Avisa módulo sem aprovação há mais de N dias (padrão 14) e lista as lacunas de dado por etapa, sem bloquear
     iniciativa.py carimbar  <dir> <doc> [fontes]  grava em um documento de produto/ ou design/ a versão (hash) dos artefatos de que deriva
 
 Imersão com mais de um produto (o tronco é a iniciativa no repositório da imersão):
@@ -25,11 +25,14 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 TEXT_EXT = {".md", ".txt", ".vtt", ".srt", ".csv", ".tsv", ".log"}
 REF_RE = re.compile(r"D(\d+):L(\d+)(?:-L?(\d+))?")
+PARADO_DIAS = 14
 EVID_RE = re.compile(r"\bE\d{3}\b")
 MAX_LINE = 320
 BASE_RE = re.compile(r"^> \*\*Base:\*\*[ \t]*(.*)$", re.M)
@@ -287,9 +290,10 @@ def _section(text: str, title: str) -> str:
     return text[m.end():m.end() + nxt.start()] if nxt else text[m.end():]
 
 
-def verificar(root: Path) -> int:
+def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
     err: list[str] = []
     warn: list[str] = []
+    lacunas: list[str] = []
     done: list[str] = []
     exists = lambda n: (root / n).exists()
 
@@ -412,6 +416,7 @@ def verificar(root: Path) -> int:
     verificar_produtos(root, err, warn, done)
     verificar_documentos_produto(root, err, warn, done)
     verificar_documentos_design(root, err, warn, done)
+    verificar_andamento(root, warn, lacunas, done, parado_dias)
 
     if exists("contexto.md"):
         size = len(read(root / "contexto.md"))
@@ -422,10 +427,93 @@ def verificar(root: Path) -> int:
         print(f"AVISO  {w}")
     for e in err:
         print(f"ERRO   {e}")
+    for l in lacunas:
+        print(f"LACUNA {l}")
     for d in done:
         print(f"ok     {d}")
-    print(f"\n{len(err)} erro(s), {len(warn)} aviso(s)")
+    print(f"\n{len(err)} erro(s), {len(warn)} aviso(s), {len(lacunas)} lacuna(s) de dado")
     return 1 if err else 0
+
+
+# ---------------------------------------------------------------- andamento e lacunas de dado
+
+LACUNA_RE = re.compile(r"\[(pendente de dados|não validada|a validar com o time técnico)\]")
+MODULOS_ARQ = [("1", "01-discovery.md"), ("2", "02-estrategia.md"), ("2B", "02b-validacao-hipoteses.md"),
+               ("3", "03-modelagem.md"), ("3B", "03b-arvore-oportunidades.md"), ("4", "04-feature-frames.md"),
+               ("5", "05-prototipacao.md"), ("5B", "05b-teste-usabilidade.md"), ("6", "06-handoff.md"),
+               ("7", "07-diagnostico-comportamental.md"), ("8", "08-experimentos.md")]
+SEQUENCIA = ["1", "2", "3", "4", "5", "6"]
+
+
+def _ultima_alteracao(root: Path, rel: str) -> date:
+    """Data do último commit que tocou o arquivo; sem Git, a data de modificação."""
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=root, capture_output=True, text=True, timeout=20)
+        if r.returncode == 0 and r.stdout.strip():
+            return date.fromisoformat(r.stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return date.fromtimestamp((root / rel).stat().st_mtime)
+
+
+def _aprovacoes_registradas(root: Path) -> dict[str, tuple[date | None, str]]:
+    """Módulo aprovado (com data) -> (data, pendências aceitas), lidos da tabela Aprovações."""
+    arq = root / "aprovacoes.md"
+    out: dict[str, tuple[date | None, str]] = {}
+    if not arq.exists():
+        return out
+    for linha in _linhas_de_dados(_section(read(arq), "Aprovações")):
+        c = [x.strip() for x in linha.strip("|").split("|")]
+        m = re.match(r"(\d+B?)\b", c[0]) if c else None
+        if not m:
+            continue
+        d = re.search(r"\d{4}-\d{2}-\d{2}", c[3]) if len(c) > 3 else None
+        if d:  # sem data, a aprovação ainda não ocorreu
+            out[m.group(1).upper()] = (date.fromisoformat(d.group()), c[6] if len(c) > 6 else "")
+    return out
+
+
+def verificar_andamento(root: Path, warn: list[str], lacunas: list[str], done: list[str], parado_dias: int) -> None:
+    """Aponta módulo parado e dado ausente. O processo é assíncrono: nada aqui bloqueia, só informa."""
+    aprov = _aprovacoes_registradas(root)
+    hoje = date.today()
+    presentes = {mid: nome for mid, nome in MODULOS_ARQ if (root / nome).is_file()}
+    if not presentes:
+        return
+
+    for mid, nome in presentes.items():
+        achados: dict[str, list[int]] = {}
+        for i, linha in enumerate(read(root / nome).splitlines(), 1):
+            for marca in LACUNA_RE.findall(linha):
+                achados.setdefault(marca, []).append(i)
+        if achados:
+            total = sum(len(v) for v in achados.values())
+            detalhe = ", ".join(f"[{k}] ×{len(v)}" for k, v in achados.items())
+            linhas = sorted({n for v in achados.values() for n in v})
+            lacunas.append(f"{nome}: {total} pendência(s) de dado ({detalhe}; linha(s) {', '.join(map(str, linhas[:8]))}{'…' if len(linhas) > 8 else ''})")
+            if mid in aprov and aprov[mid][1].strip(" —-") == "":
+                warn.append(f"{nome}: aprovado com {total} pendência(s) de dado e sem registro em 'Pendências aceitas' de aprovacoes.md")
+
+    ctx = root / "contexto.md"
+    if ctx.exists():
+        duvidas = [l for l in _linhas_de_dados(_section(read(ctx), "Dúvidas abertas")) if l.strip("| ").split("|")[0].strip()]
+        if duvidas:
+            lacunas.append(f"contexto.md: {len(duvidas)} dúvida(s) aberta(s)")
+
+    for mid in SEQUENCIA:
+        nome = presentes.get(mid)
+        if nome and mid not in aprov:
+            dias = (hoje - _ultima_alteracao(root, nome)).days
+            if dias > parado_dias:
+                warn.append(f"{nome}: sem aprovação registrada há {dias} dias (limite de aviso: {parado_dias}). Processo assíncrono: o aviso não bloqueia")
+    if aprov:
+        for ant, prox in zip(SEQUENCIA, SEQUENCIA[1:]):
+            if ant in aprov and prox not in presentes and aprov[ant][0]:
+                dias = (hoje - aprov[ant][0]).days
+                if dias > parado_dias:
+                    warn.append(f"Módulo {ant} aprovado em {aprov[ant][0].isoformat()} e o Módulo {prox} não foi iniciado ({dias} dias; limite de aviso: {parado_dias})")
+                break
+    done.append(f"andamento: aprovação pendente há mais de {parado_dias} dias e lacunas de dado por etapa (avisos, sem bloqueio)")
 
 
 # ---------------------------------------------------------------- documentos de produto (frente de Produto)
@@ -1215,7 +1303,14 @@ def main() -> int:
         return vizinhos(root)
     if args[0] == "carimbar":
         return carimbar(root, args[2:])
-    return verificar(root)
+    dias = PARADO_DIAS
+    if "--parado-dias" in args[2:]:
+        i = args.index("--parado-dias")
+        if i + 1 >= len(args) or not args[i + 1].isdigit():
+            print("Uso: iniciativa.py verificar <dir> [--parado-dias N]", file=sys.stderr)
+            return 2
+        dias = int(args[i + 1])
+    return verificar(root, dias)
 
 
 if __name__ == "__main__":

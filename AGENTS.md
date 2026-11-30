@@ -50,7 +50,7 @@ Trilhas: **pocket** (ajuste pequeno, um documento, sem agentes), **expressa** (m
 9. **Vários produtos.** Quando a imersão origina mais de um produto, a iniciativa da imersão é o tronco e cada produto é derivado dela para o próprio repositório (`iniciativa.py derivar`). Artefatos herdados não são alterados no produto. Um produto lê do outro apenas o `interface.md`.
 10. **Formato.** Artefatos em português do Brasil, em Markdown, seguindo o modelo em `assets/` da skill. Gherkin com `# language: pt`.
 11. **Frentes.** Cada frente atualiza só a própria seção de `contexto.md`. Documentos de `produto/` derivam dos artefatos, começam por um Brief (leitor, decisão pedida, extensão) e levam carimbo de base (`iniciativa.py carimbar`). Valores financeiros e datas só com fonte ou confirmação; sem dado, `[pendente de dados]`.
-12. **Ritmo assíncrono.** O processo não impõe duração, horário nem sessão por módulo (como no Design Thinking e no Design Sprint). O avanço depende da aprovação humana, e o estado fica em `contexto.md` e `aprovacoes.md`, o que permite retomar o trabalho a qualquer momento.
+12. **Ritmo assíncrono.** O processo não impõe duração, horário nem sessão por módulo (como no Design Thinking e no Design Sprint). O avanço depende da aprovação humana, e o estado fica em `contexto.md` e `aprovacoes.md`, o que permite retomar o trabalho a qualquer momento. `iniciativa.py verificar` avisa módulo sem aprovação há mais de 14 dias (`--parado-dias N`) e lista as lacunas de dado de cada etapa (`LACUNA`); nenhum dos dois bloqueia o avanço.
 
 Os caminhos `assets/` e `scripts/` citados nas skills são relativos à pasta da skill. Neste repositório, os mesmos scripts também estão em `scripts/`, na raiz.
 
