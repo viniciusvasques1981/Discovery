@@ -63,7 +63,10 @@ iniciativas/<slug>/
 ├── produto/               frente de Produto: one-pager, business-case, roadmap, resumo-executivo e decisoes/DEC-NN-<slug>.md
 ├── partilha.md             só em imersão com vários produtos: o que cada produto herda
 ├── origem.json, interface.md, vizinhos/   só em produto derivado de uma imersão
-└── ajustes/               documentos da trilha pocket
+├── ajustes/               documentos da trilha pocket
+└── historico.jsonl, ia.json, .ia-logs/   gerados pela interface local (`scripts/interface.py`); fora do versionamento
 ```
+
+Interface local (opcional): `python3 scripts/interface.py`; ver `docs/interface.md`. Ela aciona CLIs de IA, mas as regras acima valem igual: a aprovação continua humana.
 
 Insumos podem conter dados confidenciais. `00-insumos/` não é versionado; a exceção é a iniciativa de exemplo, que é fictícia.

@@ -57,6 +57,10 @@ Cada módulo e cada componente transversal em `esteira.json` tem o campo `frente
 
 Critério: **partilhado** quando as duas funções contribuem para o conteúdo do artefato; **exclusivo** quando só uma o produz e a outra apenas o lê. A validação acusa módulo ou componente sem `frentes`, e skill de `documentos_produto` fora de um componente exclusivo da frente de Produto. Ao mudar a classificação, execute `sync`: as tabelas de partilha são geradas.
 
+## Interface local
+
+`scripts/interface.py` e `interface/` não são gerados. A interface lê `esteira.json` (módulos, frentes, skills e agentes) e os formatos de `aprovacoes.md`, `revisoes.md` e `contexto.md`. Se mudar o formato dessas tabelas ou o nome de uma seção, ajuste as funções `aprovacoes`, `pareceres` e `aprovar` de `scripts/interface.py`. `interface/ds/` é cópia do Design System do portfólio; atualize-a ao publicar nova versão do Design System. Os argumentos dos CLIs ficam em `interface/providers.json`.
+
 ## Skill ou agente
 
 Critério em [mapa-da-esteira.md](mapa-da-esteira.md), seção "Skill ou agente".

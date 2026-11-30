@@ -81,6 +81,10 @@ Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira
 | [`executive-summary`](skills/executive-summary/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
 <!-- /gerado:partilha-readme -->
 
+## Interface local
+
+`python3 scripts/interface.py` abre uma interface em `127.0.0.1` com a jornada de cada iniciativa (status e pendências por etapa, atalhos para os artefatos), entrada de insumos, escolha da IA por etapa entre os CLIs já autenticados (Claude Code, Gemini CLI, Codex CLI, Copilot CLI) e histórico do que cada IA fez. Detalhes e limites: `docs/interface.md`.
+
 ## Trilhas
 
 | Trilha | Composição | Indicação |

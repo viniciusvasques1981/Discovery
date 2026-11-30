@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esteira de Produto — interface local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/components.css">
+<style>
+@font-face{font-family:'Material Symbols Rounded';font-style:normal;font-weight:100 700;font-display:block;src:url(ds/fonts/material-symbols-rounded.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<style>
+/* Camada da interface: só tokens do Design System; nenhum valor de cor fixo. */
+*{box-sizing:border-box}
+html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--surface-base);color:var(--text-primary);font:var(--text-fontsize-m-regular);padding-top:var(--hdr,112px)}
+.no-icons .ds-icon{visibility:hidden}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:none;box-shadow:var(--shadow-focus);border-radius:var(--radius-200)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:var(--size-container-max,1440px);margin:0 auto;padding:var(--ds-gap-medium-s,24px) var(--ds-gap-medium-l,32px) 64px;display:flex;flex-direction:column;gap:var(--ds-gap-medium-s,24px)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.grow{flex:1 1 auto}
+.muted{color:var(--text-secondary)}
+.title{font:var(--text-fontsize-title-s-semi);color:var(--text-primary)}
+.sub{font:var(--text-fontsize-l-semi);color:var(--text-active)}
+.small{font:var(--text-fontsize-x-regular)}
+.semi{font:var(--text-fontsize-x-semi)}
+.mono{font-family:var(--font-mono);font-size:12px}
+/* campos */
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld>label{font:var(--text-fontsize-x-semi);color:var(--text-active)}
+.inp,.sel,.txt{font:var(--text-fontsize-m-regular);color:var(--text-primary);background:var(--surface-raised);border:var(--border-1) solid var(--border-strong);border-radius:var(--radius-300);padding:0 12px;min-height:var(--size-control-s,32px);width:100%}
+.txt{padding:12px;min-height:180px;resize:vertical;line-height:1.5}
+.sel{padding-right:8px}
+.inp:focus,.sel:focus,.txt:focus{outline:none;box-shadow:var(--shadow-popover);border-color:var(--text-brand)}
+.sel.compact{min-height:28px;font:var(--text-fontsize-x-regular);border-radius:var(--radius-200)}
+.hint{font:var(--text-fontsize-x-regular);color:var(--text-secondary)}
+/* IAs */
+.ia-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ia-row .ds-chip{cursor:default}
+.ia-dot{width:8px;height:8px;border-radius:var(--radius-900);display:inline-block;background:var(--feedback-positive-accent,var(--brand-feedback-positive))}
+.ia-off .ia-dot{background:var(--brand-neutral-medium)}
+/* trilho */
+.trail{display:flex;gap:0;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px;flex:1 0 84px;position:relative;background:none;border:0;cursor:pointer;color:var(--text-secondary);padding:0 4px}
+.node::before{content:"";position:absolute;top:19px;left:-50%;width:100%;height:2px;background:var(--border-default);z-index:0}
+.node:first-child::before{display:none}
+.node .dot{position:relative;z-index:1;width:40px;height:40px;border-radius:var(--radius-900);display:grid;place-items:center;background:var(--surface-raised);border:var(--border-2) solid var(--border-strong);color:var(--text-secondary)}
+.node.concluido .dot{background:var(--brand-feedback-positive);border-color:var(--brand-feedback-positive);color:var(--text-on-action)}
+.node.andamento .dot{background:var(--brand-background-feedback-alert);border-color:var(--brand-feedback-alert);color:var(--text-primary)}
+.node.nao_iniciado .dot{border-style:dashed}
+.node.dispensada .dot,.node.nao_necessario .dot{background:var(--surface-disabled);border-color:var(--surface-disabled);color:var(--text-secondary)}
+.node.opc .dot{border-radius:var(--radius-300)}
+.node .nm{font:var(--text-fontsize-x-semi);color:var(--text-active);text-align:center}
+.node .st{font:var(--text-fontsize-xs-regular);text-align:center}
+.node .pn{position:absolute;top:-4px;right:12px;z-index:2;min-width:18px;height:18px;border-radius:var(--radius-900);background:var(--brand-feedback-negative-dark);color:var(--static-white,#fff);font:var(--text-fontsize-xs-semi);display:grid;place-items:center;padding:0 5px}
+/* cartões de etapa */
+.stage{display:flex;flex-direction:column;gap:12px;scroll-margin-top:calc(var(--hdr,112px) + 12px)}
+.stage.dim{opacity:.6}
+.stage .hd{display:flex;gap:12px;align-items:flex-start}
+.tile{width:40px;height:40px;border-radius:var(--radius-300);display:grid;place-items:center;flex:none;background:var(--surface-disabled);color:var(--text-active)}
+.tile.concluido{background:var(--brand-background-feedback-positive);color:var(--feedback-positive-text,var(--text-brand))}
+.tile.gerado{background:var(--brand-background-complementary-05)}
+.tile.andamento{background:var(--brand-background-feedback-alert);color:var(--text-primary)}
+.pill{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 10px 0 6px;border-radius:var(--radius-900);font:var(--text-fontsize-xs-semi);background:var(--surface-disabled);color:var(--text-primary);white-space:nowrap}
+.pill .ds-icon{font-size:var(--size-icon-s)}
+.pill.concluido{background:var(--brand-background-feedback-positive);color:var(--feedback-positive-text,var(--text-brand))}
+.pill.gerado{background:var(--brand-background-complementary-05);color:var(--text-primary)}
+.pill.andamento{background:var(--brand-background-feedback-alert);color:var(--text-primary)}
+.pill.erro{background:var(--brand-background-feedback-negative-dark);color:var(--feedback-negative-text,var(--brand-feedback-negative-dark))}
+.tag{font:var(--text-fontsize-xs-semi);color:var(--text-secondary);border:var(--border-1) solid var(--border-default);border-radius:var(--radius-900);padding:1px 8px}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.lk{font:var(--text-fontsize-x-regular);display:inline-flex;align-items:center;gap:4px;background:var(--surface-raised);color:var(--text-brand);border:var(--border-1) solid var(--border-default);border-radius:var(--radius-900);padding:2px 10px 2px 6px;cursor:pointer}
+.lk:hover{border-color:var(--text-brand)}
+.lk.vazio{color:var(--text-inactive);cursor:default;border-style:dashed}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.acts .ds-btn{min-width:0}
+details.pd{border-top:var(--border-1) solid var(--border-default);padding-top:8px}
+details.pd summary{cursor:pointer;font:var(--text-fontsize-x-semi);color:var(--text-active);display:flex;gap:6px;align-items:center}
+details.pd ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+details.pd li{font:var(--text-fontsize-x-regular);color:var(--text-secondary)}
+details.pd li button{all:unset;cursor:pointer;color:var(--text-brand);text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--ds-gap-medium-s,24px);align-items:start}
+.bandeira{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* tabelas */
+.tbl{width:100%;border-collapse:collapse;background:var(--surface-raised);border-radius:var(--radius-400);overflow:hidden;box-shadow:var(--shadow-sm)}
+.tbl th{font:var(--text-fontsize-x-semi);color:var(--text-secondary);text-align:left;padding:10px 12px;border-bottom:var(--border-1) solid var(--border-default);white-space:nowrap}
+.tbl td{font:var(--text-fontsize-x-regular);padding:10px 12px;border-bottom:var(--border-1) solid var(--border-default);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr.click{cursor:pointer}.tbl tbody tr.click:hover{background:var(--brand-background-opaque-04)}
+/* drop */
+.drop{border:var(--border-2) dashed var(--border-strong);border-radius:var(--radius-400);padding:24px;text-align:center;color:var(--text-secondary);background:var(--surface-raised)}
+.drop.over{border-color:var(--text-brand);background:var(--brand-background-feedback-positive)}
+/* painel lateral */
+.scrim{position:fixed;inset:0;background:var(--surface-overlay);-webkit-backdrop-filter:var(--blur-glass,blur(8px));backdrop-filter:var(--blur-glass,blur(8px));z-index:1200;display:none}
+.scrim.on{display:block}
+.side{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--surface-raised);box-shadow:var(--shadow-lg);z-index:1300;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column;border-radius:var(--radius-600) 0 0 var(--radius-600)}
+.side.on{transform:none}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+.side .sh{display:flex;align-items:center;gap:8px;padding:16px 16px 12px 24px;border-bottom:var(--border-1) solid var(--border-default)}
+.side .sb{padding:16px 24px 32px;overflow:auto;flex:1}
+.md h1{font:var(--text-fontsize-title-s-semi);margin:16px 0 8px}.md h2{font:var(--text-fontsize-xl-semi);margin:20px 0 8px;color:var(--text-active)}.md h3{font:var(--text-fontsize-l-semi);margin:16px 0 6px}
+.md p{margin:8px 0;line-height:1.6}.md ul{padding-left:20px}.md li{margin:3px 0}
+.md code{font-family:var(--font-mono);font-size:12px;background:var(--surface-disabled);padding:1px 5px;border-radius:var(--radius-100)}
+.md pre{background:var(--surface-disabled);padding:12px;border-radius:var(--radius-200);overflow:auto}.md pre code{background:none;padding:0}
+.md blockquote{margin:8px 0;padding:4px 12px;border-left:var(--border-4) solid var(--border-default);color:var(--text-secondary)}
+.md table{border-collapse:collapse;margin:10px 0;font-size:12px;display:block;overflow:auto}.md th,.md td{border:var(--border-1) solid var(--border-default);padding:6px 8px;text-align:left;vertical-align:top}.md th{background:var(--surface-disabled)}
+.raw{font-family:var(--font-mono);font-size:12px;line-height:1.6;white-space:pre-wrap;margin:0}
+.raw .ln{display:block;padding:0 4px}.raw .ln b{display:inline-block;width:44px;color:var(--text-secondary);font-weight:400;user-select:none}.raw .hit{background:var(--brand-background-feedback-alert)}
+/* diálogo */
+dialog{border:0;border-radius:var(--radius-600);padding:0;background:var(--surface-raised);color:var(--text-primary);width:min(560px,calc(100% - 32px));box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:var(--surface-overlay);-webkit-backdrop-filter:var(--blur-glass,blur(8px));backdrop-filter:var(--blur-glass,blur(8px))}
+dialog form{display:flex;flex-direction:column;gap:16px;padding:24px}
+dialog .ft{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.hidden{display:none!important}
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1400;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100% - 32px))}
+.ds-callout{align-self:stretch}
+.empty{padding:32px;text-align:center;color:var(--text-secondary);background:var(--surface-raised);border-radius:var(--radius-400)}
+.frentes button[aria-pressed=true]{background:var(--brand-neutral-mid-dark);color:var(--text-on-neutral);border-color:var(--brand-neutral-mid-dark)}
+.frentes button{cursor:pointer;font:var(--text-fontsize-xs-regular);height:var(--size-chip-height,22px);padding:0 16px;border-radius:var(--radius-900);border:var(--border-1) solid var(--brand-neutral-mid-dark);background:transparent;color:var(--brand-neutral-mid-dark)}
+</style>
+</head>
+<body>
+<header class="ds-header" id="hdr">
+  <div class="ds-navbar">
+    <div class="ds-navbar__start">
+      <h1 class="ds-navbar__title fontsize-l-semi"><span class="ds-icon" aria-hidden="true">route</span>Esteira de Produto</h1>
+    </div>
+    <div class="ds-navbar__center">
+      <label class="sr" for="selIni">Iniciativa</label>
+      <select id="selIni" class="sel" style="max-width:320px"></select>
+      <button type="button" class="ds-btn ds-btn--light ds-btn--pill" id="btnNova"><span class="fontsize-x-semi">Nova iniciativa</span><span class="ds-icon" aria-hidden="true">add</span></button>
+    </div>
+    <div class="ds-navbar__end">
+      <div class="frentes row" role="group" aria-label="Filtro de frente" style="gap:4px">
+        <button type="button" data-f="" aria-pressed="true">Ambas</button>
+        <button type="button" data-f="design" aria-pressed="false">Design</button>
+        <button type="button" data-f="produto" aria-pressed="false">Produto</button>
+      </div>
+      <button type="button" class="ds-navbar__action" id="btnTema" aria-label="Alternar tema claro e escuro"><span class="ds-icon" aria-hidden="true">dark_mode</span></button>
+    </div>
+  </div>
+  <div class="ds-tabs" id="tabs">
+    <div class="ds-tabs__list" role="tablist" aria-label="Seções">
+      <button type="button" role="tab" class="ds-tab fontsize-x-semi" data-t="jornada" aria-selected="true">Jornada</button>
+      <button type="button" role="tab" class="ds-tab fontsize-x-regular" data-t="insumos" aria-selected="false" tabindex="-1">Insumos</button>
+      <button type="button" role="tab" class="ds-tab fontsize-x-regular" data-t="historico" aria-selected="false" tabindex="-1">Histórico</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="ias" class="ia-row" aria-label="IAs disponíveis"></div>
+  <div id="exec"></div>
+
+  <section id="p-jornada" role="tabpanel">
+    <div id="resumo" class="row" style="margin-bottom:8px"></div>
+    <div id="trilho" class="trail" role="list" aria-label="Etapas da jornada"></div>
+    <h2 class="title" style="margin:16px 0 12px">Etapas</h2>
+    <div id="etapas" class="cards"></div>
+    <h2 class="title" style="margin:32px 0 4px">Frente de Produto</h2>
+    <p class="hint" style="margin-bottom:12px">Documentos de comunicação e decisão derivados dos artefatos. O Brief (leitor e decisão pedida) é informado por você.</p>
+    <div id="docs" class="cards"></div>
+    <div id="geral" style="margin-top:16px"></div>
+  </section>
+
+  <section id="p-insumos" role="tabpanel" class="hidden">
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+      <article class="ds-card">
+        <div class="ds-card__header"><span class="ds-card__icon-tile"><span class="ds-icon" aria-hidden="true">edit_note</span></span><div class="ds-card__heading"><p class="ds-card__title fontsize-l-semi">Colar texto</p><p class="ds-card__subtitle fontsize-x-regular">Transcrição, anotações ou documento já em texto</p></div></div>
+        <div class="fld"><label for="inTitulo">Título</label><input id="inTitulo" class="inp" placeholder="Ex.: Entrevista com a coordenação"></div>
+        <div class="fld"><label for="inTexto">Conteúdo</label><textarea id="inTexto" class="txt" placeholder="Cole aqui o texto do insumo"></textarea></div>
+        <div class="ds-card__footer"><button type="button" class="ds-btn" id="btnTexto"><span class="fontsize-x-semi">Salvar como insumo</span><span class="ds-icon" aria-hidden="true">check</span></button></div>
+      </article>
+      <article class="ds-card">
+        <div class="ds-card__header"><span class="ds-card__icon-tile"><span class="ds-icon" aria-hidden="true">upload_file</span></span><div class="ds-card__heading"><p class="ds-card__title fontsize-l-semi">Enviar arquivos</p><p class="ds-card__subtitle fontsize-x-regular">Texto (.md, .txt) entra como citável; áudio, vídeo, imagem e PDF vão para originais/</p></div></div>
+        <div class="drop" id="drop"><p class="semi">Arraste arquivos até aqui</p><p class="hint" style="margin:6px 0 12px">ou</p><label class="ds-btn ds-btn--light" style="cursor:pointer"><span class="fontsize-x-semi">Escolher arquivos</span><span class="ds-icon" aria-hidden="true">folder_open</span><input id="inArq" type="file" multiple class="sr"></label></div>
+        <div class="ds-callout ds-callout--alert" role="note"><span class="ds-icon ds-callout__icon" aria-hidden="true">info</span><p class="ds-callout__text fontsize-x-regular">Originais sem texto citável não entram nas evidências. A conversão é feita pela IA da Etapa 0 e validada por uma pessoa.</p></div>
+      </article>
+    </div>
+    <h2 class="title" style="margin:24px 0 12px">Inventário</h2>
+    <div id="inv"></div>
+  </section>
+
+  <section id="p-historico" role="tabpanel" class="hidden">
+    <div class="row" style="margin-bottom:12px">
+      <div class="fld" style="min-width:180px"><label for="fIA">IA</label><select id="fIA" class="sel"><option value="">Todas</option></select></div>
+      <div class="fld" style="min-width:220px"><label for="fAl">Etapa ou tipo</label><select id="fAl" class="sel"><option value="">Todas</option></select></div>
+      <button type="button" class="ds-btn ds-btn--light" id="btnRec" style="align-self:flex-end"><span class="fontsize-x-semi">Atualizar</span><span class="ds-icon" aria-hidden="true">refresh</span></button>
+    </div>
+    <div id="hist"></div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side" aria-label="Conteúdo" aria-hidden="true">
+  <div class="sh"><p class="sub grow" id="sideT"></p><button type="button" class="ds-btn ds-btn--icon ds-btn--light" id="sideX" aria-label="Fechar"><span class="ds-icon" aria-hidden="true">close</span></button></div>
+  <div class="sb" id="sideB"></div>
+</aside>
+
+<dialog id="dlg"><form method="dialog" id="dlgF"></form></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const TOKEN="__TOKEN__";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=(n,c="")=>`<span class="ds-icon ${c}" aria-hidden="true">${n}</span>`;
+let S={slug:localStorage.getItem("esteira.slug")||"",estado:null,ias:[],frente:"",aba:"jornada",poll:null};
+
+async function api(rota,{metodo="GET",q={},corpo,raw,headers={}}={}){
+  const u=new URL("/api/"+rota,location.origin); Object.entries(q).forEach(([k,v])=>u.searchParams.set(k,v));
+  const r=await fetch(u,{method:metodo,headers:{"X-Token":TOKEN,...(corpo&&!raw?{"Content-Type":"application/json"}:{}),...headers},body:raw?raw:corpo?JSON.stringify(corpo):undefined});
+  const j=await r.json().catch(()=>({erro:"resposta inválida"}));
+  if(!r.ok){const e=new Error(j.erro||r.statusText);e.dados=j;e.status=r.status;throw e}
+  return j;
+}
+function aviso(msg,tom="negative",ms=6000){
+  const d=document.createElement("div");d.className=`ds-callout ds-callout--${tom}`;d.setAttribute("role","status");
+  d.innerHTML=`${ic(tom==="positive"?"check_circle":"error","ds-callout__icon")}<p class="ds-callout__text fontsize-x-regular">${esc(msg)}</p>`;
+  $("#toasts").append(d);setTimeout(()=>d.remove(),ms);
+}
+/* tema */
+function tema(t){document.documentElement.dataset.theme=t;localStorage.setItem("esteira.tema",t);$("#btnTema .ds-icon").textContent=t==="dark"?"light_mode":"dark_mode"}
+tema(localStorage.getItem("esteira.tema")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("#btnTema").onclick=()=>tema(document.documentElement.dataset.theme==="dark"?"light":"dark");
+function medirCab(){document.documentElement.style.setProperty("--hdr",$("#hdr").offsetHeight+"px")}
+addEventListener("resize",medirCab);
+
+/* markdown mínimo, com escape */
+function inline(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")}
+function md(t){
+  const L=t.split("\n"),o=[];let i=0;
+  while(i<L.length){const l=L[i];
+    if(/^```/.test(l)){const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;o.push(`<pre><code>${esc(b.join("\n"))}</code></pre>`);continue}
+    const h=l.match(/^(#{1,3})\s+(.*)/);if(h){o.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`);i++;continue}
+    if(/^\|/.test(l)){const b=[];while(i<L.length&&/^\|/.test(L[i]))b.push(L[i++]);
+      const c=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+      const rows=b.filter(r=>!/^\|[\s:|-]+\|?$/.test(r)).map(c);
+      o.push("<table><thead><tr>"+rows[0].map(x=>`<th>${inline(x)}</th>`).join("")+"</tr></thead><tbody>"+rows.slice(1).map(r=>"<tr>"+r.map(x=>`<td>${inline(x)}</td>`).join("")+"</tr>").join("")+"</tbody></table>");continue}
+    if(/^\s*[-*]\s+/.test(l)){const b=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))b.push(L[i++].replace(/^\s*[-*]\s+/,""));o.push("<ul>"+b.map(x=>`<li>${inline(x)}</li>`).join("")+"</ul>");continue}
+    if(/^>\s?/.test(l)){const b=[];while(i<L.length&&/^>\s?/.test(L[i]))b.push(L[i++].replace(/^>\s?/,""));o.push(`<blockquote>${inline(b.join(" "))}</blockquote>`);continue}
+    if(!l.trim()){i++;continue}
+    const b=[];while(i<L.length&&L[i].trim()&&!/^(#{1,3}\s|```|\||\s*[-*]\s|>)/.test(L[i]))b.push(L[i++]);o.push(`<p>${inline(b.join(" "))}</p>`)
+  }return o.join("")
+}
+/* painel lateral */
+let lastFocus=null;
+function abrirPainel(t,html){lastFocus=document.activeElement;$("#sideT").textContent=t;$("#sideB").innerHTML=html;$("#side").classList.add("on");$("#scrim").classList.add("on");$("#side").setAttribute("aria-hidden","false");$("#sideX").focus()}
+function fecharPainel(){$("#side").classList.remove("on");$("#scrim").classList.remove("on");$("#side").setAttribute("aria-hidden","true");lastFocus&&lastFocus.focus()}
+$("#sideX").onclick=fecharPainel;$("#scrim").onclick=fecharPainel;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#side").classList.contains("on"))fecharPainel()});
+async function abrirArquivo(caminho,linha){
+  try{const r=await api("arquivo",{q:{slug:S.slug,caminho}});
+    if(linha){const ls=r.texto.split("\n");abrirPainel(caminho,`<pre class="raw">${ls.map((x,k)=>`<span class="ln ${k+1===linha?"hit":""}" ${k+1===linha?'id="hit"':""}><b>${k+1}</b>${esc(x)}</span>`).join("")}</pre>`);$("#hit")?.scrollIntoView({block:"center"})}
+    else abrirPainel(caminho,/\.(md)$/.test(caminho)?`<div class="md">${md(r.texto)}</div>`:`<pre class="raw">${esc(r.texto)}</pre>`)
+  }catch(e){aviso(e.message)}
+}
+
+/* rótulos */
+const ST={concluido:["check_circle","Concluída"],andamento:["pending","Em andamento"],nao_iniciado:["radio_button_unchecked","Não iniciada"],gerado:["description","Gerado"],dispensada:["block","Dispensada"],nao_necessario:["remove","Sem originais a converter"]};
+const FR={design:"Design",produto:"Produto"};
+const iaNome=id=>(S.ias.find(i=>i.id===id)||{nome:id}).nome;
+const visivel=x=>!S.frente||x.frentes.includes(S.frente);
+function optsIA(sel){return S.ias.map(i=>`<option value="${i.id}" ${i.id===sel?"selected":""}>${esc(i.nome)}${i.instalada?"":" (não encontrado)"}</option>`).join("")}
+
+/* render */
+function renderIAs(){
+  $("#ias").innerHTML=`<span class="semi muted">IAs nesta máquina</span>`+S.ias.map(i=>`<span class="ds-chip ${i.instalada?"":"ds-chip--outline ia-off"} fontsize-xs-regular" title="${i.instalada?"CLI encontrado no PATH. O login não é verificado pela interface.":"CLI não encontrado no PATH"}"><span class="ia-dot"></span> ${esc(i.nome)}${i.versao?" · "+esc(i.versao):""}${i.instalada?"":" · não encontrado"}</span>`).join("")
+}
+function badgeStatus(s){const [i,t]=ST[s];return `<span class="pill ${s}">${ic(i)}${t}</span>`}
+function seloPend(e){const n=e.pendencias.length,v=e.erros.length;if(!n&&!v&&!e.avisos.length)return "";return `<span class="pill ${v?"erro":"andamento"}">${ic(v?"error":"warning")}${v?v+" erro"+(v>1?"s":""):""}${v&&n?" · ":""}${n?n+" pendência"+(n>1?"s":""):""}${!v&&!n?e.avisos.length+" aviso"+(e.avisos.length>1?"s":""):""}</span>`}
+function listaPend(e){
+  const itens=[...e.erros.map(x=>`<li>${ic("error","ds-icon--s")} <b>Erro:</b> ${esc(x)}</li>`),...e.avisos.map(x=>`<li>${ic("warning","ds-icon--s")} <b>Aviso:</b> ${esc(x)}</li>`),
+   ...e.pendencias.map(p=>`<li>${ic("schedule","ds-icon--s")} <button type="button" data-a="abrir" data-c="${esc(p.arquivo)}" data-l="${p.linha}">${esc(p.arquivo)}:${p.linha}</button> — ${esc(p.tipo)}</li>`)];
+  return itens.length?`<details class="pd"><summary>${ic("expand_more","ds-icon--s")}Pendências e verificação (${itens.length})</summary><ul>${itens.join("")}</ul></details>`:""
+}
+function linksArt(e){
+  const ex=e.artefatos||[];if(!ex.length)return `<div class="links"><span class="lk vazio">${ic("description","ds-icon--s")}${esc((e.esperados||[]).join(", ")||"sem artefato")} — ainda não gerado</span></div>`;
+  return `<div class="links">${ex.map(a=>`<button type="button" class="lk" data-a="abrir" data-c="${esc(a)}">${ic("description","ds-icon--s")}${esc(a.split("/").pop())}</button>`).join("")}</div>`
+}
+function ultima(e){const u=e.ultima_execucao;if(!u)return `<p class="hint">Nenhuma execução registrada.</p>`;
+  return `<p class="hint">Última execução: ${esc(iaNome(u.provider))} · ${esc(u.status)} · ${esc((u.ts||"").slice(0,16).replace("T"," "))}</p>`}
+function cardEtapa(e){
+  const apr=e.aprovacao&&e.aprovacao.aprovada?`<p class="hint">${ic("verified","ds-icon--s")} Aprovada por ${esc(e.aprovacao.nome)} em ${esc(e.aprovacao.data)}${e.aprovacao.revisao&&e.aprovacao.revisao!=="—"?" · revisão: "+esc(e.aprovacao.revisao):""}</p>`:"";
+  const rev=e.fecha_bloco?`<p class="hint">Revisão independente do bloco: ${e.parecer?esc(e.parecer.parecer)+" ("+esc(e.parecer.data)+")":"não registrada"}</p>`:"";
+  const dim=(e.status==="dispensada"||e.status==="nao_necessario")?" dim":"";
+  const podeProc=e.status!=="dispensada";
+  return `<article class="ds-card stage${dim}" id="et-${e.id}">
+   <div class="hd"><span class="tile ${e.status}">${ic(ST[e.status][0],"ds-icon--l")}</span>
+    <div class="grow"><p class="sub">Módulo ${e.id} — ${esc(e.nome)}</p>
+     <div class="row" style="gap:6px;margin-top:6px">${badgeStatus(e.status)}${e.opcional?`<span class="tag">opcional</span>`:""}${e.frentes.map(f=>`<span class="tag">${FR[f]}</span>`).join("")}${seloPend(e)}</div></div></div>
+   ${apr}${linksArt(e)}${rev}${listaPend(e)}${ultima(e)}
+   <div class="fld"><label for="ia-${e.id}">IA que processa</label><select id="ia-${e.id}" class="sel compact" data-a="rota" data-k="${e.chave}">${optsIA(e.ia)}</select></div>
+   <div class="acts">
+    ${podeProc?`<button type="button" class="ds-btn" data-a="proc" data-k="${e.chave}" data-n="Módulo ${e.id} — ${esc(e.nome)}"><span class="fontsize-x-semi">${e.artefatos.length?"Reprocessar":"Processar"}</span><span class="ds-icon" aria-hidden="true">play_arrow</span></button>`:""}
+    ${e.fecha_bloco?`<button type="button" class="ds-btn ds-btn--light" data-a="rev" data-b="${e.id}"><span class="fontsize-x-semi">Revisar bloco</span><span class="ds-icon" aria-hidden="true">rule</span></button>`:""}
+    ${e.status!=="concluido"&&e.status!=="dispensada"&&e.artefatos.length?`<button type="button" class="ds-btn ds-btn--positive ds-btn--outline" data-a="apr" data-k="${e.chave}" data-n="Módulo ${e.id} — ${esc(e.nome)}" data-p="${esc(e.aprovador)}"><span class="fontsize-x-semi">Aprovar</span><span class="ds-icon" aria-hidden="true">check</span></button>`:""}
+   </div></article>`
+}
+function cardDoc(d){
+  const decs=d.decisoes.map(x=>`<div class="row" style="gap:6px"><button type="button" class="lk" data-a="abrir" data-c="${esc(x.arquivo)}">${ic("description","ds-icon--s")}${esc(x.arquivo.split("/").pop())}</button>${x.aprovada?`<span class="pill concluido">${ic("verified")}Aprovada</span>`:`<span class="pill andamento">${ic("pending")}${esc(x.situacao||"Proposta")}</span>`}${x.aprovada?"":`<button type="button" class="ds-btn ds-btn--positive ds-btn--outline" style="min-width:0;height:28px" data-a="apr" data-k="d:decisao:${x.id}" data-n="${esc(x.id)}" data-p="Decisor"><span class="fontsize-x-semi">Aprovar</span></button>`}</div>`).join("");
+  return `<article class="ds-card stage"><div class="hd"><span class="tile ${d.status}">${ic(ST[d.status][0],"ds-icon--l")}</span>
+    <div class="grow"><p class="sub">${esc(d.nome)}</p><div class="row" style="gap:6px;margin-top:6px">${badgeStatus(d.status)}<span class="tag">Produto</span>${seloPend(d)}</div></div></div>
+   ${d.id==="decisao"?(decs||`<p class="hint">Nenhum memo registrado.</p>`):linksArt({artefatos:d.artefatos,esperados:[d.id+".md"]})}
+   ${listaPend(d)}${ultima(d)}
+   <div class="fld"><label for="ia-${d.id}">IA que processa</label><select id="ia-${d.id}" class="sel compact" data-a="rota" data-k="${d.chave}">${optsIA(d.ia)}</select></div>
+   <div class="acts"><button type="button" class="ds-btn" data-a="doc" data-k="${d.chave}" data-i="${d.id}" data-n="${esc(d.nome)}"><span class="fontsize-x-semi">${d.id==="decisao"?"Novo memo":(d.artefatos.length?"Reprocessar":"Gerar")}</span><span class="ds-icon" aria-hidden="true">play_arrow</span></button></div></article>`
+}
+function renderJornada(){
+  const E=S.estado;if(!E)return;
+  const et=E.etapas.filter(visivel),obr=E.etapas.filter(e=>!e.opcional),ok=obr.filter(e=>e.status==="concluido"||e.status==="nao_necessario").length;
+  const v=Math.round(100*ok/obr.length);
+  const lvl=v<=0?"empty":v<=25?"low":v<=50?"medium":v<=75?"high":"full";
+  $("#resumo").innerHTML=`<div class="ds-progress grow" style="--v:${v};min-width:260px" data-level="${lvl}"><div class="ds-progress__head"><span class="fontsize-x-regular" id="pgL">${esc(E.nome)} — etapas obrigatórias concluídas</span><span class="ds-progress__value fontsize-x-regular">${ok} de ${obr.length}</span></div><div class="ds-progress__row"><div class="ds-progress__track" role="progressbar" aria-labelledby="pgL" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-valuetext="${ok} de ${obr.length}"><div class="ds-progress__fill"></div></div></div></div>
+   <span class="pill ${E.verificacao.erros?"erro":"concluido"}">${ic(E.verificacao.erros?"error":"task_alt")}Verificação: ${E.verificacao.erros} erro(s), ${E.verificacao.avisos} aviso(s)</span>
+   <button type="button" class="ds-btn ds-btn--light" data-a="verificar"><span class="fontsize-x-semi">Verificar agora</span><span class="ds-icon" aria-hidden="true">refresh</span></button>`;
+  $("#trilho").innerHTML=et.map(e=>{const n=e.pendencias.length+e.erros.length;return `<button type="button" role="listitem" class="node ${e.status} ${e.opcional?"opc":""}" data-a="ir" data-id="${e.id}" aria-label="Módulo ${e.id}, ${esc(e.nome)}: ${ST[e.status][1]}${n?", "+n+" pendência(s)":""}">
+    ${n?`<span class="pn" aria-hidden="true">${n}</span>`:""}<span class="dot">${ic(e.status==="concluido"?"check":e.status==="andamento"?"more_horiz":e.status==="dispensada"?"block":e.status==="nao_necessario"?"remove":"radio_button_unchecked")}</span><span class="nm">${e.id}</span><span class="st">${ST[e.status][1]}</span></button>`}).join("");
+  $("#etapas").innerHTML=et.map(cardEtapa).join("")||`<div class="empty">Nenhuma etapa para este filtro.</div>`;
+  const docs=E.documentos.filter(d=>!S.frente||S.frente==="produto");
+  $("#docs").innerHTML=docs.map(cardDoc).join("")||`<div class="empty">A frente de Produto não está no filtro atual.</div>`;
+  const g=E.geral;$("#geral").innerHTML=(g.erros.length||g.avisos.length)?`<details class="pd" open><summary>${ic("warning","ds-icon--s")}Verificação geral (${g.erros.length+g.avisos.length})</summary><ul>${g.erros.map(x=>`<li><b>Erro:</b> ${esc(x)}</li>`).join("")}${g.avisos.map(x=>`<li><b>Aviso:</b> ${esc(x)}</li>`).join("")}</ul></details>`:"";
+  renderExec();
+}
+function renderExec(){
+  const x=S.estado&&S.estado.execucao,el=$("#exec");
+  if(!x){el.innerHTML="";return}
+  if(x.status==="executando"){el.innerHTML=`<div class="ds-callout ds-callout--accent" role="status">${ic("smart_toy","ds-callout__icon")}<p class="ds-callout__text fontsize-x-regular grow"><b>${esc(iaNome(x.ia))}</b> está processando ${esc(x.alvo)} (início ${esc((x.inicio||"").slice(11,19))}). A tela atualiza sozinha.</p><button type="button" class="ds-btn ds-btn--outline" style="min-width:0;height:28px" data-a="cancelar"><span class="fontsize-x-semi">Cancelar</span></button></div>`;return}
+  const al=(x.alertas||[]);
+  el.innerHTML=`<div class="ds-callout ds-callout--${x.status==="concluida"&&!al.length?"positive":x.status==="concluida"?"alert":"negative"}" role="status">${ic(x.status==="concluida"?"check_circle":"error","ds-callout__icon")}<p class="ds-callout__text fontsize-x-regular">${esc(iaNome(x.ia))} — ${esc(x.alvo)}: ${esc(x.status)}. Verificação: ${x.verificacao?x.verificacao.erros:"?"} erro(s). ${al.length?"Atenção: "+esc(al.join(" ")):""} <button type="button" class="lk" data-a="histtab">ver no histórico</button></p></div>`
+}
+async function renderInsumos(){
+  if(!S.slug)return;
+  try{const v=await api("inventario",{q:{slug:S.slug}});
+    const t=v.textos.map(d=>`<tr><td class="mono">${esc(d.arquivo)}</td><td>${esc(d.tipo)}</td><td>${d.origens.map(esc).join(", ")||"—"}</td><td>${esc(d.metodo||"—")}</td><td>${esc(d.validacao)}</td></tr>`).join("");
+    $("#inv").innerHTML=`<table class="tbl"><thead><tr><th>Texto citável</th><th>Tipo</th><th>Origem</th><th>Método</th><th>Validação</th></tr></thead><tbody>${t||`<tr><td colspan="5" class="muted">Nenhum texto citável ainda.</td></tr>`}</tbody></table>
+     <h3 class="sub" style="margin:20px 0 8px">Originais</h3>${v.originais.length?`<div class="links">${v.originais.map(o=>`<span class="lk ${v.pendentes.includes(o)?"":"vazio"}" style="${v.pendentes.includes(o)?"":"cursor:default"}">${ic(v.pendentes.includes(o)?"pending":"check_circle","ds-icon--s")}${esc(o)}${v.pendentes.includes(o)?" — sem texto citável":""}</span>`).join("")}</div>`:`<p class="hint">Nenhum original.</p>`}`
+  }catch(e){$("#inv").innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+}
+const ALV=a=>a.startsWith("m:")?"Módulo "+a.slice(2):a.startsWith("d:")?"Documento "+a.slice(2):a.startsWith("r:")?"Revisão do bloco "+a.slice(2):a;
+async function renderHist(){
+  if(!S.slug)return;
+  try{let h=await api("historico",{q:{slug:S.slug}});
+    const fi=$("#fIA"),fa=$("#fAl"),ci=fi.value,ca=fa.value;
+    fi.innerHTML=`<option value="">Todas</option>`+S.ias.map(i=>`<option value="${i.id}">${esc(i.nome)}</option>`).join("");fi.value=ci;
+    const alv=[...new Set(h.map(x=>x.alvo).filter(Boolean))];fa.innerHTML=`<option value="">Todas</option>`+alv.map(a=>`<option value="${esc(a)}">${esc(ALV(a))}</option>`).join("");fa.value=ca;
+    if(fi.value)h=h.filter(x=>x.provider===fi.value);if(fa.value)h=h.filter(x=>x.alvo===fa.value);
+    window._h=h;
+    $("#hist").innerHTML=h.length?`<table class="tbl"><thead><tr><th>Quando</th><th>Quem</th><th>Alvo</th><th>Resultado</th><th>Arquivos</th><th>Verificação</th><th>Alertas</th></tr></thead><tbody>${h.map((x,i)=>`<tr class="click" tabindex="0" data-a="hdet" data-i="${i}">
+      <td>${esc((x.ts||"").slice(0,16).replace("T"," "))}</td><td>${x.tipo==="ia"?esc(iaNome(x.provider))+`<br><span class="hint">${esc(x.familia||"")}</span>`:x.tipo==="aprovacao"?"Pessoa: "+esc(x.nome):"Pessoa"}</td><td>${esc(ALV(x.alvo||x.tipo))}</td>
+      <td>${x.tipo==="ia"?`<span class="pill ${x.status==="concluida"?"concluido":"erro"}">${ic(x.status==="concluida"?"check_circle":"error")}${esc(x.status)}</span><br><span class="hint">${x.duracao_s}s</span>`:esc(x.resumo||x.tipo)}</td>
+      <td>${x.tipo==="ia"?`+${(x.criados||[]).length} ~${(x.alterados||[]).length} −${(x.removidos||[]).length}`:"—"}</td>
+      <td>${x.verificacao?x.verificacao.erros+" erro(s), "+x.verificacao.avisos+" aviso(s)":"—"}</td>
+      <td>${(x.alertas||[]).length?`<span class="pill erro">${ic("warning")}${x.alertas.length}</span>`:"—"}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Nenhum registro ainda.</div>`
+  }catch(e){$("#hist").innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+}
+function detHist(x){
+  const l=(t,a)=>a&&a.length?`<h3 class="sub" style="margin:16px 0 6px">${t}</h3><div class="links">${a.map(f=>`<button type="button" class="lk" data-a="abrir" data-c="${esc(f)}">${esc(f)}</button>`).join("")}</div>`:"";
+  abrirPainel(ALV(x.alvo||x.tipo)+" — "+(x.ts||"").slice(0,16).replace("T"," "),
+   `<p><b>${x.tipo==="ia"?esc(iaNome(x.provider))+" ("+esc(x.familia)+")":"Registro de "+esc(x.tipo)}</b> · ${esc(x.status||"")} ${x.duracao_s?"· "+x.duracao_s+"s":""}</p>
+   ${(x.alertas||[]).map(a=>`<div class="ds-callout ds-callout--negative" style="margin-top:8px">${ic("warning","ds-callout__icon")}<p class="ds-callout__text fontsize-x-regular">${esc(a)}</p></div>`).join("")}
+   ${x.resumo?`<h3 class="sub" style="margin:16px 0 6px">Resumo</h3><pre class="raw">${esc(x.resumo)}</pre>`:""}
+   ${l("Criados",x.criados)}${l("Alterados",x.alterados)}${l("Removidos",x.removidos)}${(x.pos||[]).length?`<h3 class="sub" style="margin:16px 0 6px">Pós-processamento</h3><pre class="raw">${esc(x.pos.join("\n"))}</pre>`:""}
+   ${x.log?`<h3 class="sub" style="margin:16px 0 6px">Log completo</h3><button type="button" class="lk" data-a="abrir" data-c="${esc(x.log)}">${esc(x.log)}</button>`:""}`)
+}
+
+/* diálogos */
+function dialogo(titulo,corpo,rotuloOk,onOk){
+  const f=$("#dlgF");f.innerHTML=`<h2 class="title">${esc(titulo)}</h2>${corpo}<p class="ds-callout ds-callout--negative hidden" id="dErr" role="alert" style="padding:8px"></p><div class="ft"><button type="button" class="ds-btn ds-btn--light" id="dNo"><span class="fontsize-x-semi">Cancelar</span></button><button type="submit" class="ds-btn" id="dOk"><span class="fontsize-x-semi">${esc(rotuloOk)}</span><span class="ds-icon" aria-hidden="true">check</span></button></div>`;
+  const d=$("#dlg");$("#dNo").onclick=()=>d.close();
+  f.onsubmit=async ev=>{ev.preventDefault();$("#dOk").disabled=true;try{await onOk(f);d.close()}catch(e){const el=$("#dErr");el.textContent=e.message;el.classList.remove("hidden");$("#dOk").disabled=false;if(e.dados&&e.dados.codigo==="mesma_familia"){$("#dOk").querySelector("span").textContent="Revisar mesmo assim";f.dataset.conf="1"}if(e.dados&&e.dados.codigo==="erros_verificacao"){$("#dOk").querySelector("span").textContent="Aprovar com erros";f.dataset.conf="1"}}};
+  d.showModal();return d
+}
+const campo=(id,rot,tipo="input",ph="",val="")=>`<div class="fld"><label for="${id}">${rot}</label>${tipo==="text"?`<textarea id="${id}" class="txt" style="min-height:90px" placeholder="${esc(ph)}">${esc(val)}</textarea>`:`<input id="${id}" class="inp" placeholder="${esc(ph)}" value="${esc(val)}">`}</div>`;
+const V=id=>$("#"+id).value;
+function dlgProcessar(chave,nome){
+  const e=S.estado.etapas.find(x=>x.chave===chave);
+  dialogo("Processar: "+nome,`<p class="hint">A IA escolhida lê os arquivos da iniciativa pelo CLI instalado nesta máquina e grava o artefato. Aprovação continua sendo sua.</p>
+   <div class="fld"><label for="dIA">IA</label><select id="dIA" class="sel">${optsIA(e.ia)}</select></div>${campo("dEx","Instrução adicional (opcional)","text","Ex.: priorize as entrevistas de campo")}`,"Processar",async()=>{await api("executar",{metodo:"POST",q:{slug:S.slug},corpo:{alvo:chave,ia:V("dIA"),instrucao:V("dEx")}});iniciarPoll();aviso("Execução iniciada.","positive",3000)})
+}
+function dlgDoc(chave,id,nome){
+  const d=S.estado.documentos.find(x=>x.chave===chave);
+  dialogo("Produto: "+nome,`<p class="hint">O Brief não é inventado pela IA: informe quem lê e o que o documento pede.</p>
+   <div class="fld"><label for="dIA">IA</label><select id="dIA" class="sel">${optsIA(d.ia)}</select></div>
+   ${id==="decisao"?campo("dTi","Título do memo","input","Ex.: Recorte do MVP")+campo("dDe","Decisor","input","Quem decide"):""}
+   ${campo("dLe","Leitor","input","Ex.: diretoria de operações")}${campo("dDc","Decisão ou ação pedida","input","Ex.: aprovar o MVP com três funcionalidades")}${campo("dEt","Extensão","input","Ex.: uma página")}${campo("dEx","Instrução adicional (opcional)","text")}`,"Gerar",
+   async()=>{await api("executar",{metodo:"POST",q:{slug:S.slug},corpo:{alvo:chave,ia:V("dIA"),leitor:V("dLe"),decisao:V("dDc"),extensao:V("dEt"),titulo:id==="decisao"?V("dTi"):"",decisor:id==="decisao"?V("dDe"):"",instrucao:V("dEx")}});iniciarPoll();aviso("Execução iniciada.","positive",3000)})
+}
+function dlgRev(b){
+  const prod=S.estado.etapas.filter(x=>({2:["0","1","2","2B"],4:["3","3B","4"],6:["5","5B","6"],8:["7","8"]})[b].includes(x.id)&&x.ultima_execucao).map(x=>x.ultima_execucao.provider);
+  const fam=new Set(prod.map(p=>(S.ias.find(i=>i.id===p)||{}).familia));
+  const pad=S.ias.find(i=>i.instalada&&!fam.has(i.familia))||S.ias.find(i=>i.instalada)||S.ias[0];
+  dialogo("Revisão independente do bloco do Módulo "+b,`<p class="hint">O revisor deve ser de família de modelos diferente da que produziu o bloco. Famílias que já produziram: ${[...fam].filter(Boolean).map(esc).join(", ")||"nenhuma registrada"}.</p>
+   <div class="fld"><label for="dIA">IA revisora</label><select id="dIA" class="sel">${optsIA(pad&&pad.id)}</select></div>${campo("dEx","Instrução adicional (opcional)","text")}`,"Revisar",
+   async f=>{await api("executar",{metodo:"POST",q:{slug:S.slug},corpo:{alvo:"r:"+b,ia:V("dIA"),instrucao:V("dEx"),confirmar_mesma_familia:f.dataset.conf==="1"}});iniciarPoll();aviso("Revisão iniciada.","positive",3000)})
+}
+function dlgAprovar(chave,nome,papel){
+  const e=S.estado.etapas.find(x=>x.chave===chave);
+  dialogo("Aprovar: "+nome,`<p class="hint">Registra a aprovação em <span class="mono">aprovacoes.md</span> com a verificação atual. É uma decisão sua.</p>
+   ${campo("dNo","Seu nome","input","Quem aprova")}${chave.startsWith("m:")?campo("dPa","Papel","input","",papel)+(e&&e.fecha_bloco?campo("dRe","Revisão independente","input","Ex.: Aprovado com ressalvas",e.parecer?e.parecer.parecer:""):"")+campo("dPe","Pendências aceitas","text","Deixe vazio se não houver"):""}`,"Registrar aprovação",
+   async f=>{await api("aprovar",{metodo:"POST",q:{slug:S.slug},corpo:{alvo:chave,nome:V("dNo"),papel:chave.startsWith("m:")?V("dPa"):"",revisao:$("#dRe")?V("dRe"):"",pendencias_aceitas:$("#dPe")?V("dPe"):"",aceitar_erros:f.dataset.conf==="1"}});aviso("Aprovação registrada.","positive",3000);await carregar()})
+}
+function dlgNova(){
+  dialogo("Nova iniciativa",`${campo("dNm","Nome","input","Ex.: Reserva de salas")}${campo("dSl","Slug (pasta)","input","reserva-de-salas")}<p class="hint">Cria contexto, aprovações, evidências e revisões a partir dos modelos.</p>`,"Criar",
+   async()=>{const r=await api("iniciativas",{metodo:"POST",corpo:{nome:V("dNm"),slug:V("dSl")}});S.slug=r.slug;await listar();await carregar()});
+  $("#dNm").oninput=()=>{$("#dSl").value=V("dNm").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+}
+
+/* ações */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+  try{
+    if(a==="abrir")abrirArquivo(b.dataset.c,b.dataset.l?+b.dataset.l:0);
+    else if(a==="ir"){const el=$("#et-"+b.dataset.id);el&&(el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}),el.querySelector("button,select")?.focus({preventScroll:true}))}
+    else if(a==="proc")dlgProcessar(b.dataset.k,b.dataset.n);
+    else if(a==="doc")dlgDoc(b.dataset.k,b.dataset.i,b.dataset.n);
+    else if(a==="rev")dlgRev(b.dataset.b);
+    else if(a==="apr")dlgAprovar(b.dataset.k,b.dataset.n,b.dataset.p);
+    else if(a==="verificar"){await api("verificar",{q:{slug:S.slug}});await carregar();aviso("Verificação atualizada.","positive",2500)}
+    else if(a==="cancelar"){await api("cancelar",{metodo:"POST",q:{slug:S.slug}})}
+    else if(a==="histtab")aba("historico");
+    else if(a==="hdet")detHist(window._h[+b.dataset.i]);
+  }catch(e){aviso(e.message)}
+});
+document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr[data-a=hdet]")){ev.preventDefault();ev.target.click()}});
+document.addEventListener("change",async ev=>{
+  const s=ev.target.closest("select[data-a=rota]");if(!s)return;
+  try{await api("roteamento",{metodo:"PUT",q:{slug:S.slug},corpo:{chave:s.dataset.k,ia:s.value}})}catch(e){aviso(e.message)}
+});
+$$(".frentes button").forEach(b=>b.onclick=()=>{S.frente=b.dataset.f;$$(".frentes button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderJornada()});
+function aba(t){S.aba=t;$$("#tabs .ds-tab").forEach(x=>{const on=x.dataset.t===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;x.classList.toggle("fontsize-x-semi",on);x.classList.toggle("fontsize-x-regular",!on)});["jornada","insumos","historico"].forEach(k=>$("#p-"+k).classList.toggle("hidden",k!==t));if(t==="insumos")renderInsumos();if(t==="historico")renderHist()}
+$$("#tabs .ds-tab").forEach(b=>{b.onclick=()=>aba(b.dataset.t);b.onkeydown=e=>{const t=$$("#tabs .ds-tab"),i=t.indexOf(b);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=t[(i+(e.key==="ArrowRight"?1:t.length-1))%t.length];n.focus();aba(n.dataset.t)}}});
+$("#btnNova").onclick=dlgNova;$("#btnRec").onclick=renderHist;$("#fIA").onchange=renderHist;$("#fAl").onchange=renderHist;
+$("#selIni").onchange=()=>{S.slug=$("#selIni").value;localStorage.setItem("esteira.slug",S.slug);carregar()};
+$("#btnTexto").onclick=async()=>{try{const r=await api("insumo/texto",{metodo:"POST",q:{slug:S.slug},corpo:{titulo:V("inTitulo"),texto:V("inTexto")}});$("#inTexto").value="";$("#inTitulo").value="";aviso("Salvo em "+r.arquivo,"positive",3500);renderInsumos();carregar()}catch(e){aviso(e.message)}};
+async function enviar(files){for(const f of files){try{const r=await api("insumo/arquivo",{metodo:"POST",q:{slug:S.slug},raw:f,headers:{"X-Filename":encodeURIComponent(f.name),"Content-Type":"application/octet-stream"}});aviso(`${f.name}: ${r.precisa_conversao?"enviado como original; falta converter em texto citável":"salvo como texto citável"}`,"positive",4500)}catch(e){aviso(f.name+": "+e.message)}}renderInsumos();carregar()}
+$("#inArq").onchange=e=>{enviar([...e.target.files]);e.target.value=""};
+const dz=$("#drop");["dragenter","dragover"].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add("over")}));["dragleave","drop"].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove("over")}));dz.addEventListener("drop",e=>enviar([...e.dataTransfer.files]));
+
+/* dados */
+async function listar(){const l=await api("iniciativas");const s=$("#selIni");s.innerHTML=l.length?l.map(i=>`<option value="${i.slug}">${esc(i.nome)}</option>`).join(""):`<option value="">Nenhuma iniciativa</option>`;if(!l.find(i=>i.slug===S.slug))S.slug=(l[0]||{}).slug||"";s.value=S.slug;localStorage.setItem("esteira.slug",S.slug)}
+async function carregar(){
+  if(!S.slug){$("#etapas").innerHTML=`<div class="empty">Crie uma iniciativa para começar.</div>`;return}
+  try{S.estado=await api("estado",{q:{slug:S.slug}});renderJornada();if(S.aba==="insumos")renderInsumos();if(S.aba==="historico")renderHist();
+    if(S.estado.execucao&&S.estado.execucao.status==="executando")iniciarPoll();else pararPoll()}catch(e){aviso(e.message)}
+}
+function iniciarPoll(){if(!S.poll)S.poll=setInterval(carregar,2500);carregar()}
+function pararPoll(){clearInterval(S.poll);S.poll=null}
+(async()=>{
+  try{S.ias=await api("ias");renderIAs();await listar();await carregar()}catch(e){aviso(e.message)}
+  medirCab();document.fonts&&document.fonts.load('20px "Material Symbols Rounded"').then(f=>{if(!f.length)document.documentElement.classList.add("no-icons")}).catch(()=>document.documentElement.classList.add("no-icons"));
+  new ResizeObserver(medirCab).observe($("#hdr"))
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "_comentario": "IAs acionadas pela interface. Cada uma é o CLI oficial, já instalado e autenticado na máquina; a interface não guarda credenciais. `{prompt}` é substituído pelo texto montado a partir do módulo. Os argumentos de permissão seguem a documentação de cada CLI, mas nenhum foi executado no ambiente de desenvolvimento: confirme-os com `--version` e `--help` e ajuste aqui. `familia` indica o fornecedor do modelo e é usada para exigir revisor de família diferente da do produtor.",
+  "timeout_s": 1800,
+  "ias": {
+    "claude": {
+      "nome": "Claude Code",
+      "familia": "anthropic",
+      "exe": "claude",
+      "args": ["-p", "{prompt}", "--permission-mode", "acceptEdits", "--allowedTools", "Bash(python3 scripts/iniciativa.py *)"]
+    },
+    "gemini": {
+      "nome": "Gemini CLI",
+      "familia": "google",
+      "exe": "gemini",
+      "args": ["-p", "{prompt}", "--approval-mode", "auto_edit"]
+    },
+    "codex": {
+      "nome": "Codex CLI (ChatGPT)",
+      "familia": "openai",
+      "exe": "codex",
+      "args": ["exec", "--sandbox", "workspace-write", "{prompt}"]
+    },
+    "copilot": {
+      "nome": "GitHub Copilot CLI",
+      "familia": "github",
+      "exe": "copilot",
+      "args": ["-p", "{prompt}", "--allow-tool=write, shell(python3:*)", "--no-ask-user"]
+    }
+  }
+}
