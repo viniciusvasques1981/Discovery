@@ -35,6 +35,7 @@
 - **Telas:** T-01 — Disponibilidade; T-02 — Confirmar reserva; T-03 — Reserva confirmada; T-04 — Minhas reservas.
 - **Lacunas do Design System:** biblioteca do sistema de membros não fornecida; componentes provisórios.
 - **Teste de usabilidade:** não executado.
+- **Decisões de interface:** `design/decisoes/DI-01-conflito-na-confirmacao.md` (Proposta).
 - **Detalhes:** `05-prototipacao.md`
 
 ## 6. Handoff

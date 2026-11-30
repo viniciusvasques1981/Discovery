@@ -14,7 +14,7 @@ Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores
     iniciativa.py citar     <dir> --nao-citadas   exibe as linhas dos insumos que nenhuma evidência cita
     iniciativa.py montar    <dir> [--checar]      preenche os blocos derivados de 06-handoff.md
     iniciativa.py verificar <dir>                 confere os artefatos; sai com código 1 se houver erro
-    iniciativa.py carimbar  <dir> <doc> [fontes]  grava em um documento de produto/ a versão (hash) dos artefatos de que deriva
+    iniciativa.py carimbar  <dir> <doc> [fontes]  grava em um documento de produto/ ou design/ a versão (hash) dos artefatos de que deriva
 
 Imersão com mais de um produto (o tronco é a iniciativa no repositório da imersão):
     iniciativa.py derivar   <tronco> <produto> <destino>   cria a instância do produto a partir do tronco
@@ -295,6 +295,7 @@ def verificar(root: Path) -> int:
 
     artefatos = sorted(p for p in root.glob("*.md") if re.match(r"\d\d", p.name) or p.name in ("contexto.md", "evidencias.md"))
     artefatos += sorted((root / "produto").rglob("*.md")) if (root / "produto").is_dir() else []
+    artefatos += sorted((root / "design").rglob("*.md")) if (root / "design").is_dir() else []
     rel = lambda p: str(p.relative_to(root))
     for p in artefatos:
         hits = sorted(set(PLACEHOLDERS.findall(read(p))))
@@ -410,6 +411,7 @@ def verificar(root: Path) -> int:
     verificar_insumos(root, err, warn, done)
     verificar_produtos(root, err, warn, done)
     verificar_documentos_produto(root, err, warn, done)
+    verificar_documentos_design(root, err, warn, done)
 
     if exists("contexto.md"):
         size = len(read(root / "contexto.md"))
@@ -590,6 +592,68 @@ def verificar_documentos_produto(root: Path, err: list[str], warn: list[str], do
                 err.append(f"{r}: situação Aprovada, mas {m.group(1)} não consta em aprovacoes.md")
 
     done.append(f"{len(docs)} documentos de produto: brief, carimbo, referências e regras de cada tipo")
+
+
+def verificar_documentos_design(root: Path, err: list[str], warn: list[str], done: list[str]) -> None:
+    """Confere as justificativas de decisão de interface (design/decisoes/DI-NN-<slug>.md)."""
+    pasta = root / "design"
+    docs = sorted(pasta.rglob("*.md")) if pasta.is_dir() else []
+    if not docs:
+        return
+    krs = set(strategy(root)["krs"])
+    ffs = {f["id"] for f in feature_frames(root)}
+    aprov = read(root / "aprovacoes.md") if (root / "aprovacoes.md").exists() else ""
+
+    for p in docs:
+        r, text = str(p.relative_to(root)), read(p)
+        m = re.match(r"(DI-\d+)-[a-z0-9-]+\.md$", p.name)
+        if p.parent.name != "decisoes" or not m:
+            err.append(f"{r}: fora do padrão design/decisoes/DI-NN-<slug>.md")
+            continue
+
+        brief = _section(text, "Brief")
+        for campo in ("Leitor", "Decisão ou ação pedida", "Extensão"):
+            if not _campo(brief, campo):
+                err.append(f"{r}: Brief sem '{campo}'")
+
+        base = BASE_RE.search(text)
+        fontes = FONTE_RE.findall(base.group(1)) if base else []
+        if not fontes:
+            err.append(f"{r}: sem carimbo de base (execute: iniciativa.py carimbar {root} {r} <artefatos de origem>)")
+        for f, h in fontes:
+            if not (root / f).is_file():
+                err.append(f"{r}: artefato de base inexistente: {f}")
+            elif _hash8(root / f) != h:
+                warn.append(f"{r}: {f} mudou depois do carimbo; revise o documento e execute: iniciativa.py carimbar")
+
+        if krs:
+            for k in sorted(set(re.findall(r"\bKR\d+\b", text)) - krs):
+                err.append(f"{r}: cita {k}, que não existe em 02-estrategia.md")
+        if ffs:
+            for f in sorted(set(re.findall(r"\bFF-\d+\b", text)) - ffs):
+                err.append(f"{r}: cita {f}, que não existe em 04-feature-frames.md")
+
+        opcoes = [l for l in _linhas_de_dados(_section(text, "Opções")) if re.match(r"\|\s*[A-Z]\s*—", l)]
+        if len(opcoes) < 2:
+            err.append(f"{r}: {len(opcoes)} opção(ões); o mínimo é 2")
+        decisao = _section(text, "Decisão")
+        for campo in ("Escolha", "Decisor", "Critério"):
+            if not _campo(decisao, campo):
+                err.append(f"{r}: Decisão sem '{campo}'")
+        for linha in _linhas_de_dados(_section(text, "Fundamento")):
+            if not (EVID_RE.search(linha) or re.search(r"\.md\b|\[inferência\]|\[informado por", linha)):
+                celula = linha.strip("| ").split("|")[0].strip()
+                err.append(f"{r}: Fundamento '{celula}' sem evidência, arquivo de origem ou marca [inferência]")
+        if not _linhas_de_dados(_section(text, "Efeito esperado")):
+            err.append(f"{r}: 'Efeito esperado' vazio; ligue a decisão a um Key Result")
+        if not re.sub(r"\s", "", _section(text, "O que se perde")):
+            err.append(f"{r}: 'O que se perde' vazio; o trade-off é obrigatório")
+        if not re.sub(r"\s", "", _section(text, "Como validar")):
+            err.append(f"{r}: 'Como validar' vazio")
+        if _campo(decisao, "Situação").lower().startswith("aprovada") and m.group(1) not in aprov:
+            err.append(f"{r}: situação Aprovada, mas {m.group(1)} não consta em aprovacoes.md")
+
+    done.append(f"{len(docs)} justificativas de interface: brief, carimbo, opções, fundamento e trade-off")
 
 
 # ---------------------------------------------------------------- entrada de insumos

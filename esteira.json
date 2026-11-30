@@ -109,7 +109,8 @@
       "aprovador": "Product Manager",
       "revisao": false,
       "frentes": [
-        "design"
+        "design",
+        "produto"
       ]
     },
     {
@@ -151,7 +152,7 @@
       "artefatos": [
         "04-feature-frames.md"
       ],
-      "aprovador": "Product Manager e Tech Lead",
+      "aprovador": "Product Manager, Product Designer e Tech Lead",
       "revisao": true,
       "frentes": [
         "design",
@@ -215,7 +216,7 @@
       "artefatos": [
         "06-handoff.md"
       ],
-      "aprovador": "Tech Lead",
+      "aprovador": "Tech Lead, Product Manager ou Product Designer (qualquer um)",
       "revisao": true,
       "frentes": [
         "design",
@@ -381,18 +382,52 @@
       ]
     },
     {
+      "nome": "Brief do documento",
+      "tipo": "Skill",
+      "funcao": "Fixa leitor, decisão pedida e extensão antes de qualquer documento escrito para quem decide",
+      "skills": [
+        "doc-brief"
+      ],
+      "agentes": [],
+      "artefatos": [
+        "bloco `## Brief` de cada documento"
+      ],
+      "frentes": [
+        "design",
+        "produto"
+      ]
+    },
+    {
+      "nome": "Comunicação e decisão (frente de Design)",
+      "tipo": "Skill",
+      "funcao": "Justificativa das decisões de interface perante quem decide, com fundamento técnico e efeito em Key Result",
+      "skills": [
+        "interface-decision-rationale"
+      ],
+      "agentes": [
+        "interface-designer"
+      ],
+      "artefatos": [
+        "design/decisoes/DI-NN-<slug>.md"
+      ],
+      "frentes": [
+        "design"
+      ]
+    },
+    {
       "nome": "Comunicação e decisão (frente de Produto)",
-      "tipo": "Skills",
+      "tipo": "Skills + agente",
       "funcao": "Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira",
       "skills": [
-        "doc-brief",
         "product-one-pager",
         "business-case",
         "decision-memo",
         "roadmap-narrative",
         "executive-summary"
       ],
-      "agentes": [],
+      "agentes": [
+        "product-communicator"
+      ],
       "artefatos": [
         "produto/*.md",
         "produto/decisoes/DEC-NN-<slug>.md"
@@ -607,6 +642,14 @@
         "iniciativa.py"
       ]
     },
+    "interface-decision-rationale": {
+      "assets": [
+        "design-decisao.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
     "decision-memo": {
       "assets": [
         "produto-decisao.md"
@@ -641,7 +684,8 @@
       "handoff-tech-lead": "padrao",
       "growth-analyst": "padrao",
       "artifact-reviewer": "padrao",
-      "source-documentalist": "padrao"
+      "source-documentalist": "padrao",
+      "product-communicator": "padrao"
     },
     "plataformas": {
       "claude": {

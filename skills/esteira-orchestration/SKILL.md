@@ -75,12 +75,14 @@ Documentos da frente de Produto, gerados a partir dos artefatos dos módulos:
 Regras:
 
 1. Nenhuma frente avança sozinha no tronco partilhado.
-2. Cada frente atualiza apenas a própria seção de `contexto.md`: a de Design, as seções 3 e 5; a de Produto, a seção Produto. As seções partilhadas são atualizadas pelo módulo executado.
+2. Cada frente atualiza apenas a própria seção de `contexto.md`: a de Design, a seção 5; a de Produto, a seção Produto. As seções partilhadas, entre elas a 3 (Módulo 3 é partilhado), são atualizadas pelo módulo executado.
 3. Roadmap e a parte de custo do Business Case só começam com o Módulo 4 aprovado, pois dependem do recorte de MVP e do esforço revisado.
 4. Documento de `produto/` deriva dos artefatos e leva um carimbo de base (`iniciativa.py carimbar`). Se um artefato partilhado muda depois da aprovação, a alteração é registrada em `aprovacoes.md` e `verificar` avisa os documentos de produto desatualizados, que são revisados e carimbados de novo.
 5. O Resumo Executivo é elaborado ao fim de cada bloco de revisão (módulos 2, 4, 6 e 8) quando houver leitor que dependa dele; não é obrigatório.
-6. A aprovação de cada documento é de quem decide o conteúdo (sponsor, finanças, liderança). Decisões aprovadas entram na tabela Decisões de produto de `aprovacoes.md`.
-7. O paralelismo real exige duas pessoas, duas conversas ou subagentes concorrentes. Em uma conversa única, executar as frentes em sequência, ambas partindo da leitura de `contexto.md`. O comportamento com subagentes concorrentes não foi testado nas plataformas.
+6. A aprovação de cada documento é de quem decide o conteúdo (sponsor, finanças, liderança). Decisões aprovadas, de produto (DEC) ou de interface (DI), entram na tabela Decisões de produto de `aprovacoes.md`.
+7. Os documentos de `produto/` são delegados ao agente `product-communicator`. Antes de delegar, a conversa principal obtém com a pessoa o Brief (leitor, decisão pedida e extensão) e, no Decision Memo, o título e o decisor, e os entrega na delegação. O agente não dialoga com o usuário: sem o Brief, devolve o que falta.
+   Na frente de Design, a justificativa de decisão de interface (`design/decisoes/DI-NN-<slug>.md`) é feita por `interface-designer` com a skill `interface-decision-rationale`, e a conversa principal obtém o mesmo Brief e o decisor antes de delegar.
+8. O paralelismo real exige duas pessoas, duas conversas ou subagentes concorrentes. Em uma conversa única, executar as frentes em sequência, ambas partindo da leitura de `contexto.md`. O comportamento com subagentes concorrentes não foi testado nas plataformas.
 
 ## Delegação
 
@@ -95,10 +97,10 @@ Tabela gerada a partir de `esteira.json`.
 | 2B — Validação de Hipóteses (opcional) | `discovery-strategist` | `hypothesis-validation-research` | `02b-validacao-hipoteses.md` | — | Product Manager |
 | 3 — Modelagem | `experience-modeler` | `behavioral-modeling-feature-framing` | `03-modelagem.md` | — | Product Manager |
 | 3B — Árvore de Oportunidades (opcional) | `experience-modeler` | `behavioral-modeling-feature-framing` | `03b-arvore-oportunidades.md` | — | Product Manager |
-| 4 — Feature Frame | `experience-modeler`, `handoff-tech-lead` | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `04-feature-frames.md` | Sim | Product Manager e Tech Lead |
+| 4 — Feature Frame | `experience-modeler`, `handoff-tech-lead` | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `04-feature-frames.md` | Sim | Product Manager, Product Designer e Tech Lead |
 | 5 — Prototipação | `interface-designer` | `systemic-ui-interaction-design` | `05-prototipacao.md` | — | Product Designer |
 | 5B — Teste de Usabilidade (opcional) | `interface-designer` | `prototype-usability-testing` | `05b-teste-usabilidade.md` | — | Product Designer |
-| 6 — Handoff | `handoff-tech-lead` | `technical-handoff-prompt-engineering` | `06-handoff.md` | Sim | Tech Lead |
+| 6 — Handoff | `handoff-tech-lead` | `technical-handoff-prompt-engineering` | `06-handoff.md` | Sim | Tech Lead, Product Manager ou Product Designer (qualquer um) |
 | 7 — Medição | `growth-analyst` | `behavioral-analytics-ux-fixes` | `07-diagnostico-comportamental.md` | — | Product Manager |
 | 8 — Experimentação | `growth-analyst` | `behavioral-experimentation-cro` | `08-experimentos.md` | Sim | Product Manager |
 <!-- /gerado:delegacao -->

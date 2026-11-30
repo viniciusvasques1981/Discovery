@@ -151,6 +151,6 @@ O texto acima reproduz o guia original. O repositório acrescenta:
 | Plano de instrumentação e dados pessoais nos Módulos 1 e 6 | Obrigatório | Baixo |
 | Revisão independente e aprovador por módulo | Obrigatório | Baixo |
 | Vários produtos por imersão, com separação na entrada do Módulo 4 | Quando aplicável | Nenhum na imersão; cada produto segue em repositório próprio |
-| Frentes paralelas de Design e de Produto, com documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo) | Opcional, pela frente de Produto | Nenhum na imersão; os documentos derivam dos módulos e são elaborados nas janelas entre eles |
+| Frentes paralelas de Design e de Produto, com documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo, na frente de Produto; justificativa de decisão de interface, na de Design) | Opcional, pela frente de Produto ou de Design | Nenhum na imersão; os documentos derivam dos módulos e são elaborados nas janelas entre eles |
 
 A trilha expressa (Módulos 1 a 6, sem etapas opcionais) mantém o cronograma do guia. Detalhes em [mapa-da-esteira.md](mapa-da-esteira.md).

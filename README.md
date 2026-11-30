@@ -39,12 +39,14 @@ Componentes transversais:
 | Alinhamento entre produtos | Skill | Em imersões com mais de um produto: publica a interface do produto, lê a dos vizinhos e trata dependências e sobreposições | [`cross-product-alignment`](skills/cross-product-alignment/SKILL.md) | — |
 | Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | — |
 | Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | — |
-| Comunicação e decisão (frente de Produto) | Skills | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`doc-brief`](skills/doc-brief/SKILL.md), [`product-one-pager`](skills/product-one-pager/SKILL.md), [`business-case`](skills/business-case/SKILL.md), [`decision-memo`](skills/decision-memo/SKILL.md), [`roadmap-narrative`](skills/roadmap-narrative/SKILL.md), [`executive-summary`](skills/executive-summary/SKILL.md) | — |
+| Brief do documento | Skill | Fixa leitor, decisão pedida e extensão antes de qualquer documento escrito para quem decide | [`doc-brief`](skills/doc-brief/SKILL.md) | — |
+| Comunicação e decisão (frente de Design) | Skill | Justificativa das decisões de interface perante quem decide, com fundamento técnico e efeito em Key Result | [`interface-decision-rationale`](skills/interface-decision-rationale/SKILL.md) | [`interface-designer`](agents/interface-designer.md) |
+| Comunicação e decisão (frente de Produto) | Skills + agente | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`product-one-pager`](skills/product-one-pager/SKILL.md), [`business-case`](skills/business-case/SKILL.md), [`decision-memo`](skills/decision-memo/SKILL.md), [`roadmap-narrative`](skills/roadmap-narrative/SKILL.md), [`executive-summary`](skills/executive-summary/SKILL.md) | [`product-communicator`](agents/product-communicator.md) |
 <!-- /gerado:transversais-readme -->
 
 ## Frentes de Design e de Produto
 
-A esteira atende duas funções em paralelo sobre a mesma iniciativa. O tronco (módulos 0 a 2) e os módulos 4 e 6 são partilhados; a frente de Produto acrescenta documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo). A trilha (pocket, expressa, completa) mede o tamanho; a frente indica quem produz.
+A esteira atende duas funções em paralelo sobre a mesma iniciativa. O tronco (módulos 0 a 2) e os módulos 3, 4 e 6 são partilhados; a frente de Produto acrescenta documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo) e a de Design, a justificativa de decisão de interface (`design/decisoes/DI-NN`). A trilha (pocket, expressa, completa) mede o tamanho; a frente indica quem produz.
 
 Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira.json`.
 
@@ -72,10 +74,12 @@ Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira
 | [`cross-product-alignment`](skills/cross-product-alignment/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`doc-brief`](skills/doc-brief/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`interface-designer`](agents/interface-designer.md) | Agente | ● | — | Exclusivo de Design |
 | [`systemic-ui-interaction-design`](skills/systemic-ui-interaction-design/SKILL.md) | Skill | ● | — | Exclusivo de Design |
 | [`prototype-usability-testing`](skills/prototype-usability-testing/SKILL.md) | Skill | ● | — | Exclusivo de Design |
-| [`doc-brief`](skills/doc-brief/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`interface-decision-rationale`](skills/interface-decision-rationale/SKILL.md) | Skill | ● | — | Exclusivo de Design |
+| [`product-communicator`](agents/product-communicator.md) | Agente | — | ● | Exclusivo de Produto |
 | [`product-one-pager`](skills/product-one-pager/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
 | [`business-case`](skills/business-case/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
 | [`decision-memo`](skills/decision-memo/SKILL.md) | Skill | — | ● | Exclusivo de Produto |

@@ -61,7 +61,9 @@ Componentes transversais:
 | Alinhamento entre produtos | Skill | Em imersões com mais de um produto: publica a interface do produto, lê a dos vizinhos e trata dependências e sobreposições | [`cross-product-alignment`](../skills/cross-product-alignment/SKILL.md) | — |
 | Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](../skills/get-more-perspectives/SKILL.md) | — |
 | Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md) | — |
-| Comunicação e decisão (frente de Produto) | Skills | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`doc-brief`](../skills/doc-brief/SKILL.md), [`product-one-pager`](../skills/product-one-pager/SKILL.md), [`business-case`](../skills/business-case/SKILL.md), [`decision-memo`](../skills/decision-memo/SKILL.md), [`roadmap-narrative`](../skills/roadmap-narrative/SKILL.md), [`executive-summary`](../skills/executive-summary/SKILL.md) | — |
+| Brief do documento | Skill | Fixa leitor, decisão pedida e extensão antes de qualquer documento escrito para quem decide | [`doc-brief`](../skills/doc-brief/SKILL.md) | — |
+| Comunicação e decisão (frente de Design) | Skill | Justificativa das decisões de interface perante quem decide, com fundamento técnico e efeito em Key Result | [`interface-decision-rationale`](../skills/interface-decision-rationale/SKILL.md) | [`interface-designer`](../agents/interface-designer.md) |
+| Comunicação e decisão (frente de Produto) | Skills + agente | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`product-one-pager`](../skills/product-one-pager/SKILL.md), [`business-case`](../skills/business-case/SKILL.md), [`decision-memo`](../skills/decision-memo/SKILL.md), [`roadmap-narrative`](../skills/roadmap-narrative/SKILL.md), [`executive-summary`](../skills/executive-summary/SKILL.md) | [`product-communicator`](../agents/product-communicator.md) |
 <!-- /gerado:transversais-mapa -->
 
 ## Frentes paralelas: Design e Produto
@@ -86,7 +88,7 @@ flowchart LR
     classDef p fill:#e6f4ea,stroke:#4f8a5b
 ```
 
-Azul: frente de Design. Verde: frente de Produto. Losangos: pontos de convergência, em que as duas frentes aprovam. O Resumo Executivo pode ser elaborado ao fim de cada bloco de revisão (módulos 2, 4, 6 e 8).
+Azul: frente de Design. Verde: frente de Produto. Losangos: pontos de convergência. No Módulo 4 aprovam o Product Manager, o Product Designer e o Tech Lead; no Módulo 6, qualquer um dos três. O Resumo Executivo pode ser elaborado ao fim de cada bloco de revisão (módulos 2, 4, 6 e 8).
 
 ### O que é partilhado e o que é exclusivo
 
@@ -116,10 +118,12 @@ Um componente é **partilhado** quando as duas funções contribuem para o conte
 | [`cross-product-alignment`](../skills/cross-product-alignment/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`get-more-perspectives`](../skills/get-more-perspectives/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`doc-brief`](../skills/doc-brief/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`interface-designer`](../agents/interface-designer.md) | Agente | ● | — | Exclusivo de Design |
 | [`systemic-ui-interaction-design`](../skills/systemic-ui-interaction-design/SKILL.md) | Skill | ● | — | Exclusivo de Design |
 | [`prototype-usability-testing`](../skills/prototype-usability-testing/SKILL.md) | Skill | ● | — | Exclusivo de Design |
-| [`doc-brief`](../skills/doc-brief/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`interface-decision-rationale`](../skills/interface-decision-rationale/SKILL.md) | Skill | ● | — | Exclusivo de Design |
+| [`product-communicator`](../agents/product-communicator.md) | Agente | — | ● | Exclusivo de Produto |
 | [`product-one-pager`](../skills/product-one-pager/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
 | [`business-case`](../skills/business-case/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
 | [`decision-memo`](../skills/decision-memo/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
@@ -129,8 +133,8 @@ Um componente é **partilhado** quando as duas funções contribuem para o conte
 
 Observações sobre a classificação proposta:
 
-- A frente de Produto não tem agente próprio. Os documentos leem poucos arquivos, derivam de artefatos já aprovados e dependem de diálogo com o decisor; pelos critérios da seção "Skill ou agente", são skills.
-- A frente de Design tem como exclusivos os Módulos 3, 5 e 5B. O Módulo 3 é partilhado em parte: a Árvore de Oportunidades (3B) e o Módulo 4 usam a mesma skill e o mesmo agente em ambas as frentes.
+- A frente de Produto tem o agente `product-communicator`, que redige os documentos de `produto/` em contexto separado. O Brief (leitor, decisão pedida e extensão) e, no Decision Memo, o decisor são informados pela pessoa e entregues na delegação: o agente não dialoga com o usuário nem presume esses dados. Sem eles, devolve o que falta e para.
+- A frente de Design tem como exclusivos os Módulos 5 e 5B. O Módulo 3, a Árvore de Oportunidades (3B) e o Módulo 4 usam a mesma skill e o mesmo agente nas duas frentes.
 - Os módulos 7 e 8 são partilhados porque o diagnóstico alimenta correções de interface (Design) e decisões de priorização e experimento (Produto).
 
 ### Documentos da frente de Produto
@@ -270,6 +274,7 @@ Aplicação:
 | `experience-modeler`, `interface-designer` | Agente | Caso mais fraco: insumos pequenos e validações frequentes com o usuário. Mantidos por uniformidade e porque, no Copilot, agentes funcionam como modos selecionáveis. Podem ser dispensados usando as skills diretamente |
 | `get-more-perspectives` | Skill | Método reutilizável; os pareceres são gerados em subagentes separados quando disponíveis, para preservar a independência |
 | `match-my-writing-style` | Skill | Instrução permanente de estilo; não há tarefa a delegar |
+| `interface-decision-rationale` (frente de Design) | Skill | Mesma razão: lê poucos artefatos aprovados e dialoga com quem decide. É executada pelo `interface-designer`, que já conhece a prototipação |
 | Skills de comunicação e decisão (frente de Produto) | Skill | Leem poucos artefatos já aprovados, dialogam com quem decide e não exigem independência de quem produziu; um contexto separado só acrescentaria custo |
 
 ## Passagem de contexto (Regra de Ouro)
