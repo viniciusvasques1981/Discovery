@@ -207,7 +207,8 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <li><a href="#jornada-completa">Médios e grandes</a></li>
           <li><a href="#jornada-pocket">Pequenas melhorias</a></li>
           <li><a href="#varios-produtos">Vários produtos</a></li>
-          <li><a href="#frentes">Design e Produto</a></li>
+          <li><a href="#frentes">Frentes</a></li>
+          <li><a href="#jornada-pm">PM</a></li>
           <li><a href="#uso">Como usar</a></li>
           <li><a href="#componentes">Componentes</a></li>
         </ul>
@@ -584,6 +585,106 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
         </article>
       </div>
       <p class="panel-n" style="margin-top:1.25rem">Valores financeiros e datas só entram com fonte ou confirmação de uma pessoa; sem dado, o documento registra a lacuna. Um documento de Produto avisa quando o artefato de que deriva muda depois dele.</p>
+    </div>
+  </section>
+
+  <section class="section" id="jornada-pm">
+    <div class="wrap">
+      <div class="sh">
+        <span class="eyebrow">Product Manager</span>
+        <h2>O que o PM faz, em ordem</h2>
+        <p>O PM não tem um agente próprio. Atua em cada módulo como quem informa o que só uma pessoa sabe, decide entre opções e aprova. Os agentes produzem os artefatos; nenhum aprova em nome do PM. O sponsor aprova os módulos 1 e 2.</p>
+      </div>
+
+      <ol class="journey">
+        <li>
+          <div class="stop">
+            <div><h3><small>Antes</small>Prepara a imersão</h3><p>Cria a iniciativa e as pastas para entrevistas, documentos, vídeos e imagens, e coloca o material recebido em cada uma. O restante da esteira parte dessa pasta.</p></div>
+            <div class="chips"><span class="chip dot">iniciativa.py iniciar</span><span class="chip">00-insumos/originais/</span></div>
+            <p class="who">Skill <code>immersion-folder-setup</code> · sem aprovação</p>
+          </div>
+        </li>
+        <li>
+          <div class="stop">
+            <div><h3><small>0</small>Valida a entrada de insumos</h3><p>Confere cada texto convertido contra o original e registra a validação em seu nome. Só texto validado entra nas evidências.</p></div>
+            <div class="chips"><span class="chip dot">Texto citável validado</span><span class="chip">INVENTARIO.md</span></div>
+            <p class="who">Agente <code>source-documentalist</code> · aprovação do Product Manager</p>
+          </div>
+        </li>
+        <li>
+          <div class="stop">
+            <div><h3><small>1 e 2</small>Discovery e Estratégia, com o sponsor</h3><p>Responde às Dúvidas e confere dores, hipóteses e Key Results com o sponsor, que aprova os dois módulos. Em seguida pede o One-Pager, para o sponsor dizer se vale investir, e o benefício do Business Case. Cada documento começa por um Brief, em que o PM informa quem lê e o que se decide.</p></div>
+            <div class="chips"><span class="chip dot">One-Pager</span><span class="chip">Business Case (benefício)</span><span class="chip">Resumo Executivo do bloco 2</span></div>
+            <p class="who">Agente <code>discovery-strategist</code> · aprovação do sponsor · revisão independente ao fim do bloco</p>
+          </div>
+        </li>
+        <li class="opt">
+          <div class="stop">
+            <div><h3><small>2B e 3B</small>Decide se valida e informa os resultados</h3><p>Escolhe se executa cada etapa opcional. Entrevistas, testes e dados de campo são informados pelo PM; o agente planeja e registra, não simula. Etapa não executada fica como risco aceito em <code>aprovacoes.md</code>.</p></div>
+            <div class="chips"><span class="chip dot">Validação de hipóteses</span><span class="chip">Árvore de oportunidades</span></div>
+            <p class="who">Agentes <code>discovery-strategist</code> e <code>experience-modeler</code> · aprovação do Product Manager</p>
+          </div>
+        </li>
+        <li>
+          <div class="stop">
+            <div><h3><small>3</small>Aprova a Modelagem</h3><p>O módulo é produzido pela frente de Design: Protopersona, Mapa de Empatia e Jornada To-Be. O PM aprova antes do avanço.</p></div>
+            <div class="chips"><span class="chip dot">03-modelagem.md</span></div>
+            <p class="who">Agente <code>experience-modeler</code> · aprovação do Product Manager</p>
+          </div>
+        </li>
+        <li>
+          <div class="stop">
+            <div><h3><small>4</small>Fecha o recorte de MVP</h3><p>Ponto de convergência das duas frentes. Com o Tech Lead, o PM aprova o escopo, a viabilidade e o MVP. A escolha entre opções vira um Decision Memo, que registra o que se perde. Depois do módulo saem o Roadmap, sem datas prometidas, e o custo e o retorno do Business Case.</p></div>
+            <div class="chips"><span class="chip dot">Decision Memo</span><span class="chip">Roadmap Narrative</span><span class="chip">Business Case (custo e retorno)</span><span class="chip">Resumo Executivo do bloco 4</span></div>
+            <p class="who">Agentes <code>experience-modeler</code> e <code>handoff-tech-lead</code> · aprovação do Product Manager e do Tech Lead</p>
+          </div>
+        </li>
+        <li>
+          <div class="stop">
+            <div><h3><small>5 e 6</small>Acompanha Prototipação e Handoff</h3><p>A prototipação é da frente de Design, aprovada pelo Product Designer. O handoff é aprovado pelo Tech Lead. O PM lê o Resumo Executivo do bloco 6 e acompanha as issues, os critérios de aceite e o plano de instrumentação, que liga cada Key Result a um evento.</p></div>
+            <div class="chips"><span class="chip dot">Resumo Executivo do bloco 6</span><span class="chip">06-handoff.md</span></div>
+            <p class="who">Agentes <code>interface-designer</code> e <code>handoff-tech-lead</code> · aprovação do Product Designer e do Tech Lead</p>
+          </div>
+        </li>
+        <li>
+          <div class="stop">
+            <div><h3><small>7 e 8</small>Mede e experimenta depois da entrega</h3><p>Informa os dados reais de uso e os resultados dos experimentos. Aprova o diagnóstico e o plano de experimento e decide as prioridades seguintes, registrando cada escolha em Decision Memo.</p></div>
+            <div class="chips"><span class="chip dot">Diagnóstico comportamental</span><span class="chip">Plano de experimento</span><span class="chip">Resumo Executivo do bloco 8</span></div>
+            <p class="who">Agente <code>growth-analyst</code> · aprovação do Product Manager</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="features" style="margin-top:1.25rem">
+        <article class="card pick">
+          <p class="ft">O PM aprova</p>
+          <p class="when">Módulos em que o aprovador é o Product Manager.</p>
+          <ul>
+            <li><span>Sozinho</span><span>0, 2B, 3, 3B, 7 e 8</span></li>
+            <li><span>Com o Tech Lead</span><span>4</span></li>
+            <li><span>Não aprova</span><span>1 e 2 (sponsor), 5 e 5B (Product Designer), 6 (Tech Lead)</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="ft">O PM informa</p>
+          <p class="when">O que a esteira não inventa.</p>
+          <ul>
+            <li><span>Brief</span><span>Leitor e decisão pedida de cada documento</span></li>
+            <li><span>Campo</span><span>Entrevistas, testes, dados de uso e resultados de experimento</span></li>
+            <li><span>Números</span><span>Valores financeiros e datas, com fonte</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="ft">O PM recebe</p>
+          <p class="when">Documentos derivados dos artefatos aprovados.</p>
+          <ul>
+            <li><span>Após o 2</span><span>One-Pager e benefício do Business Case</span></li>
+            <li><span>Após o 4</span><span>Roadmap e custo e retorno do Business Case</span></li>
+            <li><span>Em cada decisão</span><span>Decision Memo</span></li>
+            <li><span>Fim de cada bloco</span><span>Resumo Executivo (módulos 2, 4, 6 e 8)</span></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
