@@ -1,6 +1,6 @@
 # DEC-01: Recorte do MVP
 
-> **Base:** 04-feature-frames.md@c3b6f9f2
+> **Base:** 04-feature-frames.md@ceec6d01
 
 ## Brief
 

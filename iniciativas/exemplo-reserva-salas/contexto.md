@@ -59,6 +59,16 @@
 - **Resumo executivo:** bloco do Módulo 4.
 - **Detalhes:** `produto/`
 
+## Portfólio (PMStudio)
+
+- **Categoria:** Produto
+- **Fase:** Em produção
+- **Modelo de gestão:** Dedicado
+- **Líderes:** Sponsor — Helena; Product Manager — Helena
+- **Tipo de valor:** A definir
+- **Alavancas:** Confiabilidade da reserva; Eficiência da recepção
+- **Ambições:** Experiência do membro sem intermediação
+
 ## Dúvidas abertas
 
 | # | Dúvida | Quem pode responder |

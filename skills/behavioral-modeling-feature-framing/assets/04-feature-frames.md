@@ -16,6 +16,7 @@
 | **Problema** | A dor específica resolvida naquele ponto da jornada. |
 | **Solução** | O comportamento funcional e visual executado pelo sistema. |
 | **MVP** | Sim / Não |
+| **Tipo de entrega** | Marco / Melhoria / Operacional |
 | **Valor (1–5)** | |
 | **Confiança** | Alta / Média / Baixa |
 | **Esforço (Fibonacci)** | 1 / 2 / 3 / 5 / 8 / 13 |

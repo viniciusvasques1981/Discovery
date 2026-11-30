@@ -26,7 +26,8 @@ As tabelas ficam entre marcadores `<!-- gerado:nome -->` e `<!-- /gerado:nome --
 | `python3 scripts/esteira.py package` | Gera `dist/<skill>.zip` para upload em aplicativos de chat |
 | `python3 scripts/esteira.py install <plataforma> <dir>` | Copia skills e agentes para um projeto |
 | `python3 scripts/iniciativa.py verificar iniciativas/exemplo-reserva-salas` | Confere a iniciativa de exemplo |
-| `python3 -m unittest discover -s tests` | Testa os comandos de `iniciativa.py` (verificar, escalonar) com casos válidos e inválidos, em cópias temporárias do exemplo |
+| `python3 scripts/iniciativa.py exportar-pmstudio iniciativas/exemplo-reserva-salas --checar` | Confere se a iniciativa de exemplo está pronta para o PMStudio (`docs/integracao-pmstudio.md`) |
+| `python3 -m unittest discover -s tests` | Testa os comandos de `iniciativa.py` (verificar, escalonar, exportar-pmstudio) com casos válidos e inválidos, em cópias temporárias do exemplo |
 
 A validação, a verificação do exemplo e os testes rodam em cada push e pull request (`.github/workflows/validate.yml`).
 

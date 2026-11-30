@@ -16,6 +16,7 @@
 | **Problema** | Só é possível saber se há sala livre perguntando à recepção. |
 | **Solução** | Grade com as salas da unidade selecionada, por dia e faixa de horário, indicando livre ou ocupado. Abre no dia corrente. |
 | **MVP** | Sim |
+| **Tipo de entrega** | Marco |
 | **Valor (1–5)** | 4 |
 | **Confiança** | Alta — a dor P2 é relato direto e o processo atual é Certeza (C3) |
 | **Esforço (Fibonacci)** | 3 |
@@ -40,6 +41,7 @@
 | **Problema** | A anotação manual permite duas reservas para a mesma sala no mesmo horário. |
 | **Solução** | O membro confirma sala, data, início e fim. O sistema grava a reserva somente se o intervalo estiver livre; se outro membro reservou antes, informa o conflito e mantém a grade atualizada. |
 | **MVP** | Sim |
+| **Tipo de entrega** | Marco |
 | **Valor (1–5)** | 5 |
 | **Confiança** | Alta para a dor (C2); a adesão ao autoatendimento (H1) permanece não validada |
 | **Esforço (Fibonacci)** | 5 |
@@ -66,6 +68,7 @@
 | **Problema** | Reserva não utilizada continua bloqueando a sala. |
 | **Solução** | Lista das reservas futuras do membro, com opção de cancelar. O horário cancelado volta a ficar livre na grade. |
 | **MVP** | Sim |
+| **Tipo de entrega** | Marco |
 | **Valor (1–5)** | 3 |
 | **Confiança** | Média — a regra de cancelamento está indefinida (D1) |
 | **Esforço (Fibonacci)** | 2 |
@@ -90,6 +93,7 @@
 | **Problema** | O saldo de créditos só existe na planilha da recepção (C6). |
 | **Solução** | Exibição do saldo de horas do plano e desconto a cada reserva. |
 | **MVP** | Não |
+| **Tipo de entrega** | Melhoria |
 | **Valor (1–5)** | 3 |
 | **Confiança** | Média |
 | **Esforço (Fibonacci)** | 8 |
@@ -113,6 +117,7 @@
 | **Problema** | Não há registro de não comparecimento (E008). |
 | **Solução** | A recepção marca no sistema se o membro compareceu. |
 | **MVP** | Não |
+| **Tipo de entrega** | Melhoria |
 | **Valor (1–5)** | 3 |
 | **Confiança** | Baixa |
 | **Esforço (Fibonacci)** | 5 |

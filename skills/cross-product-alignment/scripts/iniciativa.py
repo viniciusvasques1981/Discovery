@@ -17,6 +17,8 @@ Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores
     iniciativa.py escalonar <dir> <AJ.md> --gatilho <código> --por <nome> --motivo <texto>
                                                   promove um ajuste pocket interrompido a insumo da trilha expressa
     iniciativa.py carimbar  <dir> <doc> [fontes]  grava em um documento de produto/ ou design/ a versão (hash) dos artefatos de que deriva
+    iniciativa.py exportar-pmstudio <dir> [--saida <pasta>] [--checar]
+                                                  gera pmstudio/export.json e CSVs para importar a iniciativa no PMStudio (docs/integracao-pmstudio.md)
 
 Imersão com mais de um produto (o tronco é a iniciativa no repositório da imersão):
     iniciativa.py derivar   <tronco> <produto> <destino>   cria a instância do produto a partir do tronco
@@ -184,6 +186,7 @@ def feature_frames(root: Path) -> list[dict]:
             "id": h.group(1), "nome": h.group(2).strip(),
             "solucao": field("Solução"), "kr": field("Key Result relacionado"),
             "estagio": field("Estágio da jornada"), "mvp": field("MVP").lower().startswith("sim"),
+            "tipo": field("Tipo de entrega"),
             "oos": [l[2:].strip() for l in oos.group(1).splitlines()] if oos else [],
         })
     return frames
@@ -420,6 +423,7 @@ def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
     verificar_documentos_produto(root, err, warn, done)
     verificar_documentos_design(root, err, warn, done)
     verificar_ajustes(root, err, warn, done)
+    verificar_portfolio(root, err, warn, done)
     verificar_andamento(root, warn, lacunas, done, parado_dias)
 
     if exists("contexto.md"):
@@ -861,7 +865,7 @@ def verificar_documentos_produto(root: Path, err: list[str], warn: list[str], do
                 warn.append(f"{r}: {n} palavras fora do Brief; uma página tem cerca de 350")
 
         elif nome == "business-case.md":
-            for s in ("Benefício", "Custo", "Retorno"):
+            for s in ("Benefício", "Valor por alavanca", "Custo", "Retorno"):
                 for linha in _linhas_de_dados(_section(text, s)):
                     if not FONTE_VALOR_RE.search(linha):
                         celula = linha.strip("| ").split("|")[0].strip()
@@ -1446,6 +1450,351 @@ def verificar_produtos(root: Path, err: list[str], warn: list[str], done: list[s
         done.append(f"mapa de partilha: {len(mapa['produtos'])} produtos, {len(mapa['itens'])} itens, {len(mapa['estagios'])} estágios")
 
 
+# ---------------------------------------------------------------- PMStudio
+
+PMSTUDIO_SCHEMA = "pmstudio-import/0.1"
+PORTFOLIO_SECAO = "Portfólio (PMStudio)"
+PORTFOLIO_CAMPOS = ("Categoria", "Fase", "Modelo de gestão", "Líderes", "Tipo de valor", "Alavancas", "Ambições")
+PORTFOLIO_OBRIGATORIOS = ("Categoria", "Fase", "Modelo de gestão", "Tipo de valor")
+DIRECOES = {"maior é melhor": "increase", "menor é melhor": "decrease", "faixa alvo": "range"}
+UNIDADES = {"%": "percent", "moeda": "currency", "tempo": "time", "contagem": "count", "score": "score"}
+PERIODICIDADES = {"mensal": "monthly", "quinzenal": "biweekly", "trimestral": "quarterly"}
+TIPOS_ENTREGA = {"marco": "milestone", "melhoria": "improvement", "operacional": "operational"}
+TIPOS_VALOR = {"monetário": "monetary", "monetario": "monetary", "habilitadora": "enabler", "a definir": "tbd"}
+HORIZONTES = {"agora": "now", "próximo": "next", "proximo": "next", "depois": "later"}
+VAZIO = {"", "—", "-", "–"}
+REF_EVID_RE = re.compile(r"\(?\bE\d{3}\b\)?|\[[^\]]*\]")
+
+
+def _lista(valor: str) -> list[str]:
+    return [v.strip() for v in valor.split(";") if v.strip() and v.strip() not in VAZIO]
+
+
+def portfolio(root: Path) -> dict | None:
+    """Campos da seção Portfólio (PMStudio) de contexto.md; None se a seção não existir."""
+    path = root / "contexto.md"
+    if not path.exists():
+        return None
+    sec = _section(read(path), PORTFOLIO_SECAO)
+    if not sec:
+        return None
+    out = {}
+    for c in PORTFOLIO_CAMPOS:
+        m = re.search(rf"^- \*\*{re.escape(c)}:\*\*[ \t]*(.*)$", sec, re.M)
+        out[c] = m.group(1).strip() if m else ""
+    return out
+
+
+def okrs(root: Path) -> list[dict]:
+    """Objetivos e Key Results de 02-estrategia.md, com todas as colunas da Matriz de OKRs."""
+    path = root / "02-estrategia.md"
+    if not path.exists():
+        return []
+    objetivos: list[dict] = []
+    atual: dict | None = None
+    cols: list[str] = []
+    for linha in read(path).splitlines():
+        m = re.match(r"^\*\*Objetivo:\*\*\s*(.*)$", linha)
+        if m:
+            atual = {"titulo": m.group(1).strip(), "krs": []}
+            objetivos.append(atual)
+            cols = []
+            continue
+        if linha.startswith("|") and "Key Result" in linha and "Meta" in linha:
+            cols = [c.strip().lower() for c in linha.strip().strip("|").split("|")]
+            continue
+        m = re.match(r"^\|\s*(KR\d+)\s*—\s*", linha)
+        if m and cols:
+            if atual is None:
+                atual = {"titulo": "", "krs": []}
+                objetivos.append(atual)
+            cells = [c.strip() for c in linha.strip().strip("|").split("|")]
+            get = lambda nome: cells[cols.index(nome)] if nome in cols and cols.index(nome) < len(cells) else ""
+            atual["krs"].append({
+                "id": m.group(1), "descricao": re.sub(r"^KR\d+\s*—\s*", "", cells[0]).strip(),
+                "tipologia": get("tipologia de medição"), "linha_base": get("linha de base"), "meta": get("meta"),
+                "janela": get("janela"), "direcao": get("direção"), "unidade": get("unidade"),
+                "periodicidade": get("periodicidade"), "alavanca": get("alavanca"),
+            })
+    return [o for o in objetivos if o["krs"]]
+
+
+def _limpo(s: str) -> str:
+    return REF_EVID_RE.sub("", s).strip()
+
+
+def _numero(s: str) -> float | None:
+    """Número em formato brasileiro (1.234,5), com sufixos mi e mil."""
+    s = _limpo(s).replace("R$", "")
+    m = re.search(r"-?\d[\d.]*(?:,\d+)?", s)
+    if not m:
+        return None
+    txt = m.group(0)
+    txt = txt.replace(".", "").replace(",", ".") if ("," in txt or re.search(r"\.\d{3}\b", txt)) else txt
+    v = float(txt)
+    resto = s[m.end():].strip().lower()
+    if resto.startswith("mi"):
+        v *= 1_000_000
+    elif resto.startswith("mil"):
+        v *= 1_000
+    return v
+
+
+def _kr_pmstudio(slug: str, k: dict, alavancas: list[str], err: list[str], warn: list[str]) -> dict:
+    ref = f"{k['id']}"
+    tip = k["tipologia"].lower()
+    instr = tip.startswith("instrumenta")
+    meta = _limpo(k["meta"])
+    direcao_txt = k["direcao"].strip().lower()
+    if direcao_txt in DIRECOES:
+        direcao = DIRECOES[direcao_txt]
+    elif direcao_txt not in VAZIO:
+        err.append(f"02-estrategia.md: {ref} com Direção '{k['direcao']}'; use Maior é melhor, Menor é melhor ou Faixa alvo")
+        direcao = None
+    elif instr:
+        direcao = None
+    else:
+        if tip.startswith("faixa"):
+            direcao = "range"
+        elif re.search(r"[≤<]", meta):
+            direcao = "decrease"
+        elif re.search(r"[≥>]", meta):
+            direcao = "increase"
+        else:
+            base, alvo = _numero(k["linha_base"]), _numero(meta)
+            direcao = "decrease" if base is not None and alvo is not None and alvo < base else "increase"
+        warn.append(f"02-estrategia.md: {ref} sem Direção; inferida como {direcao} a partir da tipologia, da meta e da linha de base")
+
+    alvo = minimo = maximo = None
+    if not instr:
+        if direcao == "range":
+            nums = re.findall(r"-?\d[\d.]*(?:,\d+)?", meta)
+            if len(nums) >= 2:
+                minimo, maximo = _numero(nums[0]), _numero(nums[1])
+            else:
+                err.append(f"02-estrategia.md: {ref} é de faixa alvo e a Meta não traz 'mín a máx'")
+        else:
+            alvo = _numero(meta)
+            if alvo is None:
+                warn.append(f"02-estrategia.md: {ref} sem meta numérica; entra no PMStudio como 'Sem meta'")
+
+    un_txt = k["unidade"].strip().lower()
+    if un_txt in UNIDADES:
+        unidade = UNIDADES[un_txt]
+    elif un_txt not in VAZIO:
+        err.append(f"02-estrategia.md: {ref} com Unidade '{k['unidade']}'; use %, moeda, tempo, contagem ou score")
+        unidade = None
+    else:
+        unidade = "percent" if "%" in meta else None
+        if not instr:
+            warn.append(f"02-estrategia.md: {ref} sem Unidade" + ("; inferida como %" if unidade else ""))
+
+    per_txt = k["periodicidade"].strip().lower()
+    periodicidade = PERIODICIDADES.get(per_txt)
+    if per_txt not in VAZIO and not periodicidade:
+        err.append(f"02-estrategia.md: {ref} com Periodicidade '{k['periodicidade']}'; use Mensal, Quinzenal ou Trimestral")
+    elif not periodicidade:
+        warn.append(f"02-estrategia.md: {ref} sem Periodicidade; o PMStudio não calcula a dimensão Medição sem ela")
+
+    alavanca = k["alavanca"].strip()
+    if alavanca in VAZIO:
+        alavanca = None
+    elif alavanca not in alavancas:
+        err.append(f"02-estrategia.md: {ref} aponta a alavanca '{alavanca}', que não está na seção Portfólio de contexto.md")
+
+    return {
+        "external_ref": f"discovery:{slug}#{k['id']}", "code": k["id"], "description": k["descricao"],
+        "measurement_type": k["tipologia"], "baseline": _limpo(k["linha_base"]), "window": _limpo(k["janela"]),
+        "direction": direcao, "unit": unidade, "target_value": alvo, "target_min": minimo, "target_max": maximo,
+        "periodicity": periodicidade, "lever": alavanca,
+    }
+
+
+def _horizontes_roadmap(root: Path) -> dict[str, str]:
+    path = root / "produto" / "roadmap.md"
+    out: dict[str, str] = {}
+    if not path.exists():
+        return out
+    for linha in _linhas_de_dados(_section(read(path), "Horizontes")):
+        cells = [c.strip() for c in linha.strip().strip("|").split("|")]
+        h = HORIZONTES.get(cells[0].lower()) if cells else None
+        if h:
+            for f in re.findall(r"FF-\d+", linha):
+                out.setdefault(f, h)
+    return out
+
+
+def _valores_alavanca(root: Path, alavancas: list[str], err: list[str], warn: list[str]) -> list[dict]:
+    path = root / "produto" / "business-case.md"
+    if not path.exists():
+        return []
+    out = []
+    for linha in _linhas_de_dados(_section(read(path), "Valor por alavanca")):
+        cells = [c.strip() for c in linha.strip().strip("|").split("|")]
+        if len(cells) < 4 or not cells[0]:
+            continue
+        nome, ano = cells[0], _numero(cells[1])
+        if nome not in alavancas:
+            err.append(f"produto/business-case.md: alavanca '{nome}' não está na seção Portfólio de contexto.md")
+        if ano is None:
+            err.append(f"produto/business-case.md: ano ausente na linha da alavanca '{nome}'")
+            continue
+        pot, meta = _numero(cells[2]), _numero(cells[3])
+        if pot is None:
+            warn.append(f"produto/business-case.md: potencial de '{nome}' em {int(ano)} pendente de dados")
+        out.append({"lever": nome, "year": int(ano), "potential": pot, "target": meta, "captured": None})
+    return out
+
+
+def pmstudio_dados(root: Path) -> tuple[dict | None, list[str], list[str]]:
+    """Monta o pacote de importação do PMStudio. Devolve (dados, erros, avisos)."""
+    err: list[str] = []
+    warn: list[str] = []
+    slug = root.name
+    port = portfolio(root)
+    if port is None:
+        return None, [f"contexto.md sem a seção '{PORTFOLIO_SECAO}' (modelo em templates/contexto.md)"], warn
+    for c in PORTFOLIO_OBRIGATORIOS:
+        if port[c] in VAZIO:
+            err.append(f"contexto.md: '{c}' vazio na seção {PORTFOLIO_SECAO}")
+    tv_txt = port["Tipo de valor"].strip().lower()
+    tipo_valor = TIPOS_VALOR.get(tv_txt)
+    if tv_txt not in VAZIO and not tipo_valor:
+        err.append(f"contexto.md: Tipo de valor '{port['Tipo de valor']}'; use Monetário, Habilitadora ou A definir")
+    alavancas, ambicoes = _lista(port["Alavancas"]), _lista(port["Ambições"])
+    lideres = []
+    for item in _lista(port["Líderes"]):
+        papel, _, nome = item.partition("—")
+        if not nome.strip():
+            err.append(f"contexto.md: líder '{item}' fora do formato 'papel — nome'")
+        else:
+            lideres.append({"role": papel.strip(), "name": nome.strip()})
+    if not (root / "02-estrategia.md").exists():
+        err.append("02-estrategia.md ausente: o PMStudio precisa de objetivos e Key Results")
+    elif "## Produto:" in read(root / "02-estrategia.md"):
+        err.append("02-estrategia.md é de imersão com vários produtos: exporte a partir da instância de cada produto (iniciativa.py derivar)")
+
+    ctx = read(root / "contexto.md")
+    titulo = re.search(r"^# Contexto:\s*(.+)$", ctx, re.M)
+    strat = strategy(root)
+    objetivos = []
+    for i, o in enumerate(okrs(root), 1):
+        objetivos.append({
+            "external_ref": f"discovery:{slug}#O{i}", "title": o["titulo"], "cycle_label": None, "lifecycle": "active",
+            "key_results": [_kr_pmstudio(slug, k, alavancas, err, warn) for k in o["krs"]],
+        })
+    if not objetivos and (root / "02-estrategia.md").exists():
+        err.append("02-estrategia.md sem Key Results na Matriz de OKRs")
+
+    horizontes = _horizontes_roadmap(root)
+    entregas = []
+    for f in feature_frames(root):
+        tipo_txt = f["tipo"].strip().lower()
+        tipo = TIPOS_ENTREGA.get(tipo_txt)
+        if tipo_txt in VAZIO:
+            warn.append(f"04-feature-frames.md: {f['id']} sem Tipo de entrega; o PMStudio pedirá o tipo na importação")
+        elif not tipo:
+            err.append(f"04-feature-frames.md: {f['id']} com Tipo de entrega '{f['tipo']}'; use Marco, Melhoria ou Operacional")
+        entregas.append({
+            "external_ref": f"discovery:{slug}#{f['id']}", "code": f["id"], "title": f["nome"], "description": f["solucao"],
+            "delivery_type": tipo, "status": "planned", "mvp": f["mvp"],
+            "horizon": "now" if f["mvp"] else horizontes.get(f["id"], "later"),
+            "key_results": re.findall(r"KR\d+", f["kr"]),
+        })
+
+    valores = _valores_alavanca(root, alavancas, err, warn)
+    if tipo_valor == "monetary" and not valores:
+        warn.append("Tipo de valor Monetário sem 'Valor por alavanca' em produto/business-case.md; o valor será cadastrado no PMStudio")
+    if tipo_valor in ("enabler", "tbd") and valores:
+        err.append("produto/business-case.md traz Valor por alavanca, mas o Tipo de valor não é Monetário")
+
+    dados = {
+        "schema": PMSTUDIO_SCHEMA,
+        "source": {"tool": "discovery", "initiative": slug, "generated_on": date.today().isoformat()},
+        "initiative": {
+            "external_ref": f"discovery:{slug}", "name": titulo.group(1).strip() if titulo else slug,
+            "description": strat["visao"], "category": port["Categoria"] or None, "stage": port["Fase"] or None,
+            "governance_model": port["Modelo de gestão"] or None, "valuation_type": tipo_valor,
+            "leaders": lideres, "levers": alavancas, "ambitions": ambicoes,
+        },
+        "objectives": objetivos,
+        "deliveries": entregas,
+        "lever_values": valores,
+    }
+    return dados, err, warn
+
+
+def _csvs(dados: dict) -> dict[str, list[dict]]:
+    ini = dados["initiative"]
+    ref = ini["external_ref"]
+    tabelas = {
+        "initiatives.csv": [{**{k: v for k, v in ini.items() if k not in ("leaders", "levers", "ambitions")},
+                             "leaders": "; ".join(f"{l['role']} — {l['name']}" for l in ini["leaders"]),
+                             "levers": "; ".join(ini["levers"]), "ambitions": "; ".join(ini["ambitions"])}],
+        "objectives.csv": [], "key_results.csv": [], "deliveries.csv": [], "lever_values.csv": [],
+    }
+    for o in dados["objectives"]:
+        tabelas["objectives.csv"].append({"initiative_ref": ref, **{k: v for k, v in o.items() if k != "key_results"}})
+        for k in o["key_results"]:
+            tabelas["key_results.csv"].append({"objective_ref": o["external_ref"], **k})
+    for d in dados["deliveries"]:
+        tabelas["deliveries.csv"].append({"initiative_ref": ref, **d, "key_results": "; ".join(d["key_results"])})
+    for v in dados["lever_values"]:
+        tabelas["lever_values.csv"].append({"initiative_ref": ref, **v})
+    return tabelas
+
+
+def exportar_pmstudio(root: Path, args: list[str]) -> int:
+    checar = "--checar" in args
+    saida = root / "pmstudio"
+    if "--saida" in args:
+        i = args.index("--saida")
+        if i + 1 >= len(args):
+            print("Uso: iniciativa.py exportar-pmstudio <dir> [--saida <pasta>] [--checar]", file=sys.stderr)
+            return 2
+        saida = Path(args[i + 1])
+    dados, err, warn = pmstudio_dados(root)
+    for w in warn:
+        print(f"AVISO  {w}")
+    for e in err:
+        print(f"ERRO   {e}")
+    if err or dados is None:
+        print(f"\n{len(err)} erro(s), {len(warn)} aviso(s): nada exportado")
+        return 1
+    n_kr = sum(len(o["key_results"]) for o in dados["objectives"])
+    resumo = (f"{len(dados['objectives'])} objetivo(s), {n_kr} Key Result(s), "
+              f"{len(dados['deliveries'])} entrega(s), {len(dados['lever_values'])} valor(es) por alavanca")
+    if checar:
+        print(f"ok     pronto para exportar: {resumo}")
+        print(f"\n0 erro(s), {len(warn)} aviso(s)")
+        return 0
+    import csv
+    saida.mkdir(parents=True, exist_ok=True)
+    (saida / "export.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for nome, linhas in _csvs(dados).items():
+        campos = list(linhas[0].keys()) if linhas else []
+        with (saida / nome).open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=campos)
+            if campos:
+                w.writeheader()
+                for l in linhas:
+                    w.writerow({k: ("" if v is None else v) for k, v in l.items()})
+    print(f"exportado  {saida}/export.json e 5 CSVs: {resumo}")
+    print(f"\n0 erro(s), {len(warn)} aviso(s)")
+    return 0
+
+
+def verificar_portfolio(root: Path, err: list[str], warn: list[str], done: list[str]) -> None:
+    """Confere a aderência ao PMStudio quando a seção Portfólio de contexto.md tem algum campo preenchido."""
+    port = portfolio(root)
+    if not port or all(v in VAZIO for v in port.values()):
+        return
+    _, e, w = pmstudio_dados(root)
+    err += e
+    warn += w
+    done.append("aderência ao PMStudio: seção Portfólio, colunas de OKR, tipos de entrega e valor por alavanca")
+
+
 # ---------------------------------------------------------------- iniciar
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}$")
@@ -1509,7 +1858,7 @@ def iniciar(root: Path, nome: str = "") -> int:
 
 def main() -> int:
     args = sys.argv[1:]
-    comandos = ("iniciar", "inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos", "carimbar", "escalonar")
+    comandos = ("iniciar", "inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos", "carimbar", "escalonar", "exportar-pmstudio")
     if len(args) < 2 or args[0] not in comandos:
         print(__doc__)
         return 2
@@ -1541,6 +1890,8 @@ def main() -> int:
         return carimbar(root, args[2:])
     if args[0] == "escalonar":
         return escalonar(root, args[2:])
+    if args[0] == "exportar-pmstudio":
+        return exportar_pmstudio(root, args[2:])
     dias = PARADO_DIAS
     if "--parado-dias" in args[2:]:
         i = args.index("--parado-dias")

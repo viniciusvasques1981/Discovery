@@ -96,6 +96,8 @@ Estruturar 1 Objetivo qualitativo e inspirador acompanhado de 3 Key Results com 
 
 Quando a linha de base for desconhecida, não estimar: usar um KR de Instrumentação. Iniciativas com mais de uma frente estratégica podem ter até 3 Objetivos. Na tabela de OKRs, a primeira coluna de cada linha começa por `KR1 — `, `KR2 — `: o script de montagem do handoff lê esse formato.
 
+As colunas Direção, Unidade, Periodicidade e Alavanca preparam o acompanhamento no PMStudio e seguem a nota do modelo. Direção decorre da tipologia e da meta: Faixa é `Faixa alvo`, com meta `mín a máx`; Instrumentação leva `—` até existir a linha de base. Periodicidade é a frequência com que o valor será medido, não a janela da meta. Alavanca só é preenchida quando a seção Portfólio de `contexto.md` lista alavancas, e deve ser uma delas.
+
 ## Imersão com mais de um produto
 
 Quando as evidências apontam para mais de um produto, o Módulo 2 muda em três pontos:
@@ -112,9 +114,10 @@ Modelos em `assets/evidencias.md`, `assets/01-discovery.md` e `assets/02-estrate
 
 - **`evidencias.md`:** tabela de evidências com identificador, tipo, fonte e referência de linha.
 - **`01-discovery.md`:** Download do Problema, Matriz CSD e Dores Validadas do Negócio/Operação.
-- **`02-estrategia.md`:** Alinhamento Estratégico, Declaração da Visão de Produto, Matriz de Hipóteses e Matriz de OKRs (Objetivo, Key Results, Tipologia de Medição, Linha de Base e Meta).
+- **`02-estrategia.md`:** Alinhamento Estratégico, Declaração da Visão de Produto, Matriz de Hipóteses e Matriz de OKRs (Objetivo, Key Results, Tipologia de Medição, Linha de Base, Meta, Janela, Direção, Unidade, Periodicidade e Alavanca).
 
 ## Fechamento
 
 1. Executar `python3 scripts/iniciativa.py verificar iniciativas/<slug>` e corrigir os erros apontados.
 2. Atualizar apenas a seção "1–2. Por quê" de `contexto.md` (modelo em `assets/contexto.md`), em linhas curtas, e a tabela de Dúvidas abertas. Não copiar tabelas dos artefatos.
+3. Se a iniciativa for acompanhada no PMStudio, preencher também Tipo de valor, Alavancas e Ambições na seção Portfólio de `contexto.md`, com os nomes usados no workspace. Categoria, Fase, Modelo de gestão e Líderes são preenchidos na abertura, pela orquestração.

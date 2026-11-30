@@ -26,6 +26,14 @@ Um Key Result por linha. Valor monetário só com dado informado ou citado; sem 
 
 Benefícios não monetários: [texto] (não convertidos em valor).
 
+## Valor por alavanca
+
+Opcional. Preencher quando o Tipo de valor da iniciativa for Monetário e o workspace do PMStudio usar o módulo financeiro. Uma linha por par alavanca × ano; as alavancas são as da seção Portfólio de `contexto.md`. Valor sem dado: `[pendente de dados]`.
+
+| Alavanca | Ano | Potencial | Meta | Fonte |
+| :--- | :--- | :--- | :--- | :--- |
+| | | | | |
+
 ## Custo
 
 Esforço em pontos é unidade relativa, não horas nem reais. A conversão exige dado informado pelo usuário.

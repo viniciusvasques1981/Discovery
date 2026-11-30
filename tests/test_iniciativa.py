@@ -173,5 +173,87 @@ class Andamento(Base):
         self.assertEqual(rodar("verificar", str(self.dir), "--parado-dias", "x").returncode, 2)
 
 
+class PMStudio(Base):
+    """Exportação para o PMStudio e checagem de aderência (docs/integracao-pmstudio.md)."""
+
+    def exportar(self, *extra: str) -> subprocess.CompletedProcess:
+        return rodar("exportar-pmstudio", str(self.dir), *extra)
+
+    def test_exporta_exemplo(self):
+        import json
+        saida = Path(self._tmp.name) / "saida"
+        r = self.exportar("--saida", str(saida))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        dados = json.loads((saida / "export.json").read_text(encoding="utf-8"))
+        self.assertEqual(dados["schema"], "pmstudio-import/0.1")
+        self.assertEqual(dados["initiative"]["external_ref"], "discovery:exemplo-reserva-salas")
+        krs = {k["code"]: k for o in dados["objectives"] for k in o["key_results"]}
+        self.assertEqual(krs["KR1"]["direction"], "decrease")
+        self.assertEqual(krs["KR1"]["target_value"], 0.0)
+        self.assertEqual(krs["KR2"]["unit"], "percent")
+        self.assertIsNone(krs["KR3"]["target_value"], "KR de Instrumentação entra sem meta")
+        entregas = {d["code"]: d for d in dados["deliveries"]}
+        self.assertEqual(entregas["FF-01"]["horizon"], "now")
+        self.assertEqual(entregas["FF-04"]["horizon"], "next")
+        self.assertEqual(entregas["FF-01"]["delivery_type"], "milestone")
+        for nome in ("initiatives.csv", "objectives.csv", "key_results.csv", "deliveries.csv", "lever_values.csv"):
+            self.assertTrue((saida / nome).is_file(), nome)
+
+    def test_checar_nao_grava(self):
+        r = self.exportar("--checar")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertFalse((self.dir / "pmstudio").exists())
+
+    def test_alavanca_fora_da_secao_portfolio(self):
+        self.editar("02-estrategia.md", "| Mensal | Confiabilidade da reserva |", "| Mensal | Alavanca inexistente |")
+        self.assertEqual(self.exportar("--checar").returncode, 1)
+        r = self.verificar()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("aponta a alavanca 'Alavanca inexistente'", r.stdout)
+
+    def test_direcao_invalida(self):
+        self.editar("02-estrategia.md", "| Menor é melhor | contagem |", "| Para baixo | contagem |")
+        self.assertIn("Direção 'Para baixo'", self.exportar("--checar").stdout)
+
+    def test_direcao_inferida(self):
+        self.editar("02-estrategia.md", "| Menor é melhor | contagem |", "| — | contagem |")
+        r = self.exportar("--checar")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("KR1 sem Direção; inferida como decrease", r.stdout)
+
+    def test_tipo_de_entrega_invalido(self):
+        self.editar("04-feature-frames.md", "| **Tipo de entrega** | Melhoria |", "| **Tipo de entrega** | Épico |")
+        self.assertIn("Tipo de entrega 'Épico'", self.exportar("--checar").stdout)
+
+    def test_sem_secao_portfolio(self):
+        p = self.dir / "contexto.md"
+        t = p.read_text(encoding="utf-8")
+        p.write_text(t[:t.index("## Portfólio (PMStudio)")], encoding="utf-8")
+        self.assertEqual(self.exportar("--checar").returncode, 1)
+        self.assertEqual(self.verificar().returncode, 0, "sem a seção, verificar não confere o PMStudio")
+
+    def test_campo_obrigatorio_vazio(self):
+        self.editar("contexto.md", "- **Fase:** Em produção", "- **Fase:**")
+        self.assertIn("'Fase' vazio", self.exportar("--checar").stdout)
+
+    def test_valor_por_alavanca(self):
+        import json
+        self.editar("contexto.md", "- **Tipo de valor:** A definir", "- **Tipo de valor:** Monetário")
+        self.editar("produto/business-case.md", "## Custo",
+                    "## Valor por alavanca\n\n| Alavanca | Ano | Potencial | Meta | Fonte |\n| :--- | :--- | :--- | :--- | :--- |\n"
+                    "| Eficiência da recepção | 2027 | 120.000 | 90.000 | [informado por Helena] |\n\n## Custo")
+        saida = Path(self._tmp.name) / "saida"
+        r = self.exportar("--saida", str(saida))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        valores = json.loads((saida / "export.json").read_text(encoding="utf-8"))["lever_values"]
+        self.assertEqual(valores, [{"lever": "Eficiência da recepção", "year": 2027, "potential": 120000.0, "target": 90000.0, "captured": None}])
+
+    def test_valor_com_tipo_nao_monetario(self):
+        self.editar("produto/business-case.md", "## Custo",
+                    "## Valor por alavanca\n\n| Alavanca | Ano | Potencial | Meta | Fonte |\n| :--- | :--- | :--- | :--- | :--- |\n"
+                    "| Eficiência da recepção | 2027 | 120.000 | 90.000 | [informado por Helena] |\n\n## Custo")
+        self.assertIn("o Tipo de valor não é Monetário", self.exportar("--checar").stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

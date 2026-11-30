@@ -61,6 +61,18 @@ Seção da frente de Produto. A frente de Design não a altera, e a de Produto n
 - **Resumo executivo:** [não elaborado / bloco resumido]
 - **Detalhes:** `produto/`
 
+## Portfólio (PMStudio)
+
+Preenchida quando a iniciativa for acompanhada no PMStudio; lida por `iniciativa.py exportar-pmstudio`. Os valores seguem a configuração do workspace (`docs/integracao-pmstudio.md`). Itens separados por `;`.
+
+- **Categoria:**
+- **Fase:**
+- **Modelo de gestão:**
+- **Líderes:**
+- **Tipo de valor:**
+- **Alavancas:**
+- **Ambições:**
+
 ## Dúvidas abertas
 
 | # | Dúvida | Quem pode responder |
