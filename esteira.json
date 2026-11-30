@@ -109,7 +109,8 @@
       "aprovador": "Product Manager",
       "revisao": false,
       "frentes": [
-        "design"
+        "design",
+        "produto"
       ]
     },
     {
@@ -382,7 +383,7 @@
     },
     {
       "nome": "Comunicação e decisão (frente de Produto)",
-      "tipo": "Skills",
+      "tipo": "Skills + agente",
       "funcao": "Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira",
       "skills": [
         "doc-brief",
@@ -392,7 +393,9 @@
         "roadmap-narrative",
         "executive-summary"
       ],
-      "agentes": [],
+      "agentes": [
+        "product-communicator"
+      ],
       "artefatos": [
         "produto/*.md",
         "produto/decisoes/DEC-NN-<slug>.md"
@@ -641,7 +644,8 @@
       "handoff-tech-lead": "padrao",
       "growth-analyst": "padrao",
       "artifact-reviewer": "padrao",
-      "source-documentalist": "padrao"
+      "source-documentalist": "padrao",
+      "product-communicator": "padrao"
     },
     "plataformas": {
       "claude": {

@@ -488,7 +488,7 @@ def instrucao_documento(slug: str, chave: str, corpo: dict) -> str:
     leitor, decisao = (corpo.get("leitor") or "").strip(), (corpo.get("decisao") or "").strip()
     if not leitor or not decisao:
         raise ApiErro(400, "informe o leitor e a decisão ou ação pedida: o Brief não é inventado pela IA")
-    partes = [f"Você produz o documento da frente de Produto: {nome}, na iniciativa `iniciativas/{slug}`.",
+    partes = [f"Você atua como o agente `product-communicator` (`agents/product-communicator.md`) e produz o documento da frente de Produto: {nome}, na iniciativa `iniciativas/{slug}`.",
               "Leia primeiro `AGENTS.md` e `iniciativas/%s/contexto.md`." % slug,
               f"Siga `skills/doc-brief/SKILL.md` e `skills/{skill}/SKILL.md`.",
               f"Brief informado pela pessoa — Leitor: {leitor}. Decisão ou ação pedida: {decisao}. Extensão: {(corpo.get('extensao') or 'a do modelo').strip()}."]
