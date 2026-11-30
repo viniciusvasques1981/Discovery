@@ -6,6 +6,7 @@ trechos citados, copiar Out of Scope e Por quê para o handoff e conferir a
 consistência dos artefatos.
 
 Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores):
+    iniciativa.py iniciar   <dir> [--nome "Nome"]  cria a iniciativa e as pastas de insumos (entrevistas, documentos, videos, imagens)
     iniciativa.py inventariar <dir>               relaciona originais e textos citáveis em 00-insumos/INVENTARIO.md
     iniciativa.py numerar   <dir>                 numera as linhas de 00-insumos/ em 00-insumos/numerados/
     iniciativa.py citar     <dir> D1:L0012 ...    exibe as linhas citadas (aceita faixas: D1:L0012-L0015)
@@ -1057,13 +1058,77 @@ def verificar_produtos(root: Path, err: list[str], warn: list[str], done: list[s
         done.append(f"mapa de partilha: {len(mapa['produtos'])} produtos, {len(mapa['itens'])} itens, {len(mapa['estagios'])} estágios")
 
 
+# ---------------------------------------------------------------- iniciar
+
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}$")
+PASTAS_ORIGINAIS = ("entrevistas", "documentos", "videos", "imagens")
+MODELOS_INICIAIS = ("contexto.md", "aprovacoes.md", "evidencias.md", "revisoes.md")
+
+
+def _pasta_modelos() -> Path | None:
+    aqui = Path(__file__).resolve().parent
+    for c in (aqui.parent / "templates", aqui.parent / "assets"):
+        if all((c / m).is_file() for m in MODELOS_INICIAIS):
+            return c
+    return None
+
+
+def iniciar(root: Path, nome: str = "") -> int:
+    """Cria a pasta de uma iniciativa com os modelos iniciais e a estrutura de 00-insumos/."""
+    slug = root.name
+    if not SLUG_RE.match(slug):
+        print("O nome da pasta deve ter minúsculas, números e hífen (ex.: portal-fornecedores).", file=sys.stderr)
+        return 2
+    modelos = _pasta_modelos()
+    if modelos is None:
+        print("Modelos não encontrados (templates/ ou assets/ ao lado de scripts/).", file=sys.stderr)
+        return 1
+    nome = nome.strip() or slug.replace("-", " ").capitalize()
+    from datetime import date
+    hoje = date.today().isoformat()
+    criados: list[str] = []
+    root.mkdir(parents=True, exist_ok=True)
+    for m in MODELOS_INICIAIS:
+        dest = root / m
+        if dest.exists():
+            continue
+        t = read(modelos / m)
+        for a, b in (("[nome]", nome), ("[iniciativa]", nome), ("[slug]", slug), ("[responsável]", "a definir"), ("AAAA-MM-DD", hoje)):
+            t = t.replace(a, b)
+        dest.write_text(t, encoding="utf-8")
+        criados.append(m)
+    for pasta in PASTAS_ORIGINAIS:
+        d = root / "00-insumos" / "originais" / pasta
+        d.mkdir(parents=True, exist_ok=True)
+        if not (d / ".gitkeep").exists():
+            (d / ".gitkeep").write_text("", encoding="utf-8")
+            criados.append(f"00-insumos/originais/{pasta}/")
+    if not criados:
+        print(f"Nada a criar: {root} já tem a estrutura.")
+        return 0
+    for c in criados:
+        print(f"criado  {c}")
+    print()
+    print("Onde colocar o material:")
+    print("  00-insumos/originais/entrevistas/   gravações de entrevista (áudio e vídeo) e transcrições brutas")
+    print("  00-insumos/originais/documentos/    PDF, Word, apresentações, planilhas")
+    print("  00-insumos/originais/videos/        vídeos de workshop, de sessões e de demonstração")
+    print("  00-insumos/originais/imagens/       fotos de quadro, wireframes, desenhos de tela")
+    print("  00-insumos/<nome>.md                texto citável (insumo já em texto ou derivado de um original)")
+    print("Depois: iniciativa.py inventariar " + str(root))
+    return 0
+
+
 def main() -> int:
     args = sys.argv[1:]
-    comandos = ("inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos", "carimbar")
+    comandos = ("iniciar", "inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos", "carimbar")
     if len(args) < 2 or args[0] not in comandos:
         print(__doc__)
         return 2
     root = Path(args[1])
+    if args[0] == "iniciar":
+        nome = args[args.index("--nome") + 1] if "--nome" in args and args.index("--nome") + 1 < len(args) else ""
+        return iniciar(root, nome)
     if not root.is_dir():
         print(f"Iniciativa não encontrada: {root}", file=sys.stderr)
         return 1

@@ -33,6 +33,7 @@ Componentes transversais:
 | Componente | Tipo | Função | Skill | Agente |
 | :--- | :--- | :--- | :--- | :--- |
 | Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](agents/artifact-reviewer.md) |
+| Preparação da imersão | Skill | Cria a iniciativa e as pastas de insumos: entrevistas, documentos, vídeos, imagens e textos | [`immersion-folder-setup`](skills/immersion-folder-setup/SKILL.md) | — |
 | Ajuste pequeno (trilha pocket) | Skill | Ajuste pequeno em um único documento curto | [`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md) | — |
 | Orquestração | Skill | Define a trilha, delega cada módulo, aciona verificação e revisão e registra as aprovações | [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | — |
 | Alinhamento entre produtos | Skill | Em imersões com mais de um produto: publica a interface do produto, lê a dos vizinhos e trata dependências e sobreposições | [`cross-product-alignment`](skills/cross-product-alignment/SKILL.md) | — |
@@ -65,6 +66,7 @@ Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira
 | [`behavioral-analytics-ux-fixes`](skills/behavioral-analytics-ux-fixes/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`behavioral-experimentation-cro`](skills/behavioral-experimentation-cro/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`immersion-folder-setup`](skills/immersion-folder-setup/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`cross-product-alignment`](skills/cross-product-alignment/SKILL.md) | Skill | ● | ● | Partilhado |

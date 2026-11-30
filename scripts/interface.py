@@ -348,13 +348,11 @@ def criar_iniciativa(nome: str, slug: str) -> dict:
     dest = INIC / slug
     if dest.exists():
         raise ApiErro(409, "já existe uma iniciativa com esse slug")
-    dest.mkdir(parents=True)
-    (dest / "00-insumos").mkdir()
-    for tpl in ("contexto.md", "aprovacoes.md", "evidencias.md", "revisoes.md"):
-        t = ler(ROOT / "templates" / tpl)
-        for a, b in (("[nome]", nome), ("[iniciativa]", nome), ("[slug]", slug), ("[responsável]", "a definir"), ("AAAA-MM-DD", hoje())):
-            t = t.replace(a, b)
-        (dest / tpl).write_text(t, encoding="utf-8")
+    import importlib
+    sys.path.insert(0, str(ROOT / "scripts"))
+    ini = importlib.import_module("iniciativa")
+    if ini.iniciar(dest, nome) != 0:
+        raise ApiErro(500, "não foi possível criar a iniciativa")
     registrar(slug, {"id": uuid.uuid4().hex[:8], "ts": agora(), "tipo": "config", "alvo": "iniciativa", "resumo": f"Iniciativa criada: {nome}"})
     return {"slug": slug, "nome": nome}
 

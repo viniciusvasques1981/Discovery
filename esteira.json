@@ -287,6 +287,22 @@
       ]
     },
     {
+      "nome": "Preparação da imersão",
+      "tipo": "Skill",
+      "funcao": "Cria a iniciativa e as pastas de insumos: entrevistas, documentos, vídeos, imagens e textos",
+      "skills": [
+        "immersion-folder-setup"
+      ],
+      "agentes": [],
+      "artefatos": [
+        "00-insumos/originais/*"
+      ],
+      "frentes": [
+        "design",
+        "produto"
+      ]
+    },
+    {
       "nome": "Ajuste pequeno (trilha pocket)",
       "tipo": "Skill",
       "funcao": "Ajuste pequeno em um único documento curto",
@@ -521,6 +537,17 @@
         "contexto.md",
         "aprovacoes.md",
         "partilha.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
+    "immersion-folder-setup": {
+      "assets": [
+        "contexto.md",
+        "aprovacoes.md",
+        "evidencias.md",
+        "revisoes.md"
       ],
       "scripts": [
         "iniciativa.py"

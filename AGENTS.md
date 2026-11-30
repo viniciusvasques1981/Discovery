@@ -22,6 +22,7 @@ Tabela gerada a partir de `esteira.json`. Não editar à mão.
 | 7 — Medição | `behavioral-analytics-ux-fixes` | `growth-analyst` | `07-diagnostico-comportamental.md` |
 | 8 — Experimentação | `behavioral-experimentation-cro` | `growth-analyst` | `08-experimentos.md` |
 | Revisão independente | `artifact-evidence-review` | `artifact-reviewer` | `revisoes.md` |
+| Preparação da imersão | `immersion-folder-setup` | — | `00-insumos/originais/*` |
 | Ajuste pequeno (trilha pocket) | `pocket-feature-frame` | — | `ajustes/AJ-NN-<slug>.md` |
 | Orquestração | `esteira-orchestration` | — | `contexto.md`, `aprovacoes.md` |
 | Alinhamento entre produtos | `cross-product-alignment` | — | `interface.md`, `vizinhos/` |
