@@ -102,18 +102,29 @@ Executar as portas 1 a 4 e 5 antes de redigir a issue (item 5) e a porta 6 ao fi
 
 Interromper e encaminhar para a trilha expressa se, ao detalhar o ajuste, surgir qualquer um destes sinais:
 
-- a solução passou a exigir uma tela ou fluxo não previsto, ou mais de uma issue;
-- ao detalhar as tarefas técnicas, o esforço passou de 5 ou a issue precisou ser dividida;
-- apareceu dado pessoal, integração ou mudança de modelo de dados;
-- a regra passou a exigir matriz de permissões por perfil ou exceções condicionais entre segmentos de usuários (tipo de contrato, região);
-- a evidência aponta para um problema maior do que o ajuste resolve;
-- o solicitante acrescentou requisitos durante a conversa.
+- a solução passou a exigir uma tela ou fluxo não previsto, ou mais de uma issue (`segunda-issue-ou-tela`);
+- ao detalhar as tarefas técnicas, o esforço passou de 5 ou a issue precisou ser dividida (`esforco-acima-de-5`);
+- apareceu dado pessoal (`dado-pessoal`), integração ou mudança de modelo de dados (`integracao-ou-modelo-de-dados`);
+- a regra passou a exigir matriz de permissões por perfil ou exceções condicionais entre segmentos de usuários, como tipo de contrato ou região (`permissoes-ou-regra-condicional`);
+- a evidência aponta para um problema maior do que o ajuste resolve (`evidencia-maior-que-o-ajuste`);
+- o solicitante acrescentou requisitos durante a conversa (`requisito-acrescentado`);
+- o ajuste contraria um Out of Scope vigente (`conflito-out-of-scope`);
+- a triagem teve um "Não" (`triagem-reprovada`).
 
-Ao escalonar:
+Ao escalonar, parar de redigir a issue (item 5) e pedir à pessoa que decide o código do gatilho, o motivo em uma frase e o nome de quem decide a mudança de trilha. A skill não decide nem registra em nome dela. Sem iniciativa, criá-la antes com `iniciativa.py iniciar`. Depois:
 
-1. Marcar a Situação do `AJ-NN` como "Escalonado".
-2. Salvar uma cópia do documento parcial em `iniciativas/<slug>/00-insumos/AJ-NN-escalonado.md`, com a primeira linha `> [escalonado-de-pocket]`. Sem iniciativa, criá-la antes com `iniciativa.py iniciar`.
-3. O Módulo 0 numera o arquivo como qualquer insumo, e o Módulo 1 extrai as evidências citando-o. O problema, a evidência e o Out of Scope levantados entram como insumo a confirmar, e não como artefato aprovado.
+```
+python3 scripts/iniciativa.py escalonar iniciativas/<slug> AJ-NN-<slug>.md --gatilho <código> --por "<nome>" --motivo "<texto>"
+```
+
+O comando faz, nesta ordem:
+
+1. Guarda uma cópia imutável do ajuste em `00-insumos/originais/documentos/AJ-NN-parcial.md`.
+2. Gera o insumo citável `00-insumos/AJ-NN-escalonado.md`, no cabeçalho padrão dos insumos derivados (Origem, Tipo, Validação "Pendente") e com o gatilho, a data e quem decidiu. O conteúdo é apenas reagrupado em quatro blocos: Motivo da interrupção, Fatos e evidências observadas, Hipótese e solução tentada, e Limites (o Out of Scope tentado).
+3. Marca a Situação do `AJ-NN` como "Escalonado para a trilha expressa".
+4. Registra a decisão em "Alterações em artefatos já aprovados" de `aprovacoes.md` e atualiza a Trilha em `contexto.md`.
+
+Em seguida, `inventariar` e `numerar` (Módulo 0) e o Módulo 1. Só os fatos e evidências observadas sustentam evidências; hipótese e limites do rascunho entram como suposição, e o Out of Scope tentado serve de referência ao Módulo 4, nunca de decisão. O `verificar` acusa ajuste escalonado sem a cópia, sem o insumo ou com gatilho fora da lista, e não valida a issue de um ajuste escalonado.
 
 ## Padrão de Entrega (Markdown)
 
