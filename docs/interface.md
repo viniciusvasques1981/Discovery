@@ -47,6 +47,6 @@ Servidor só em `127.0.0.1`; token aleatório por execução, exigido em todas a
 - O Gemini CLI em `auto_edit` não aprova comandos de shell; por isso a interface roda os scripts no pós-processamento.
 - Copilot pode usar modelos de outras famílias; a regra de revisor usa a família do fornecedor do CLI.
 
-## Design System
+## Visual
 
-A tela usa os tokens e componentes do Design System do portfólio, copiados em `interface/ds/` (`tokens.css`, `components.css`, fonte Outfit nos pesos 400, 500, 600 e 700): NavBar, Tabs, Card, Chip, Button, Callout, ProgressBar, temas claro e escuro. Os ícones são Material Symbols Rounded, carregados do Google Fonts (sem rede, ficam ocultos; para uso offline, copie `material-symbols-rounded.woff2` para `interface/ds/fonts/`). Para atualizar, substitua os arquivos de `interface/ds/` pelos da versão publicada do Design System.
+A tela reproduz o visual do site do portfólio: tema escuro por padrão com alternância para claro (chave `theme` no `localStorage`, a mesma do site), fonte Outfit (pesos 300, 400, 500 e 600, em `interface/fonts/`), navegação flutuante em pílula, cartões de 24 px com contorno de 1 px, rótulos (`eyebrow`) nas cores de destaque laranja e ciano, trilho da jornada com uma parada por etapa e histórico em formato de agenda. Os tokens estão no `:root` de `interface/index.html`. Os ícones são SVG embutidos, sem dependência de rede. O estado de cada etapa não depende só da cor: cada um tem ícone e texto.

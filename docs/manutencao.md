@@ -59,7 +59,7 @@ Critério: **partilhado** quando as duas funções contribuem para o conteúdo d
 
 ## Interface local
 
-`scripts/interface.py` e `interface/` não são gerados. A interface lê `esteira.json` (módulos, frentes, skills e agentes) e os formatos de `aprovacoes.md`, `revisoes.md` e `contexto.md`. Se mudar o formato dessas tabelas ou o nome de uma seção, ajuste as funções `aprovacoes`, `pareceres` e `aprovar` de `scripts/interface.py`. `interface/ds/` é cópia do Design System do portfólio; atualize-a ao publicar nova versão do Design System. Os argumentos dos CLIs ficam em `interface/providers.json`.
+`scripts/interface.py` e `interface/` não são gerados. A interface lê `esteira.json` (módulos, frentes, skills e agentes) e os formatos de `aprovacoes.md`, `revisoes.md` e `contexto.md`. Se mudar o formato dessas tabelas ou o nome de uma seção, ajuste as funções `aprovacoes`, `pareceres` e `aprovar` de `scripts/interface.py`. O visual segue o site do portfólio: tokens, pílula de navegação, cartões e fonte Outfit ficam no `<style>` de `interface/index.html`, e as fontes em `interface/fonts/`. Mudanças de visual no portfólio não se propagam sozinhas; ajuste o bloco de tokens (`:root`) à mão. Os argumentos dos CLIs ficam em `interface/providers.json`.
 
 ## Skill ou agente
 

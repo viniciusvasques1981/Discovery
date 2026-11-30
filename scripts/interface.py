@@ -723,7 +723,7 @@ class H(BaseHTTPRequestHandler):
                 self.send_response(204)
                 self.end_headers()
                 return
-            if metodo == "GET" and p.startswith("/ds/"):
+            if metodo == "GET" and p.startswith("/fonts/"):
                 return self._estatico(p[1:])
             if not p.startswith("/api/"):
                 raise ApiErro(404, "não encontrado")

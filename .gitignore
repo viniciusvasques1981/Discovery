@@ -11,5 +11,3 @@ iniciativas/*/00-insumos/
 iniciativas/*/historico.jsonl
 iniciativas/*/.ia-logs/
 iniciativas/*/ia.json
-# Fonte de ícones (5 MB): a interface a carrega do Google Fonts; copie aqui só para uso offline
-interface/ds/fonts/material-symbols-rounded.woff2
