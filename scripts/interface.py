@@ -190,7 +190,7 @@ def aprovacoes(base: Path) -> dict:
             opc[r[0].split()[0].upper()] = {"executada": r[1].strip().lower(), "decisao": r[2], "motivo": r[3]}
     decs = {}
     for r in tabela(secao(t, "Decisões de produto")):
-        if len(r) >= 4 and r[0].startswith("DEC"):
+        if len(r) >= 4 and r[0].startswith(("DEC", "DI")):
             decs[r[0]] = {"decisao": r[1], "decisor": r[2], "data": r[3]}
     return {"modulos": ap, "opcionais": opc, "decisoes": decs}
 

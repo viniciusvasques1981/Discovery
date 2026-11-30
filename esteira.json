@@ -398,6 +398,23 @@
       ]
     },
     {
+      "nome": "Comunicação e decisão (frente de Design)",
+      "tipo": "Skill",
+      "funcao": "Justificativa das decisões de interface perante quem decide, com fundamento técnico e efeito em Key Result",
+      "skills": [
+        "interface-decision-rationale"
+      ],
+      "agentes": [
+        "interface-designer"
+      ],
+      "artefatos": [
+        "design/decisoes/DI-NN-<slug>.md"
+      ],
+      "frentes": [
+        "design"
+      ]
+    },
+    {
       "nome": "Comunicação e decisão (frente de Produto)",
       "tipo": "Skills + agente",
       "funcao": "Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira",
@@ -620,6 +637,14 @@
     "business-case": {
       "assets": [
         "produto-business-case.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
+    },
+    "interface-decision-rationale": {
+      "assets": [
+        "design-decisao.md"
       ],
       "scripts": [
         "iniciativa.py"

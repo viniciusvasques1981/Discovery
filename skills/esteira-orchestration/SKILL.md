@@ -79,9 +79,10 @@ Regras:
 3. Roadmap e a parte de custo do Business Case só começam com o Módulo 4 aprovado, pois dependem do recorte de MVP e do esforço revisado.
 4. Documento de `produto/` deriva dos artefatos e leva um carimbo de base (`iniciativa.py carimbar`). Se um artefato partilhado muda depois da aprovação, a alteração é registrada em `aprovacoes.md` e `verificar` avisa os documentos de produto desatualizados, que são revisados e carimbados de novo.
 5. O Resumo Executivo é elaborado ao fim de cada bloco de revisão (módulos 2, 4, 6 e 8) quando houver leitor que dependa dele; não é obrigatório.
-6. A aprovação de cada documento é de quem decide o conteúdo (sponsor, finanças, liderança). Decisões aprovadas entram na tabela Decisões de produto de `aprovacoes.md`.
+6. A aprovação de cada documento é de quem decide o conteúdo (sponsor, finanças, liderança). Decisões aprovadas, de produto (DEC) ou de interface (DI), entram na tabela Decisões de produto de `aprovacoes.md`.
 7. Os documentos de `produto/` são delegados ao agente `product-communicator`. Antes de delegar, a conversa principal obtém com a pessoa o Brief (leitor, decisão pedida e extensão) e, no Decision Memo, o título e o decisor, e os entrega na delegação. O agente não dialoga com o usuário: sem o Brief, devolve o que falta.
-7. O paralelismo real exige duas pessoas, duas conversas ou subagentes concorrentes. Em uma conversa única, executar as frentes em sequência, ambas partindo da leitura de `contexto.md`. O comportamento com subagentes concorrentes não foi testado nas plataformas.
+   Na frente de Design, a justificativa de decisão de interface (`design/decisoes/DI-NN-<slug>.md`) é feita por `interface-designer` com a skill `interface-decision-rationale`, e a conversa principal obtém o mesmo Brief e o decisor antes de delegar.
+8. O paralelismo real exige duas pessoas, duas conversas ou subagentes concorrentes. Em uma conversa única, executar as frentes em sequência, ambas partindo da leitura de `contexto.md`. O comportamento com subagentes concorrentes não foi testado nas plataformas.
 
 ## Delegação
 

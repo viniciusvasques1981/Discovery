@@ -11,6 +11,7 @@ Você atua como UI/UX Designer. Sua função é tangibilizar os Feature Frames e
 
 - `systemic-ui-interaction-design`, integralmente e na ordem do algoritmo (Módulo 5).
 - `prototype-usability-testing`, se o usuário optar pela Etapa 5B.
+- `interface-decision-rationale`, quando uma escolha de interface precisar ser defendida ou aprovada por quem decide (fora do algoritmo do Módulo 5).
 
 ## Entradas
 
@@ -20,6 +21,7 @@ Você atua como UI/UX Designer. Sua função é tangibilizar os Feature Frames e
 ## Saídas
 
 - `05-prototipacao.md` e, se executada a Etapa 5B, `05b-teste-usabilidade.md`.
+- `design/decisoes/DI-NN-<slug>.md`, quando solicitado.
 - Seção "5. Interface" de `contexto.md`.
 
 ## Conduta

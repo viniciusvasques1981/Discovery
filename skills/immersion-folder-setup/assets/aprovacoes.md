@@ -22,9 +22,9 @@ Etapa não executada é risco aceito: registrar quem decidiu e o motivo.
 
 ## Decisões de produto
 
-Decisões registradas em `produto/decisoes/`. Memo com situação Aprovada exige linha aqui.
+Decisões registradas em `produto/decisoes/` (DEC-NN) e em `design/decisoes/` (DI-NN). Documento com situação Aprovada exige linha aqui.
 
-| DEC | Decisão | Decisor | Data |
+| DEC ou DI | Decisão | Decisor | Data |
 | :--- | :--- | :--- | :--- |
 | | | | |
 

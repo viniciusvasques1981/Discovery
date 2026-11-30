@@ -29,6 +29,7 @@ Tabela gerada a partir de `esteira.json`. Não editar à mão.
 | Painel de perspectivas | `get-more-perspectives` | — | — |
 | Estilo de escrita | `match-my-writing-style` | — | — |
 | Brief do documento | `doc-brief` | — | `bloco `## Brief` de cada documento` |
+| Comunicação e decisão (frente de Design) | `interface-decision-rationale` | `interface-designer` | `design/decisoes/DI-NN-<slug>.md` |
 | Comunicação e decisão (frente de Produto) | `product-one-pager`, `business-case`, `decision-memo`, `roadmap-narrative`, `executive-summary` | `product-communicator` | `produto/*.md`, `produto/decisoes/DEC-NN-<slug>.md` |
 <!-- /gerado:modulos-agents -->
 
