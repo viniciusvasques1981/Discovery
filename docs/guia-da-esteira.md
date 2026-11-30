@@ -124,14 +124,20 @@ O momento de "passar o bastão" falando a língua do robô (Copilot) e do desenv
 | 5. Protótipo | Agile Prototyping | Fluxos de tela e Guia UI |
 | 6. Handoff | Agile Handoff | Issues GitHub e BDDs |
 
-## Cronograma: Imersão "Mãos na Massa" (2 Dias)
+## Sequência dos módulos
 
-| Dia | Período | Módulo / Atividade   |
-| :---- | :---- | :---- |
-| Dia 1 | Manhã | Módulo 1 - O Mergulho (Discovery) |
-| Dia 1 | Tarde | Módulo 2 - O Propósito (Estratégia) |
-| Dia 2 | Manhã | Módulo 3 (Usuário) e Módulo 5 (Prototipação) |
-| Dia 2 | Tarde | **Módulo 4 (Feature Frame)** e Módulo 6 (Handoff Técnico) |
+O guia original organizava os módulos em uma imersão presencial de 2 dias, com períodos fixos. Neste repositório o processo é assíncrono: não há duração, horário nem sessão por módulo, e cada módulo é concluído quando a pessoa responsável o aprova.
+
+| Ordem | Módulo / Atividade |
+| :---- | :---- |
+| 1 | Módulo 1 - O Mergulho (Discovery) |
+| 2 | Módulo 2 - O Propósito (Estratégia) |
+| 3 | Módulo 3 (Usuário) |
+| 4 | **Módulo 4 (Feature Frame)** |
+| 5 | Módulo 5 (Prototipação) |
+| 6 | Módulo 6 (Handoff Técnico) |
+
+O guia original conduzia o Módulo 5 antes do Módulo 4 por causa do cronograma. Aqui a ordem é 3 → 4 → 5, pois a prototipação depende dos Feature Frames.
 
 ---
 
@@ -139,18 +145,18 @@ O momento de "passar o bastão" falando a língua do robô (Copilot) e do desenv
 
 O texto acima reproduz o guia original. O repositório acrescenta:
 
-| Acréscimo | Tipo | Impacto no cronograma de 2 dias |
+| Acréscimo | Tipo | Dependência |
 | :---- | :---- | :---- |
-| Preparação da imersão (`iniciativa.py iniciar`: cria a iniciativa e as pastas de entrevistas, documentos, vídeos e imagens) | No início de toda imersão, antes de receber material | Um comando, sem leitura do modelo |
-| Etapa 0 — Entrada de insumos (áudio, vídeo, imagens, documentos, protótipos e boards) | Quando há material que não está em texto | Depende do volume; pode ocorrer durante a imersão |
-| Módulo 7 — Medição e Módulo 8 — Experimentação | Ciclo pós-entrega | Nenhum: ocorrem após a entrega |
-| Etapa 2B — Validação de Hipóteses | Opcional | Dias; ocorre fora da imersão |
-| Etapa 3B — Árvore de Oportunidades | Opcional | Horas |
-| Etapa 5B — Teste de Usabilidade | Opcional | Dias; ocorre fora da imersão |
-| Checagem de viabilidade técnica, valor e confiança no Módulo 4 | Obrigatório | Baixo |
-| Plano de instrumentação e dados pessoais nos Módulos 1 e 6 | Obrigatório | Baixo |
-| Revisão independente e aprovador por módulo | Obrigatório | Baixo |
-| Vários produtos por imersão, com separação na entrada do Módulo 4 | Quando aplicável | Nenhum na imersão; cada produto segue em repositório próprio |
-| Frentes paralelas de Design e de Produto, com documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo, na frente de Produto; justificativa de decisão de interface, na de Design) | Opcional, pela frente de Produto ou de Design | Nenhum na imersão; os documentos derivam dos módulos e são elaborados nas janelas entre eles |
+| Preparação da imersão (`iniciativa.py iniciar`: cria a iniciativa e as pastas de entrevistas, documentos, vídeos e imagens) | No início de toda imersão, antes de receber material | Nenhuma; um comando, sem leitura do modelo |
+| Etapa 0 — Entrada de insumos (áudio, vídeo, imagens, documentos, protótipos e boards) | Quando há material que não está em texto | Depende do volume do material |
+| Módulo 7 — Medição e Módulo 8 — Experimentação | Ciclo pós-entrega | Dados de uso reais, após a entrega |
+| Etapa 2B — Validação de Hipóteses | Opcional | Coleta com pessoas ou dados; o avanço aguarda o resultado |
+| Etapa 3B — Árvore de Oportunidades | Opcional | Nenhuma externa |
+| Etapa 5B — Teste de Usabilidade | Opcional | Coleta com pessoas ou dados; o avanço aguarda o resultado |
+| Checagem de viabilidade técnica, valor e confiança no Módulo 4 | Obrigatório | Nenhuma externa |
+| Plano de instrumentação e dados pessoais nos Módulos 1 e 6 | Obrigatório | Nenhuma externa |
+| Revisão independente e aprovador por módulo | Obrigatório | Nenhuma externa |
+| Vários produtos por imersão, com separação na entrada do Módulo 4 | Quando aplicável | Nenhuma; cada produto segue em repositório próprio |
+| Frentes paralelas de Design e de Produto, com documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo, na frente de Produto; justificativa de decisão de interface, na de Design) | Opcional, pela frente de Produto ou de Design | Nenhuma; os documentos derivam dos módulos e são elaborados entre eles |
 
-A trilha expressa (Módulos 1 a 6, sem etapas opcionais) mantém o cronograma do guia. Detalhes em [mapa-da-esteira.md](mapa-da-esteira.md).
+A trilha expressa (Módulos 1 a 6, sem etapas opcionais) mantém a sequência do guia, sem o cronograma. Detalhes em [mapa-da-esteira.md](mapa-da-esteira.md).

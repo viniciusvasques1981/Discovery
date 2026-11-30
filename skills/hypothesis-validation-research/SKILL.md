@@ -17,7 +17,7 @@ Etapa 2B — opcional — da Esteira de Produto AI-Enhanced.
 
 ## Por que é opcional
 
-A etapa depende de coleta com pessoas ou dados reais e acrescenta dias ao ciclo. Não cabe na imersão de 2 dias: ocorre no intervalo entre os dias ou depois dela. Quando não executada, as hipóteses seguem com a situação "não validada", os Feature Frames derivados recebem Confiança Baixa e a decisão é registrada em `aprovacoes.md` como risco aceito.
+A etapa depende de coleta com pessoas ou dados reais e o avanço aguarda o resultado. A coleta ocorre quando as pessoas ou os dados estiverem disponíveis, sem prazo imposto pelo processo. Quando não executada, as hipóteses seguem com a situação "não validada", os Feature Frames derivados recebem Confiança Baixa e a decisão é registrada em `aprovacoes.md` como risco aceito.
 
 Critério para recomendar a execução: existe ao menos uma hipótese de risco alto cuja refutação mudaria a Visão de Produto ou o recorte de MVP.
 

@@ -38,7 +38,7 @@ Protopersona é hipótese de perfil, não persona validada por pesquisa. Registr
 
 ### Etapa 3B (opcional) — Árvore de Oportunidades
 
-Indicada quando há mais de uma solução plausível por dor ou quando os stakeholders chegam com soluções prontas. Acrescenta tempo ao ciclo; se não for executada, registrar a decisão em `aprovacoes.md` e derivar as funcionalidades diretamente da Jornada To-Be.
+Indicada quando há mais de uma solução plausível por dor ou quando os stakeholders chegam com soluções prontas. Acrescenta uma etapa; se não for executada, registrar a decisão em `aprovacoes.md` e derivar as funcionalidades diretamente da Jornada To-Be.
 
 1. **Resultado:** partir de um Key Result do Módulo 2.
 2. **Oportunidades:** listar dores e necessidades do usuário que, resolvidas, movem o Key Result. Vincular cada uma a uma dor do Módulo 1 e a um estágio da jornada; classificar por frequência e severidade.
