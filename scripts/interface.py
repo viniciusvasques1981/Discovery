@@ -212,12 +212,14 @@ def verificar(slug: str, forcar: bool = False) -> dict:
         return c[1]
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "iniciativa.py"), "verificar", str(base)],
                        capture_output=True, text=True, timeout=120, cwd=ROOT)
-    res = {"erros": [], "avisos": [], "ok": [], "codigo": r.returncode}
+    res = {"erros": [], "avisos": [], "lacunas": [], "ok": [], "codigo": r.returncode}
     for l in r.stdout.splitlines():
         if l.startswith("ERRO"):
             res["erros"].append(l[7:].strip())
         elif l.startswith("AVISO"):
             res["avisos"].append(l[7:].strip())
+        elif l.startswith("LACUNA"):
+            res["lacunas"].append(l[7:].strip())
         elif l.startswith("ok"):
             res["ok"].append(l[7:].strip())
     _VERIF_CACHE[slug] = (marca, res)
@@ -286,10 +288,11 @@ def estado(slug: str) -> dict:
         vtag = "m:" + mid
         erros = [e for e in ver["erros"] if atribuir(e, mapa) == vtag]
         avisos = [e for e in ver["avisos"] if atribuir(e, mapa) == vtag]
+        lacunas = [e for e in ver["lacunas"] if atribuir(e, mapa) == vtag]
         ex_hist = [h for h in hist if h.get("tipo") == "ia" and h.get("alvo") == vtag]
         etapas.append({
             "id": mid, "chave": vtag, "nome": m["nome"], "opcional": m["opcional"], "frentes": m["frentes"], "status": status,
-            "skills": m["skills"], "agentes": m["agentes"], "aprovador": m["aprovador"], "fecha_bloco": m["revisao"],
+            "skills": m["skills"], "agentes": m["agentes"], "aprovador": m["aprovador"], "papel_sugerido": "" if "(qualquer um)" in m["aprovador"] else m["aprovador"], "lacunas": lacunas, "fecha_bloco": m["revisao"],
             "artefatos": existentes, "esperados": arqs, "pendencias": pend, "erros": erros, "avisos": avisos,
             "aprovacao": a, "ia": rota.get(vtag, padrao), "ultima_execucao": ex_hist[-1] if ex_hist else None,
             "parecer": pareceres_.get(mid),
@@ -320,7 +323,7 @@ def estado(slug: str) -> dict:
     ctx = ler(base / "contexto.md")
     nome = (re.match(r"# Contexto: (.+)", ctx) or [None, slug])[1]
     run = RUNS.get(slug)
-    return {"slug": slug, "nome": nome, "etapas": etapas, "documentos": docs, "geral": {"erros": geral_e, "avisos": geral_a},
+    return {"slug": slug, "nome": nome, "etapas": etapas, "documentos": docs, "geral": {"erros": geral_e, "avisos": geral_a, "lacunas": [e for e in ver["lacunas"] if atribuir(e, mapa) == "geral"]},
             "verificacao": {"erros": len(ver["erros"]), "avisos": len(ver["avisos"])}, "insumos": insu,
             "execucao": publico(run) if run else None, "pareceres": pareceres_}
 

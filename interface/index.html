@@ -367,7 +367,7 @@ const optsIA=sel=>S.ias.map(i=>`<option value="${i.id}" ${i.id===sel?"selected":
 const chipSt=s=>`<span class="chip st-${s}">${I(ST[s][0])}${ST[s][1]}</span>`;
 function chipPend(e){const n=e.pendencias.length,v=e.erros.length;if(!n&&!v&&!e.avisos.length)return"";const t=[];if(v)t.push(v+" erro"+(v>1?"s":""));if(n)t.push(n+" pendência"+(n>1?"s":""));if(!v&&!n)t.push(e.avisos.length+" aviso"+(e.avisos.length>1?"s":""));return `<span class="chip st-erro">${I("alert")}${t.join(" · ")}</span>`}
 function listaPend(e){
-  const it=[...e.erros.map(x=>`<li><span class="tg t-orange">Erro</span><br>${esc(x)}</li>`),...e.avisos.map(x=>`<li><span class="tg t-orange">Aviso</span><br>${esc(x)}</li>`),
+  const it=[...e.erros.map(x=>`<li><span class="tg t-orange">Erro</span><br>${esc(x)}</li>`),...e.avisos.map(x=>`<li><span class="tg t-orange">Aviso</span><br>${esc(x)}</li>`),...(e.lacunas||[]).map(x=>`<li><span class="tg t-cyan">Dado</span><br>${esc(x)}</li>`),
     ...e.pendencias.map(p=>`<li><span class="tg t-cyan">${esc(p.tipo)}</span><br><button type="button" class="ref" data-a="abrir" data-c="${esc(p.arquivo)}" data-l="${p.linha}">${esc(p.arquivo)}:${p.linha}</button></li>`)];
   return it.length?`<details class="pd"><summary>${I("down")}Pendências e verificação (${it.length})</summary><ul class="pl">${it.join("")}</ul></details>`:""
 }
@@ -387,7 +387,7 @@ function cardEtapa(e){
    <div class="acts">
     ${e.status!=="dispensada"?`<button type="button" class="btn primary sm" data-a="proc" data-k="${e.chave}" data-n="Módulo ${e.id} — ${esc(e.nome)}">${I("play")}${e.artefatos.length?"Reprocessar":"Processar"}</button>`:""}
     ${e.fecha_bloco?`<button type="button" class="btn sm" data-a="rev" data-b="${e.id}">Revisar bloco</button>`:""}
-    ${e.status!=="concluido"&&e.status!=="dispensada"&&e.artefatos.length?`<button type="button" class="btn-o" data-a="apr" data-k="${e.chave}" data-n="Módulo ${e.id} — ${esc(e.nome)}" data-p="${esc(e.aprovador)}">${I("check")}Aprovar</button>`:""}
+    ${e.status!=="concluido"&&e.status!=="dispensada"&&e.artefatos.length?`<button type="button" class="btn-o" data-a="apr" data-k="${e.chave}" data-n="Módulo ${e.id} — ${esc(e.nome)}" data-p="${esc(e.papel_sugerido)}">${I("check")}Aprovar</button>`:""}
    </div></article>`
 }
 function cardDoc(d){
@@ -412,7 +412,7 @@ function renderJornada(){
   $("#etapas").innerHTML=et.map(cardEtapa).join("")||`<div class="empty">Nenhuma etapa para este filtro.</div>`;
   const docs=E.documentos.filter(()=>!S.frente||S.frente==="produto");
   $("#docs").innerHTML=docs.map(cardDoc).join("")||`<div class="empty">A frente de Produto não está no filtro atual.</div>`;
-  const g=E.geral;$("#geral").innerHTML=(g.erros.length||g.avisos.length)?`<details class="pd" open><summary>${I("down")}Verificação geral (${g.erros.length+g.avisos.length})</summary><ul class="pl">${g.erros.map(x=>`<li><span class="tg t-orange">Erro</span><br>${esc(x)}</li>`).join("")}${g.avisos.map(x=>`<li><span class="tg t-orange">Aviso</span><br>${esc(x)}</li>`).join("")}</ul></details>`:"";
+  const g=E.geral,gl=g.lacunas||[];$("#geral").innerHTML=(g.erros.length||g.avisos.length||gl.length)?`<details class="pd" open><summary>${I("down")}Verificação geral (${g.erros.length+g.avisos.length+gl.length})</summary><ul class="pl">${g.erros.map(x=>`<li><span class="tg t-orange">Erro</span><br>${esc(x)}</li>`).join("")}${g.avisos.map(x=>`<li><span class="tg t-orange">Aviso</span><br>${esc(x)}</li>`).join("")}${gl.map(x=>`<li><span class="tg t-cyan">Dado</span><br>${esc(x)}</li>`).join("")}</ul></details>`:"";
   renderExec();
 }
 function renderExec(){
@@ -480,7 +480,7 @@ function dlgRev(b){
   dialogo("Revisão independente do bloco do Módulo "+b,`<p class="note">O revisor deve ser de família de modelos diferente da que produziu o bloco. Famílias que já produziram: ${[...fam].filter(Boolean).map(esc).join(", ")||"nenhuma registrada"}.</p><div class="fld"><label for="dIA">IA revisora</label><select id="dIA" class="sel">${optsIA(pad&&pad.id)}</select></div>${campo("dEx","Instrução adicional (opcional)","text")}`,"Revisar",
    async f=>{await api("executar",{metodo:"POST",q:{slug:S.slug},corpo:{alvo:"r:"+b,ia:V("dIA"),instrucao:V("dEx"),confirmar_mesma_familia:f.dataset.conf==="1"}});iniciarPoll();aviso("Revisão iniciada.",true,3000)})}
 function dlgAprovar(chave,nome,papel){const e=S.estado.etapas.find(x=>x.chave===chave);
-  dialogo("Aprovar: "+nome,`<p class="note">Registra a aprovação em <span class="mono">aprovacoes.md</span> com a verificação atual. É uma decisão sua.</p>${campo("dNo","Seu nome","input","Quem aprova")}${chave.startsWith("m:")?campo("dPa","Papel","input","",papel)+(e&&e.fecha_bloco?campo("dRe","Revisão independente","input","Ex.: Aprovado com ressalvas",e.parecer?e.parecer.parecer:""):"")+campo("dPe","Pendências aceitas","text","Deixe vazio se não houver"):""}`,"Registrar aprovação",
+  dialogo("Aprovar: "+nome,`<p class="note">Registra a aprovação em <span class="mono">aprovacoes.md</span> com a verificação atual. É uma decisão sua.</p>${campo("dNo","Seu nome","input","Quem aprova")}${chave.startsWith("m:")?campo("dPa","Papel","input","Ex.: Tech Lead",papel)+(e&&e.fecha_bloco?campo("dRe","Revisão independente","input","Ex.: Aprovado com ressalvas",e.parecer?e.parecer.parecer:""):"")+campo("dPe","Pendências aceitas","text","Deixe vazio se não houver"):""}`,"Registrar aprovação",
    async f=>{await api("aprovar",{metodo:"POST",q:{slug:S.slug},corpo:{alvo:chave,nome:V("dNo"),papel:chave.startsWith("m:")?V("dPa"):"",revisao:$("#dRe")?V("dRe"):"",pendencias_aceitas:$("#dPe")?V("dPe"):"",aceitar_erros:f.dataset.conf==="1"}});aviso("Aprovação registrada.",true,3000);await carregar()})}
 function dlgNova(){
   dialogo("Nova iniciativa",`${campo("dNm","Nome","input","Ex.: Reserva de salas")}${campo("dSl","Slug (pasta)","input","reserva-de-salas")}<p class="note">Cria contexto, aprovações, evidências e revisões a partir dos modelos.</p>`,"Criar",

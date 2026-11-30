@@ -26,8 +26,9 @@ As tabelas ficam entre marcadores `<!-- gerado:nome -->` e `<!-- /gerado:nome --
 | `python3 scripts/esteira.py package` | Gera `dist/<skill>.zip` para upload em aplicativos de chat |
 | `python3 scripts/esteira.py install <plataforma> <dir>` | Copia skills e agentes para um projeto |
 | `python3 scripts/iniciativa.py verificar iniciativas/exemplo-reserva-salas` | Confere a iniciativa de exemplo |
+| `python3 -m unittest discover -s tests` | Testa os comandos de `iniciativa.py` (verificar, escalonar) com casos válidos e inválidos, em cópias temporárias do exemplo |
 
-A validação e a verificação do exemplo rodam em cada push e pull request (`.github/workflows/validate.yml`).
+A validação, a verificação do exemplo e os testes rodam em cada push e pull request (`.github/workflows/validate.yml`).
 
 ## O que a validação detecta
 
