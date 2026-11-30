@@ -36,7 +36,7 @@ A arquitetura proposta contém duas superfícies e dois perfis de uso distintos.
 
 **Wireframe descritivo (ordem de leitura):**
 
-1. Cabeçalho: OptiObra Core, domínio, contexto selecionado e estado da atualização. “On Track” só pode ser exibido se houver regra e dados definidos; caso contrário, mostrar “Status não calculado”.
+1. Cabeçalho: SyncOps, domínio, contexto selecionado e estado da atualização. “On Track” só pode ser exibido se houver regra e dados definidos; caso contrário, mostrar “Status não calculado”.
 2. Cascata estratégica: objetivo macro → alavancas → KRs. Valores como “80 → 15” e “turnover -20%” são placeholders fornecidos no exemplo, não metas aprovadas.
 3. Visão central: roadmap em etapas e status por frente. Seleção de etapa abre drawer com Feature Frame, escopo In/Out e estado de aprovação.
 4. Painel de governança/squad: papéis e nomes somente quando cadastrados e autorizados; sem dado, exibir estado vazio.

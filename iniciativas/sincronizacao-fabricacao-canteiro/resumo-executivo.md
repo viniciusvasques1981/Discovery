@@ -1,10 +1,10 @@
-# Resumo Executivo — OptiObra Core
+# Resumo Executivo — SyncOps
 
 > **Simulação fictícia de Product Discovery.** Cenário, respostas, evidências, resultados, números e decisões deste documento foram simulados para demonstrar a esteira. Não representam entrevistas, workshop, validações, aprovações ou resultados de uma organização real.
 
 ## Síntese
 
-O OptiObra Core foi concebido como uma solução para melhorar a coordenação entre planejamento de fabricação e execução de montagem no canteiro. O cenário simulado aponta fragmentação de informação, alterações de projeto acompanhadas manualmente, baixa visibilidade de componentes e dependência de planilhas e integrações incompletas.
+O SyncOps foi concebido como uma solução para melhorar a coordenação entre planejamento de fabricação e execução de montagem no canteiro. O cenário simulado aponta fragmentação de informação, alterações de projeto acompanhadas manualmente, baixa visibilidade de componentes e dependência de planilhas e integrações incompletas.
 
 A proposta de MVP concentra-se em três capacidades: (1) painel de sincronização fábrica–canteiro; (2) visualização dos impactos conhecidos de alterações de projeto; e (3) status de componentes, formas e ferramental por frente. A arquitetura adicional de App Operacional — incluindo autenticação, RBAC, operação offline, captura de fotos e notificações — permanece proposta sujeita à decisão de escopo e à validação técnica, de segurança e privacidade.
 
