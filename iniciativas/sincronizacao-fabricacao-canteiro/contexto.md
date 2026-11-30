@@ -8,7 +8,7 @@
 | **Sponsor** | Não informado (papéis citados no cenário: gestão de operações e direção industrial) |
 | **Trilha** | Completa (simulação) |
 | **Módulo atual** | 5 — Prototipação; aguardando revisão/aprovação humana |
-| **Última atualização** | 2026-11-16 |
+| **Última atualização** | 2026-11-30 |
 
 ## 1–2. Por quê
 
