@@ -35,7 +35,7 @@ Trilha pocket da Esteira de Produto AI-Enhanced. Condensa os Módulos 1 a 7 em u
 1. Executar a triagem antes de qualquer outro item. Um único "Não" interrompe a skill e encaminha a demanda para `esteira-orchestration`, na trilha expressa.
 2. Sem evidência, não há ajuste pocket. Pedido sem dado, gravação, chamado, relato ou achado de teste volta ao solicitante com a pergunta: "o que mostra que isso é um problema?".
 3. Não estimar números. Valor atual ausente recebe `[pendente de dados]`.
-4. Havendo iniciativa relacionada, ler `contexto.md`. O ajuste não pode contrariar um Out of Scope vigente; se contrariar, é mudança de escopo e segue para a trilha expressa.
+4. Havendo iniciativa relacionada, ler `contexto.md` e o campo Out of Scope de cada Feature Frame em `04-feature-frames.md`. O ajuste não pode contrariar um Out of Scope vigente; se contrariar, é mudança de escopo e segue para a trilha expressa. Sem iniciativa relacionada, declarar na triagem que não há Out of Scope a conferir.
 5. Não propor melhorias além do pedido. Ideias adjacentes são listadas ao final como "fora deste ajuste", sem entrar no escopo.
 6. O documento deve ser curto: cada item cabe em um parágrafo ou em uma tabela pequena. Item que exija mais do que isso é sinal de que a demanda não é pocket.
 
@@ -47,15 +47,15 @@ Aplicar os sete critérios:
 
 | Critério | Por que desqualifica |
 | :--- | :--- |
-| Altera um único ponto de um fluxo existente | Mais de um ponto exige rever a jornada (Módulo 3) |
-| Cabe em uma única issue, com esforço até 5 | Acima disso há decomposição e priorização (Módulo 4) |
-| Não cria nem altera coleta, uso ou exposição de dados pessoais | Exige a análise de conformidade (Módulos 1 e 6) |
-| Não exige integração nova nem mudança de modelo de dados ou de contrato de API | Exige especificação de arquitetura (Módulo 6) |
-| É reversível sem migração de dados | Mudança irreversível exige aprovação de sponsor e Tech Lead |
-| Não altera a Visão de Produto, os OKRs nem um Out of Scope vigente | É decisão estratégica ou de escopo (Módulos 2 e 4) |
-| O problema tem ao menos uma evidência | Sem evidência, é hipótese a validar (Etapa 2B) |
+| Altera uma única etapa de interação (tela, modal ou componente) de uma jornada existente, sem efeito colateral em outros fluxos ou perfis | Mais de uma etapa, ou uma regra que outros fluxos consomem, exige rever a jornada (Módulo 3) |
+| Cabe em uma única issue, com esforço até 5 na escala do time | Acima disso há decomposição e priorização (Módulo 4). Havendo dúvida técnica, o Tech Lead confirma a estimativa antes da triagem |
+| Não coleta dado pessoal novo, não expõe dado pessoal existente a novos perfis ou telas e não altera finalidade nem retenção | Exige a análise de conformidade (Módulos 1 e 6) |
+| Não exige integração externa, nova entidade no modelo de dados nem alteração de contrato de API existente (aceita apenas novo parâmetro ou campo opcional retrocompatível) | Exige especificação de arquitetura (Módulo 6) |
+| Pode ser desfeito por rollback de deploy ou feature flag, sem script de limpeza nem migração reversa dos registros gravados | Mudança irreversível exige aprovação de sponsor e Tech Lead |
+| Não altera a Visão de Produto, os OKRs nem um Out of Scope vigente, conferido antes de aprovar a triagem | É decisão estratégica ou de escopo (Módulos 2 e 4) |
+| Tem ao menos uma evidência rastreável: telemetria, chamado de suporte, gravação ou achado de teste, ou feedback documentado de usuário | Pedido de stakeholder ou impressão sem registro é hipótese a validar (Etapa 2B) |
 
-Em caso de dúvida em qualquer critério, responder "Não".
+Em caso de dúvida em qualquer critério, responder "Não". O esforço é medido em pontos, e não em dias: a trilha não impõe prazo.
 
 ### 1. Problema e evidência
 
@@ -93,13 +93,18 @@ Preencher a tabela de autoverificação do modelo. Apresentar o documento ao apr
 
 Interromper e encaminhar para a trilha expressa se, ao detalhar o ajuste, surgir qualquer um destes sinais:
 
-- a solução passou a exigir segunda issue ou segunda tela nova;
-- o esforço foi revisto para 8 ou mais;
+- a solução passou a exigir uma tela ou fluxo não previsto, ou mais de uma issue;
+- ao detalhar as tarefas técnicas, o esforço passou de 5 ou a issue precisou ser dividida;
 - apareceu dado pessoal, integração ou mudança de modelo de dados;
+- a regra passou a exigir matriz de permissões por perfil ou exceções condicionais entre segmentos de usuários (tipo de contrato, região);
 - a evidência aponta para um problema maior do que o ajuste resolve;
 - o solicitante acrescentou requisitos durante a conversa.
 
-Ao escalonar, o documento pocket parcial é mantido como insumo da iniciativa.
+Ao escalonar:
+
+1. Marcar a Situação do `AJ-NN` como "Escalonado".
+2. Salvar uma cópia do documento parcial em `iniciativas/<slug>/00-insumos/AJ-NN-escalonado.md`, com a primeira linha `> [escalonado-de-pocket]`. Sem iniciativa, criá-la antes com `iniciativa.py iniciar`.
+3. O Módulo 0 numera o arquivo como qualquer insumo, e o Módulo 1 extrai as evidências citando-o. O problema, a evidência e o Out of Scope levantados entram como insumo a confirmar, e não como artefato aprovado.
 
 ## Padrão de Entrega (Markdown)
 

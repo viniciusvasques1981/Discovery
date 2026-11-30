@@ -7,6 +7,7 @@
 | **Solicitante** | Helena (Diretora de Operações) |
 | **Iniciativa relacionada** | `iniciativas/exemplo-reserva-salas/` |
 | **Aprovador** | Helena, Product Manager — 2027-02-15 |
+| **Situação** | Aprovado |
 
 ## 0. Triagem
 
