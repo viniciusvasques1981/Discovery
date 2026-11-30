@@ -184,7 +184,7 @@ Para ajustes pequenos em produto existente. Condensa os Módulos 1 a 7 em um ún
 | 5. Handoff | 6 — Handoff | Uma issue com três cenários BDD, incluindo não regressão |
 | 6. Verificação pós-entrega | 7 — Medição | O que conferir, onde e quando |
 
-O Módulo 3 não tem bloco próprio: a trilha pocket usa a modelagem já existente na iniciativa. Critérios de triagem (todos devem ser atendidos): um único ponto do fluxo; uma única issue com esforço até 5; sem dados pessoais novos; sem integração nem mudança de modelo de dados; reversível; sem alteração de Visão, OKRs ou Out of Scope vigente; ao menos uma evidência.
+O Módulo 3 não tem bloco próprio: a trilha pocket usa a modelagem já existente na iniciativa. Critérios de triagem (todos devem ser atendidos): uma única etapa de interação, sem efeito colateral em outros fluxos; uma única issue com esforço até 5; sem dado pessoal novo nem nova exposição; sem integração externa, nova entidade ou alteração de contrato de API; reversível por rollback ou feature flag; sem alteração de Visão, OKRs ou Out of Scope vigente; ao menos uma evidência rastreável.
 
 ## Imersão com mais de um produto
 

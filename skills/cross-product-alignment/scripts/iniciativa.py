@@ -13,7 +13,9 @@ Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores
     iniciativa.py citar     <dir> --evidencias    exibe cada evidência ao lado das linhas de origem
     iniciativa.py citar     <dir> --nao-citadas   exibe as linhas dos insumos que nenhuma evidência cita
     iniciativa.py montar    <dir> [--checar]      preenche os blocos derivados de 06-handoff.md
-    iniciativa.py verificar <dir>                 confere os artefatos; sai com código 1 se houver erro
+    iniciativa.py verificar <dir> [--parado-dias N]  confere os artefatos; sai com código 1 se houver erro. Avisa módulo sem aprovação há mais de N dias (padrão 14) e lista as lacunas de dado por etapa, sem bloquear
+    iniciativa.py escalonar <dir> <AJ.md> --gatilho <código> --por <nome> --motivo <texto>
+                                                  promove um ajuste pocket interrompido a insumo da trilha expressa
     iniciativa.py carimbar  <dir> <doc> [fontes]  grava em um documento de produto/ ou design/ a versão (hash) dos artefatos de que deriva
 
 Imersão com mais de um produto (o tronco é a iniciativa no repositório da imersão):
@@ -25,11 +27,14 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 TEXT_EXT = {".md", ".txt", ".vtt", ".srt", ".csv", ".tsv", ".log"}
 REF_RE = re.compile(r"D(\d+):L(\d+)(?:-L?(\d+))?")
+PARADO_DIAS = 14
 EVID_RE = re.compile(r"\bE\d{3}\b")
 MAX_LINE = 320
 BASE_RE = re.compile(r"^> \*\*Base:\*\*[ \t]*(.*)$", re.M)
@@ -287,15 +292,17 @@ def _section(text: str, title: str) -> str:
     return text[m.end():m.end() + nxt.start()] if nxt else text[m.end():]
 
 
-def verificar(root: Path) -> int:
+def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
     err: list[str] = []
     warn: list[str] = []
+    lacunas: list[str] = []
     done: list[str] = []
     exists = lambda n: (root / n).exists()
 
     artefatos = sorted(p for p in root.glob("*.md") if re.match(r"\d\d", p.name) or p.name in ("contexto.md", "evidencias.md"))
     artefatos += sorted((root / "produto").rglob("*.md")) if (root / "produto").is_dir() else []
     artefatos += sorted((root / "design").rglob("*.md")) if (root / "design").is_dir() else []
+    artefatos += sorted((root / "ajustes").glob("AJ-*.md")) if (root / "ajustes").is_dir() else []
     rel = lambda p: str(p.relative_to(root))
     for p in artefatos:
         hits = sorted(set(PLACEHOLDERS.findall(read(p))))
@@ -412,6 +419,8 @@ def verificar(root: Path) -> int:
     verificar_produtos(root, err, warn, done)
     verificar_documentos_produto(root, err, warn, done)
     verificar_documentos_design(root, err, warn, done)
+    verificar_ajustes(root, err, warn, done)
+    verificar_andamento(root, warn, lacunas, done, parado_dias)
 
     if exists("contexto.md"):
         size = len(read(root / "contexto.md"))
@@ -422,10 +431,325 @@ def verificar(root: Path) -> int:
         print(f"AVISO  {w}")
     for e in err:
         print(f"ERRO   {e}")
+    for l in lacunas:
+        print(f"LACUNA {l}")
     for d in done:
         print(f"ok     {d}")
-    print(f"\n{len(err)} erro(s), {len(warn)} aviso(s)")
+    print(f"\n{len(err)} erro(s), {len(warn)} aviso(s), {len(lacunas)} lacuna(s) de dado")
     return 1 if err else 0
+
+
+# ---------------------------------------------------------------- ajustes da trilha pocket
+
+VAGO_RE = re.compile(r"\b(?:corretamente|rapidamente|é rápido|adequadamente|funciona bem)\b", re.I)
+GENERICO_RE = re.compile(r"\b(?:outras? melhorias|futur[ao]s?|etc|demais)\b", re.I)
+
+
+def _bullets(trecho: str) -> list[str]:
+    out = []
+    for l in trecho.splitlines():
+        if l.startswith("- "):
+            out.append(re.sub(r"\s+", " ", l[2:].strip()))
+        elif out and l.strip() and not l.startswith(("**", "```", "#", "|")):
+            out[-1] += " " + l.strip()
+        elif out and (l.startswith(("**", "```", "#"))):
+            break
+    return out
+
+
+def _linha_campo(secao: str, nome: str) -> str:
+    m = re.search(rf"\*\*{re.escape(nome)}[^*]*:?\*\*:?\s*(.*)", secao)
+    return m.group(1).strip() if m else ""
+
+
+def verificar_ajustes(root: Path, err: list[str], warn: list[str], done: list[str]) -> None:
+    """Confere os documentos da trilha pocket (ajustes/AJ-NN-<slug>.md): as portas da autoverificação que um script pode checar."""
+    pasta = root / "ajustes"
+    docs = sorted(pasta.glob("AJ-*.md")) if pasta.is_dir() else []
+    if not docs:
+        return
+    for p in docs:
+        r, text = str(p.relative_to(root)), read(p)
+        m = re.match(r"(AJ-\d+)-[a-z0-9-]+\.md$", p.name)
+        if not m:
+            err.append(f"{r}: nome fora do padrão AJ-NN-<slug>.md")
+            continue
+        cab = text.split("\n## ", 1)[0]
+        if _campo(cab, "Identificador") != m.group(1):
+            err.append(f"{r}: Identificador difere do nome do arquivo ({m.group(1)})")
+        situacao = _campo(cab, "Situação").lower()
+        if situacao.startswith("escalonado"):
+            ins = root / "00-insumos" / f"{m.group(1)}-escalonado.md"
+            if not ins.is_file():
+                err.append(f"{r}: escalonado, mas falta 00-insumos/{ins.name} (execute: iniciativa.py escalonar)")
+            else:
+                g = re.search(r"\*\*Gatilho:\*\*\s*`([^`]+)`", read(ins))
+                if not g or g.group(1) not in GATILHOS:
+                    err.append(f"{ins.relative_to(root)}: gatilho ausente ou fora da lista ({', '.join(GATILHOS)})")
+            if not (root / "00-insumos" / "originais" / "documentos" / f"{m.group(1)}-parcial.md").is_file():
+                err.append(f"{r}: escalonado, mas falta a cópia imutável 00-insumos/originais/documentos/{m.group(1)}-parcial.md")
+            continue
+        aprovado = situacao.startswith("aprovado") or (not situacao and bool(re.search(r"\d{4}-\d{2}-\d{2}", _campo(cab, "Aprovador"))))
+
+        tri = [l.strip("| ").split("|") for l in _linhas_de_dados(_section(text, "0. Triagem"))]
+        if len(tri) != 7:
+            err.append(f"{r}: triagem com {len(tri)} critério(s); o modelo tem 7")
+        for c in tri:
+            if len(c) < 2 or not c[1].strip().lower().startswith("sim"):
+                err.append(f"{r}: triagem com resposta diferente de Sim ('{c[0].strip()[:50]}…'); o ajuste não é pocket")
+
+        evid = [l.strip("| ").split("|") for l in _linhas_de_dados(_section(text, "1. Problema e evidência"))]
+        if not any(len(c) >= 3 and c[1].strip() and c[2].strip() for c in evid):
+            err.append(f"{r}: sem evidência com descrição e fonte no item 1")
+
+        res = _section(text, "2. Resultado esperado")
+        if not _campo(res, "Métrica"):
+            err.append(f"{r}: item 2 sem Métrica")
+        valor = _campo(res, "Valor atual")
+        if not (re.search(r"\d", valor) or "[pendente de dados]" in valor):
+            err.append(f"{r}: Valor atual sem número com fonte e sem [pendente de dados]")
+
+        oos3 = _bullets(text.split("**Out of Scope (Limites Rígidos):**", 1)[1]) if "**Out of Scope (Limites Rígidos):**" in text else []
+        oos5 = _bullets(text.split("**Out of Scope** (transcrito do item 3):", 1)[1]) if "**Out of Scope** (transcrito do item 3):" in text else []
+        if not oos3 or any("[" in b or not b.lower().startswith("não") for b in oos3):
+            err.append(f"{r}: Out of Scope do item 3 vazio, com marcador por preencher ou sem o formato 'Não …'")
+        elif oos3 != oos5:
+            err.append(f"{r}: Out of Scope do item 5 não é idêntico ao do item 3")
+        for b in oos3:
+            if GENERICO_RE.search(b):
+                warn.append(f"{r}: Out of Scope genérico ('{b[:60]}'); enumere o caso de borda que fica fora")
+
+        itf = _section(text, "4. Interface")
+        estados = _linha_campo(itf, "Estados afetados")
+        if not estados:
+            err.append(f"{r}: Interface sem 'Estados afetados'")
+        else:
+            faltam = [n for n, pad in (("carregando", r"carregando|loading"), ("vazio", r"vazio|empty"), ("erro", r"erro|error|validação"), ("sucesso", r"sucesso|padrão|default")) if not re.search(pad, estados, re.I)]
+            if faltam and not re.search(r"apenas|somente|não se aplica|sem impacto", estados, re.I):
+                warn.append(f"{r}: 'Estados afetados' não menciona {', '.join(faltam)} nem declara que não se aplicam")
+        if not _linha_campo(itf, "Microcopy"):
+            err.append(f"{r}: Interface sem 'Microcopy'")
+
+        hand = _section(text, "5. Handoff")
+        cenarios = re.split(r"^\s*Cenário:", hand, flags=re.M)[1:]
+        if len(cenarios) < 3:
+            err.append(f"{r}: {len(cenarios)} cenário(s) BDD; o mínimo é 3")
+        if not re.search(r"Não regressão", hand):
+            err.append(f"{r}: sem cenário de não regressão")
+        for c in cenarios:
+            cid = re.match(r"\s*\[([^\]]+)\]", c)
+            if not all(re.search(rf"^\s*{k}\b", c, re.M) for k in ("Dado", "Quando", "Então")):
+                err.append(f"{r}: cenário {cid.group(1) if cid else '?'} sem Dado, Quando e Então")
+            if VAGO_RE.search(c):
+                warn.append(f"{r}: cenário {cid.group(1) if cid else '?'} com termo vago ('{VAGO_RE.search(c).group(0)}'); use resultado observável")
+
+        ver = _section(text, "6. Verificação pós-entrega")
+        for campo in ("O que conferir", "Onde", "Quando"):
+            if not _campo(ver, campo):
+                err.append(f"{r}: Verificação pós-entrega sem '{campo}'")
+
+        auto = [l.strip("| ").split("|") for l in _linhas_de_dados(_section(text, "Autoverificação"))]
+        reprov = [c[0].strip() for c in auto if len(c) < 2 or c[1].strip().lower() != "passa"]
+        if len(auto) != 6:
+            err.append(f"{r}: autoverificação com {len(auto)} item(ns); o modelo tem 6")
+        elif aprovado and reprov:
+            err.append(f"{r}: aprovado com autoverificação sem 'Passa' em: {'; '.join(x[:40] for x in reprov)}")
+        elif any(len(c) >= 2 and c[1].strip().lower() == "falha" for c in auto):
+            warn.append(f"{r}: autoverificação com item em Falha; não gere nem entregue a issue antes de corrigir")
+    done.append(f"{len(docs)} ajuste(s) pocket: triagem, evidência, Out of Scope, interface, BDD, verificação e autoverificação")
+
+
+GATILHOS = ("triagem-reprovada", "segunda-issue-ou-tela", "esforco-acima-de-5", "dado-pessoal", "integracao-ou-modelo-de-dados",
+            "permissoes-ou-regra-condicional", "evidencia-maior-que-o-ajuste", "requisito-acrescentado", "conflito-out-of-scope")
+
+
+def escalonar(root: Path, args: list[str]) -> int:
+    """Promove um ajuste pocket interrompido a insumo da trilha expressa, sem copiar suposição como evidência."""
+    def opcao(nome: str) -> str:
+        return args[args.index(nome) + 1] if nome in args and args.index(nome) + 1 < len(args) else ""
+    gatilho, por, motivo = opcao("--gatilho"), opcao("--por"), opcao("--motivo")
+    alvo = args[0] if args and not args[0].startswith("--") else ""
+    if not (alvo and gatilho and por and motivo):
+        print("Uso: iniciativa.py escalonar <dir> <AJ-NN-slug.md> --gatilho <código> --por <nome> --motivo <texto>", file=sys.stderr)
+        return 2
+    if gatilho not in GATILHOS:
+        print(f"Gatilho inválido. Use um de: {', '.join(GATILHOS)}", file=sys.stderr)
+        return 2
+    if not (root / "contexto.md").is_file():
+        print("Iniciativa sem contexto.md: crie-a antes com iniciativa.py iniciar.", file=sys.stderr)
+        return 1
+    fonte = Path(alvo) if Path(alvo).is_file() else root / "ajustes" / alvo
+    if not fonte.is_file():
+        print(f"Ajuste não encontrado: {alvo}", file=sys.stderr)
+        return 1
+    m = re.match(r"(AJ-\d+)-[a-z0-9-]+\.md$", fonte.name)
+    if not m:
+        print("O arquivo deve se chamar AJ-NN-<slug>.md", file=sys.stderr)
+        return 1
+    aj = m.group(1)
+    destino = root / "ajustes" / fonte.name
+    if fonte.resolve() != destino.resolve():
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(read(fonte), encoding="utf-8")
+    text = read(destino)
+    cab = text.split("\n## ", 1)[0]
+    if _campo(cab, "Situação").lower().startswith("escalonado"):
+        print(f"{aj} já está escalonado.", file=sys.stderr)
+        return 1
+    copia = root / "00-insumos" / "originais" / "documentos" / f"{aj}-parcial.md"
+    insumo = root / "00-insumos" / f"{aj}-escalonado.md"
+    if copia.exists() or insumo.exists():
+        print(f"{aj}: já existe cópia ou insumo escalonado; nada foi alterado.", file=sys.stderr)
+        return 1
+    hoje = date.today().isoformat()
+    titulo = (re.match(r"# Ajuste Pocket:\s*(.+)", text) or [None, aj])[1].strip()
+
+    copia.parent.mkdir(parents=True, exist_ok=True)
+    copia.write_text(text, encoding="utf-8")
+
+    evid = _section(text, "1. Problema e evidência")
+    suposicao = [l for l in evid.splitlines() if l.startswith("- **O que é suposição:**")]
+    fatos = "\n".join(l for l in evid.splitlines() if l not in suposicao).strip()
+    feature = _section(text, "3. Feature Frame").split("**Out of Scope (Limites Rígidos):**")[0].strip()
+    limites = "\n".join(f"- {b}" for b in _bullets(text.split("**Out of Scope (Limites Rígidos):**", 1)[1])) if "**Out of Scope (Limites Rígidos):**" in text else ""
+    hipotese = "\n\n".join(x for x in ["\n".join(suposicao), _section(text, "2. Resultado esperado").strip(), feature, _section(text, "4. Interface").strip()] if x)
+    insumo.write_text(f"""# {aj} escalonado de pocket: {titulo}
+
+> **Origem:** `originais/documentos/{aj}-parcial.md` · **Tipo:** Documento pocket escalonado · **Método:** iniciativa.py escalonar · **Validação:** Pendente
+
+**Gatilho:** `{gatilho}` · **Escalonado em:** {hoje} · **Decidido por:** {por} · **Iniciativa destino:** {root.name} · **Trilha destino:** expressa
+
+**Limites desta conversão:** as seções do ajuste foram apenas reagrupadas, sem reescrita. O que está em "Hipótese e solução tentada" e em "Limites" não é evidência: o Módulo 1 confirma cada item antes de usá-lo.
+
+---
+
+## Motivo da interrupção
+
+- Gatilho: `{gatilho}`.
+- Motivo: {motivo}
+
+## Fatos e evidências observadas
+
+{fatos}
+
+## Hipótese e solução tentada
+
+{hipotese}
+
+## Limites e restrições identificadas (Out of Scope tentado)
+
+{limites or "- Nenhum limite registrado."}
+""", encoding="utf-8")
+
+    novo = re.sub(r"^(\| \*\*Situação\*\* \|).*$", r"\1 Escalonado para a trilha expressa |", text, count=1, flags=re.M)
+    if novo == text:
+        novo = text.replace("\n## 0. Triagem", f"\n| **Situação** | Escalonado para a trilha expressa |\n\n## 0. Triagem", 1) if "| **Aprovador**" not in text else re.sub(r"^(\| \*\*Aprovador\*\*.*)$", r"\1\n| **Situação** | Escalonado para a trilha expressa |", text, count=1, flags=re.M)
+    destino.write_text(novo, encoding="utf-8")
+
+    ap = root / "aprovacoes.md"
+    if ap.is_file():
+        t = read(ap)
+        linha = f"| {hoje} | {destino.relative_to(root)} | Escalonado de pocket para a trilha expressa (gatilho: {gatilho}); decidido por {por} | {motivo} |"
+        sec = re.search(r"^## Alterações em artefatos já aprovados.*?$", t, re.M)
+        if sec:
+            resto = t[sec.end():]
+            vazia = re.search(r"^\| \| \| \| \|\s*$", resto, re.M)
+            t = t[:sec.end()] + (resto[:vazia.start()] + linha + resto[vazia.end():] if vazia else resto.rstrip("\n") + "\n" + linha + "\n")
+        else:
+            t = t.rstrip("\n") + "\n\n## Alterações em artefatos já aprovados\n\n| Data | Artefato | O que mudou | Motivo |\n| :--- | :--- | :--- | :--- |\n" + linha + "\n"
+        ap.write_text(t, encoding="utf-8")
+
+    cx = read(root / "contexto.md")
+    cx2 = re.sub(r"^(\| \*\*Trilha\*\* \|).*$", rf"\1 Expressa (escalonado de {aj}) |", cx, count=1, flags=re.M)
+    cx2 = re.sub(r"^(\| \*\*Última atualização\*\* \|).*$", rf"\1 {hoje} |", cx2, count=1, flags=re.M)
+    (root / "contexto.md").write_text(cx2, encoding="utf-8")
+
+    print(f"escalonado  {aj} -> trilha expressa (gatilho: {gatilho}; decidido por {por})")
+    print(f"  cópia imutável  {copia.relative_to(root)}")
+    print(f"  insumo citável  {insumo.relative_to(root)}")
+    print("Próximo: iniciativa.py inventariar e numerar; depois, Módulo 1 (nenhuma issue sai do documento escalonado).")
+    return 0
+
+
+# ---------------------------------------------------------------- andamento e lacunas de dado
+
+LACUNA_RE = re.compile(r"\[(pendente de dados|não validada|a validar com o time técnico)\]")
+MODULOS_ARQ = [("1", "01-discovery.md"), ("2", "02-estrategia.md"), ("2B", "02b-validacao-hipoteses.md"),
+               ("3", "03-modelagem.md"), ("3B", "03b-arvore-oportunidades.md"), ("4", "04-feature-frames.md"),
+               ("5", "05-prototipacao.md"), ("5B", "05b-teste-usabilidade.md"), ("6", "06-handoff.md"),
+               ("7", "07-diagnostico-comportamental.md"), ("8", "08-experimentos.md")]
+SEQUENCIA = ["1", "2", "3", "4", "5", "6"]
+
+
+def _ultima_alteracao(root: Path, rel: str) -> date:
+    """Data do último commit que tocou o arquivo; sem Git, a data de modificação."""
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=root, capture_output=True, text=True, timeout=20)
+        if r.returncode == 0 and r.stdout.strip():
+            return date.fromisoformat(r.stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return date.fromtimestamp((root / rel).stat().st_mtime)
+
+
+def _aprovacoes_registradas(root: Path) -> dict[str, tuple[date | None, str]]:
+    """Módulo aprovado (com data) -> (data, pendências aceitas), lidos da tabela Aprovações."""
+    arq = root / "aprovacoes.md"
+    out: dict[str, tuple[date | None, str]] = {}
+    if not arq.exists():
+        return out
+    for linha in _linhas_de_dados(_section(read(arq), "Aprovações")):
+        c = [x.strip() for x in linha.strip("|").split("|")]
+        m = re.match(r"(\d+B?)\b", c[0]) if c else None
+        if not m:
+            continue
+        d = re.search(r"\d{4}-\d{2}-\d{2}", c[3]) if len(c) > 3 else None
+        if d:  # sem data, a aprovação ainda não ocorreu
+            out[m.group(1).upper()] = (date.fromisoformat(d.group()), c[6] if len(c) > 6 else "")
+    return out
+
+
+def verificar_andamento(root: Path, warn: list[str], lacunas: list[str], done: list[str], parado_dias: int) -> None:
+    """Aponta módulo parado e dado ausente. O processo é assíncrono: nada aqui bloqueia, só informa."""
+    aprov = _aprovacoes_registradas(root)
+    hoje = date.today()
+    presentes = {mid: nome for mid, nome in MODULOS_ARQ if (root / nome).is_file()}
+    if not presentes:
+        return
+
+    for mid, nome in presentes.items():
+        achados: dict[str, list[int]] = {}
+        for i, linha in enumerate(read(root / nome).splitlines(), 1):
+            for marca in LACUNA_RE.findall(linha):
+                achados.setdefault(marca, []).append(i)
+        if achados:
+            total = sum(len(v) for v in achados.values())
+            detalhe = ", ".join(f"[{k}] ×{len(v)}" for k, v in achados.items())
+            linhas = sorted({n for v in achados.values() for n in v})
+            lacunas.append(f"{nome}: {total} pendência(s) de dado ({detalhe}; linha(s) {', '.join(map(str, linhas[:8]))}{'…' if len(linhas) > 8 else ''})")
+            if mid in aprov and aprov[mid][1].strip(" —-") == "":
+                warn.append(f"{nome}: aprovado com {total} pendência(s) de dado e sem registro em 'Pendências aceitas' de aprovacoes.md")
+
+    ctx = root / "contexto.md"
+    if ctx.exists():
+        duvidas = [l for l in _linhas_de_dados(_section(read(ctx), "Dúvidas abertas")) if l.strip("| ").split("|")[0].strip()]
+        if duvidas:
+            lacunas.append(f"contexto.md: {len(duvidas)} dúvida(s) aberta(s)")
+
+    for mid in SEQUENCIA:
+        nome = presentes.get(mid)
+        if nome and mid not in aprov:
+            dias = (hoje - _ultima_alteracao(root, nome)).days
+            if dias > parado_dias:
+                warn.append(f"{nome}: sem aprovação registrada há {dias} dias (limite de aviso: {parado_dias}). Processo assíncrono: o aviso não bloqueia")
+    if aprov:
+        for ant, prox in zip(SEQUENCIA, SEQUENCIA[1:]):
+            if ant in aprov and prox not in presentes and aprov[ant][0]:
+                dias = (hoje - aprov[ant][0]).days
+                if dias > parado_dias:
+                    warn.append(f"Módulo {ant} aprovado em {aprov[ant][0].isoformat()} e o Módulo {prox} não foi iniciado ({dias} dias; limite de aviso: {parado_dias})")
+                break
+    done.append(f"andamento: aprovação pendente há mais de {parado_dias} dias e lacunas de dado por etapa (avisos, sem bloqueio)")
 
 
 # ---------------------------------------------------------------- documentos de produto (frente de Produto)
@@ -1185,7 +1509,7 @@ def iniciar(root: Path, nome: str = "") -> int:
 
 def main() -> int:
     args = sys.argv[1:]
-    comandos = ("iniciar", "inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos", "carimbar")
+    comandos = ("iniciar", "inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos", "carimbar", "escalonar")
     if len(args) < 2 or args[0] not in comandos:
         print(__doc__)
         return 2
@@ -1215,7 +1539,16 @@ def main() -> int:
         return vizinhos(root)
     if args[0] == "carimbar":
         return carimbar(root, args[2:])
-    return verificar(root)
+    if args[0] == "escalonar":
+        return escalonar(root, args[2:])
+    dias = PARADO_DIAS
+    if "--parado-dias" in args[2:]:
+        i = args.index("--parado-dias")
+        if i + 1 >= len(args) or not args[i + 1].isdigit():
+            print("Uso: iniciativa.py verificar <dir> [--parado-dias N]", file=sys.stderr)
+            return 2
+        dias = int(args[i + 1])
+    return verificar(root, dias)
 
 
 if __name__ == "__main__":

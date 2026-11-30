@@ -161,6 +161,7 @@ Se uma condição não for atendida, apontar o que falta e não avançar. O usu�
 
 - Um módulo por vez.
 - Manter a ordem 3 → 4 → 5, pois a skill do Módulo 5 depende dos Feature Frames.
-- O processo é assíncrono: não há duração, horário nem sessão por módulo. O avanço depende da aprovação de uma pessoa, e não do relógio. O estado fica em `contexto.md` e `aprovacoes.md`, de modo que qualquer pessoa retome o trabalho de onde parou.
+- Demanda escalonada da trilha pocket entra na iniciativa por `iniciativa.py escalonar`, que gera o insumo `00-insumos/AJ-NN-escalonado.md`; o Módulo 1 o trata como qualquer insumo, com a validação pendente.
+- O processo é assíncrono: não há duração, horário nem sessão por módulo. O avanço depende da aprovação de uma pessoa, e não do relógio. O estado fica em `contexto.md` e `aprovacoes.md`, de modo que qualquer pessoa retome o trabalho de onde parou. `iniciativa.py verificar` avisa módulo sem aprovação há mais de 14 dias (`--parado-dias N`), aprovação com pendência de dado não registrada em "Pendências aceitas" e lista as lacunas de dado de cada etapa (`LACUNA`). São avisos: nada bloqueia o avanço.
 - Alteração em artefato já aprovado é registrada em `aprovacoes.md` (data, o que mudou e por quê).
 - A aprovação é sempre de uma pessoa. Nenhum agente registra aprovação em nome do usuário.

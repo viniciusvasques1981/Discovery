@@ -27,7 +27,7 @@ Trilha pocket da Esteira de Produto AI-Enhanced. Condensa os Módulos 1 a 7 em u
 | Catálogo e priorização de Feature Frames | Dispensados: há um único Feature Frame |
 | Especificação completa de telas e Design System | Reduzida ao que muda |
 | Contratos de arquitetura e System Prompt | Dispensados: ajuste que os exija não é pocket |
-| Revisão independente por agente | Substituída pela autoverificação ao final do documento |
+| Revisão independente por agente | Substituída pela autoverificação em seis portas e pela conferência por script |
 | Aprovação por módulo | Substituída por uma aprovação única |
 
 ## Regras de execução
@@ -35,7 +35,7 @@ Trilha pocket da Esteira de Produto AI-Enhanced. Condensa os Módulos 1 a 7 em u
 1. Executar a triagem antes de qualquer outro item. Um único "Não" interrompe a skill e encaminha a demanda para `esteira-orchestration`, na trilha expressa.
 2. Sem evidência, não há ajuste pocket. Pedido sem dado, gravação, chamado, relato ou achado de teste volta ao solicitante com a pergunta: "o que mostra que isso é um problema?".
 3. Não estimar números. Valor atual ausente recebe `[pendente de dados]`.
-4. Havendo iniciativa relacionada, ler `contexto.md`. O ajuste não pode contrariar um Out of Scope vigente; se contrariar, é mudança de escopo e segue para a trilha expressa.
+4. Havendo iniciativa relacionada, ler `contexto.md` e o campo Out of Scope de cada Feature Frame em `04-feature-frames.md`. O ajuste não pode contrariar um Out of Scope vigente; se contrariar, é mudança de escopo e segue para a trilha expressa. Sem iniciativa relacionada, declarar na triagem que não há Out of Scope a conferir.
 5. Não propor melhorias além do pedido. Ideias adjacentes são listadas ao final como "fora deste ajuste", sem entrar no escopo.
 6. O documento deve ser curto: cada item cabe em um parágrafo ou em uma tabela pequena. Item que exija mais do que isso é sinal de que a demanda não é pocket.
 
@@ -47,15 +47,15 @@ Aplicar os sete critérios:
 
 | Critério | Por que desqualifica |
 | :--- | :--- |
-| Altera um único ponto de um fluxo existente | Mais de um ponto exige rever a jornada (Módulo 3) |
-| Cabe em uma única issue, com esforço até 5 | Acima disso há decomposição e priorização (Módulo 4) |
-| Não cria nem altera coleta, uso ou exposição de dados pessoais | Exige a análise de conformidade (Módulos 1 e 6) |
-| Não exige integração nova nem mudança de modelo de dados ou de contrato de API | Exige especificação de arquitetura (Módulo 6) |
-| É reversível sem migração de dados | Mudança irreversível exige aprovação de sponsor e Tech Lead |
-| Não altera a Visão de Produto, os OKRs nem um Out of Scope vigente | É decisão estratégica ou de escopo (Módulos 2 e 4) |
-| O problema tem ao menos uma evidência | Sem evidência, é hipótese a validar (Etapa 2B) |
+| Altera uma única etapa de interação (tela, modal ou componente) de uma jornada existente, sem efeito colateral em outros fluxos ou perfis | Mais de uma etapa, ou uma regra que outros fluxos consomem, exige rever a jornada (Módulo 3) |
+| Cabe em uma única issue, com esforço até 5 na escala do time | Acima disso há decomposição e priorização (Módulo 4). Havendo dúvida técnica, o Tech Lead confirma a estimativa antes da triagem |
+| Não coleta dado pessoal novo, não expõe dado pessoal existente a novos perfis ou telas e não altera finalidade nem retenção | Exige a análise de conformidade (Módulos 1 e 6) |
+| Não exige integração externa, nova entidade no modelo de dados nem alteração de contrato de API existente (aceita apenas novo parâmetro ou campo opcional retrocompatível) | Exige especificação de arquitetura (Módulo 6) |
+| Pode ser desfeito por rollback de deploy ou feature flag, sem script de limpeza nem migração reversa dos registros gravados | Mudança irreversível exige aprovação de sponsor e Tech Lead |
+| Não altera a Visão de Produto, os OKRs nem um Out of Scope vigente, conferido antes de aprovar a triagem | É decisão estratégica ou de escopo (Módulos 2 e 4) |
+| Tem ao menos uma evidência rastreável: telemetria, chamado de suporte, gravação ou achado de teste, ou feedback documentado de usuário | Pedido de stakeholder ou impressão sem registro é hipótese a validar (Etapa 2B) |
 
-Em caso de dúvida em qualquer critério, responder "Não".
+Em caso de dúvida em qualquer critério, responder "Não". O esforço é medido em pontos, e não em dias: a trilha não impõe prazo.
 
 ### 1. Problema e evidência
 
@@ -87,19 +87,44 @@ O que conferir, onde e quando. O resultado é preenchido depois da publicação;
 
 ### 7. Autoverificação e aprovação
 
-Preencher a tabela de autoverificação do modelo. Apresentar o documento ao aprovador e registrar nome, papel e data. A skill não registra aprovação em nome do usuário.
+A autoverificação são seis portas binárias, cada uma com "Passa" ou "Falha":
+
+1. **Evidência:** há fonte rastreável; valor ausente está como `[pendente de dados]`; suposição está como `[inferência]`. Falha se a justificativa for só opinião de stakeholder ou pedido sem dado.
+2. **Escopo técnico:** uma issue, esforço até 5, sem dado pessoal novo, sem alteração de contrato de API e sem sinal de escalonamento. Falha se o desenho cresceu durante o detalhamento: escalonar.
+3. **Histórico:** não contraria Out of Scope, OKR nem decisão registrada na iniciativa. Havendo iniciativa e nenhuma consulta aos artefatos vigentes, falha. Conflito encaminha para a trilha expressa.
+4. **Limites:** Out of Scope específico, com casos de borda nomeados e idêntico nos itens 3 e 5. Vazio ou genérico ("outras melhorias futuras") falha.
+5. **Interface:** antes e depois, estados aplicáveis (padrão, carregando, vazio, erro), microcopy literal e acessibilidade. Só o caminho feliz falha.
+6. **Verificação:** ao menos três cenários (feliz, exceção, não regressão) em Dado/Quando/Então, sem termo vago ("funciona corretamente", "é rápido"), e uma métrica com fonte e momento de medição.
+
+Executar as portas 1 a 4 e 5 antes de redigir a issue (item 5) e a porta 6 ao final. Item em "Falha" impede a emissão da issue e a aprovação: apontar qual porta falhou e o que falta. Depois, rodar `iniciativa.py verificar`, que confere por script o que é mecânico (triagem, evidência, Out of Scope idêntico, estados, cenários, verificação, tabela). As portas 1 (suposição), 3 e a qualidade do Out of Scope dependem de leitura. Apresentar o documento ao aprovador e registrar nome, papel e data. A skill não registra aprovação em nome do usuário.
 
 ## Gatilhos de escalonamento durante a execução
 
 Interromper e encaminhar para a trilha expressa se, ao detalhar o ajuste, surgir qualquer um destes sinais:
 
-- a solução passou a exigir segunda issue ou segunda tela nova;
-- o esforço foi revisto para 8 ou mais;
-- apareceu dado pessoal, integração ou mudança de modelo de dados;
-- a evidência aponta para um problema maior do que o ajuste resolve;
-- o solicitante acrescentou requisitos durante a conversa.
+- a solução passou a exigir uma tela ou fluxo não previsto, ou mais de uma issue (`segunda-issue-ou-tela`);
+- ao detalhar as tarefas técnicas, o esforço passou de 5 ou a issue precisou ser dividida (`esforco-acima-de-5`);
+- apareceu dado pessoal (`dado-pessoal`), integração ou mudança de modelo de dados (`integracao-ou-modelo-de-dados`);
+- a regra passou a exigir matriz de permissões por perfil ou exceções condicionais entre segmentos de usuários, como tipo de contrato ou região (`permissoes-ou-regra-condicional`);
+- a evidência aponta para um problema maior do que o ajuste resolve (`evidencia-maior-que-o-ajuste`);
+- o solicitante acrescentou requisitos durante a conversa (`requisito-acrescentado`);
+- o ajuste contraria um Out of Scope vigente (`conflito-out-of-scope`);
+- a triagem teve um "Não" (`triagem-reprovada`).
 
-Ao escalonar, o documento pocket parcial é mantido como insumo da iniciativa.
+Ao escalonar, parar de redigir a issue (item 5) e pedir à pessoa que decide o código do gatilho, o motivo em uma frase e o nome de quem decide a mudança de trilha. A skill não decide nem registra em nome dela. Sem iniciativa, criá-la antes com `iniciativa.py iniciar`. Depois:
+
+```
+python3 scripts/iniciativa.py escalonar iniciativas/<slug> AJ-NN-<slug>.md --gatilho <código> --por "<nome>" --motivo "<texto>"
+```
+
+O comando faz, nesta ordem:
+
+1. Guarda uma cópia imutável do ajuste em `00-insumos/originais/documentos/AJ-NN-parcial.md`.
+2. Gera o insumo citável `00-insumos/AJ-NN-escalonado.md`, no cabeçalho padrão dos insumos derivados (Origem, Tipo, Validação "Pendente") e com o gatilho, a data e quem decidiu. O conteúdo é apenas reagrupado em quatro blocos: Motivo da interrupção, Fatos e evidências observadas, Hipótese e solução tentada, e Limites (o Out of Scope tentado).
+3. Marca a Situação do `AJ-NN` como "Escalonado para a trilha expressa".
+4. Registra a decisão em "Alterações em artefatos já aprovados" de `aprovacoes.md` e atualiza a Trilha em `contexto.md`.
+
+Em seguida, `inventariar` e `numerar` (Módulo 0) e o Módulo 1. Só os fatos e evidências observadas sustentam evidências; hipótese e limites do rascunho entram como suposição, e o Out of Scope tentado serve de referência ao Módulo 4, nunca de decisão. O `verificar` acusa ajuste escalonado sem a cópia, sem o insumo ou com gatilho fora da lista, e não valida a issue de um ajuste escalonado.
 
 ## Padrão de Entrega (Markdown)
 

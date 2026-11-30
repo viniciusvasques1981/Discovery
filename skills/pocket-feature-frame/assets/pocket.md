@@ -7,6 +7,7 @@
 | **Solicitante** | |
 | **Iniciativa relacionada** | `iniciativas/[slug]/` ou "nenhuma" |
 | **Aprovador** | [nome e papel] — [data] |
+| **Situação** | Em elaboração / Aprovado / Escalonado para a trilha expressa |
 
 ## 0. Triagem
 
@@ -14,13 +15,13 @@ Todas as respostas devem ser "Sim". Um "Não" encaminha o ajuste para a trilha e
 
 | Critério | Sim / Não |
 | :--- | :--- |
-| Altera um único ponto de um fluxo existente (um estágio da jornada) | |
-| Cabe em uma única issue, com esforço até 5 em Fibonacci | |
-| Não cria nem altera coleta, uso ou exposição de dados pessoais | |
-| Não exige integração nova nem mudança de modelo de dados ou de contrato de API | |
-| É reversível sem migração de dados | |
-| Não altera a Visão de Produto, os OKRs nem um limite Out of Scope vigente | |
-| O problema tem ao menos uma evidência (item 1) | |
+| Altera uma única etapa de interação (tela, modal ou componente) de uma jornada existente, sem efeito colateral em outros fluxos ou perfis | |
+| Cabe em uma única issue, com esforço até 5 na escala do time | |
+| Não coleta dado pessoal novo, não expõe dado pessoal existente a novos perfis ou telas e não altera finalidade nem retenção | |
+| Não exige integração externa, nova entidade no modelo de dados nem alteração de contrato de API existente (aceita novo parâmetro ou campo opcional retrocompatível) | |
+| Pode ser desfeito por rollback ou feature flag, sem script de limpeza nem migração reversa | |
+| Não altera a Visão de Produto, os OKRs nem um Out of Scope vigente (conferido em `04-feature-frames.md`) | |
+| Tem ao menos uma evidência rastreável (item 1) | |
 
 ## 1. Problema e evidência
 
@@ -115,9 +116,11 @@ Funcionalidade: [nome]
 
 | Verificação | Resultado |
 | :--- | :--- |
-| Triagem com todas as respostas "Sim" | |
-| Evidência citada com fonte | |
-| Nenhum número estimado; valores ausentes marcados `[pendente de dados]` | |
-| Out of Scope idêntico nos itens 3 e 5 | |
-| Ajuste não contraria Out of Scope vigente da iniciativa | |
-| Cenário de não regressão presente | |
+| 1. Evidência: fonte rastreável citada, valor ausente marcado `[pendente de dados]` e suposição marcada `[inferência]` | |
+| 2. Escopo técnico: cabe em uma issue com esforço até 5, sem dado pessoal novo, sem alteração de contrato de API e sem sinal de escalonamento | |
+| 3. Histórico: não contraria Out of Scope, OKR nem decisão vigente da iniciativa; sem iniciativa, declarado na triagem | |
+| 4. Limites: Out of Scope específico, idêntico nos itens 3 e 5 | |
+| 5. Interface: antes e depois, estados aplicáveis (padrão, carregando, vazio, erro), microcopy literal e acessibilidade | |
+| 6. Verificação: ao menos três cenários BDD (feliz, exceção, não regressão) sem termo vago e uma métrica com fonte e momento de medição | |
+
+Cada item recebe "Passa" ou "Falha". Item em "Falha" impede a emissão da issue (item 5) e a aprovação.
