@@ -114,6 +114,19 @@ Uma imersão pode originar mais de um produto. A imersão tem repositório próp
 
 A separação padrão é na entrada do Módulo 4. Produtos sem usuário nem jornada em comum podem se separar na entrada do Módulo 3. Depois de separados, cada produto publica um `interface.md` gerado por script, e `iniciativa.py vizinhos` cruza dependências, sobreposições e vocabulário entre eles. Detalhes em [docs/mapa-da-esteira.md](docs/mapa-da-esteira.md).
 
+## Integração com o PMStudio
+
+A esteira decide o que construir e por quê; o PMStudio acompanha o portfólio: alavancas de valor, Key Results, entregas, saúde e valor. A iniciativa passa da esteira para o PMStudio por arquivo, sem credenciais nem escrita direta.
+
+| Esteira | PMStudio |
+| :--- | :--- |
+| Seção Portfólio de `contexto.md` | Categoria, fase, modelo de gestão, líderes, tipo de valor, alavancas, ambições |
+| Matriz de OKRs de `02-estrategia.md` (com Direção, Unidade, Periodicidade e Alavanca) | Objetivos e Key Results |
+| Feature Frames de `04-feature-frames.md` (com Tipo de entrega) e horizontes de `produto/roadmap.md` | Entregas do roadmap |
+| Valor por alavanca de `produto/business-case.md` | Potencial e meta por alavanca e ano |
+
+`python3 scripts/iniciativa.py exportar-pmstudio iniciativas/<slug>` gera `pmstudio/export.json` e um CSV por tabela, com identificador estável (`external_ref`) em cada registro. Contrato, conversões e regras: [docs/integracao-pmstudio.md](docs/integracao-pmstudio.md).
+
 ## Estrutura
 
 ```text

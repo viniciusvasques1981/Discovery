@@ -2,7 +2,7 @@
 
 **Entrada:** `evidencias.md` e `01-discovery.md`
 
-> Formato para imersão com mais de um produto. As seções comuns vêm primeiro; cada produto tem uma seção `## Produto:` seguida do identificador entre crases e do nome, com subtítulos de nível 3. O comando `iniciativa.py derivar` converte a seção de cada produto na estratégia daquele produto, no formato padrão.
+> Formato para imersão com mais de um produto. As seções comuns vêm primeiro; cada produto tem uma seção `## Produto:` seguida do identificador entre crases e do nome, com subtítulos de nível 3. O comando `iniciativa.py derivar` converte a seção de cada produto na estratégia daquele produto, no formato padrão. As colunas Direção, Unidade, Periodicidade e Alavanca da Matriz de OKRs seguem a nota do modelo `02-estrategia.md` e são lidas pelo PMStudio.
 
 ## Propósito comum
 
@@ -30,11 +30,11 @@
 
 **Objetivo:**
 
-| Key Result | Tipologia de Medição | Linha de Base | Meta | Janela |
-| :--- | :--- | :--- | :--- | :--- |
-| KR1 — | | | | |
-| KR2 — | | | | |
-| KR3 — | | | | |
+| Key Result | Tipologia de Medição | Linha de Base | Meta | Janela | Direção | Unidade | Periodicidade | Alavanca |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KR1 — | | | | | | | | |
+| KR2 — | | | | | | | | |
+| KR3 — | | | | | | | | |
 
 ## Produto: `produto-b` — [Nome]
 
@@ -52,8 +52,8 @@
 
 **Objetivo:**
 
-| Key Result | Tipologia de Medição | Linha de Base | Meta | Janela |
-| :--- | :--- | :--- | :--- | :--- |
-| KR1 — | | | | |
-| KR2 — | | | | |
-| KR3 — | | | | |
+| Key Result | Tipologia de Medição | Linha de Base | Meta | Janela | Direção | Unidade | Periodicidade | Alavanca |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KR1 — | | | | | | | | |
+| KR2 — | | | | | | | | |
+| KR3 — | | | | | | | | |

@@ -27,10 +27,10 @@ Situação: nenhuma hipótese foi validada. A Etapa 2B não foi executada (ver `
 
 **Objetivo:** Tornar a reserva de salas confiável e autônoma para o membro.
 
-| Key Result | Tipologia de Medição | Linha de Base | Meta | Janela |
-| :--- | :--- | :--- | :--- | :--- |
-| KR1 — Reduzir os conflitos de reserva registrados por mês | Evolutivo | 41 em outubro/2026 (E003) | 0 (E004) | 1º mês completo após o lançamento |
-| KR2 — Proporção das reservas feitas por autoatendimento | Razão | 0%: todas passam pela recepção (E002) | 70% (E009) | 2º mês após o lançamento |
-| KR3 — Estabelecer a medição da taxa de não comparecimento | Instrumentação | Inexistente (E008) | Medição ativa com 4 semanas de dados | Até o fim do 1º mês após o lançamento |
+| Key Result | Tipologia de Medição | Linha de Base | Meta | Janela | Direção | Unidade | Periodicidade | Alavanca |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KR1 — Reduzir os conflitos de reserva registrados por mês | Evolutivo | 41 em outubro/2026 (E003) | 0 (E004) | 1º mês completo após o lançamento | Menor é melhor | contagem | Mensal | Confiabilidade da reserva |
+| KR2 — Proporção das reservas feitas por autoatendimento | Razão | 0%: todas passam pela recepção (E002) | 70% (E009) | 2º mês após o lançamento | Maior é melhor | % | Mensal | Eficiência da recepção |
+| KR3 — Estabelecer a medição da taxa de não comparecimento | Instrumentação | Inexistente (E008) | Medição ativa com 4 semanas de dados | Até o fim do 1º mês após o lançamento | — | — | Mensal | — |
 
 A linha de base do KR1 refere-se a um único mês; a variação entre meses é desconhecida. O KR3 é de Instrumentação porque não há registro que permita definir meta para o não comparecimento.

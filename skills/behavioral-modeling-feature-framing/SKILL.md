@@ -74,6 +74,7 @@ Antes do recorte de MVP, submeter o catálogo ao Tech Lead (pessoa do time ou ag
 - **Índice de prioridade:** Valor × Confiança ÷ Esforço revisado, com Confiança Alta = 1,0; Média = 0,7; Baixa = 0,4. Os pesos são convenção deste repositório e podem ser ajustados pelo time.
 - **MVP (Sim/Não):** Classificar com base no menor conjunto funcional viável para entrega de valor. Critério: sem a funcionalidade, a Jornada To-Be não se completa de ponta a ponta para a Protopersona principal.
 - O índice ordena; não decide sozinho. Uma funcionalidade de índice baixo permanece no MVP quando a jornada não se completa sem ela.
+- **Tipo de entrega:** Marco quando a funcionalidade, sozinha, completa um estágio da jornada ou é condição de lançamento; Melhoria quando evolui algo existente; Operacional quando é rotina ou sustentação. O campo define como a funcionalidade aparece no roadmap do PMStudio.
 
 ## Imersão com mais de um produto
 

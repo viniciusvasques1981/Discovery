@@ -24,6 +24,7 @@ A conversa principal coordena; o conteúdo fica nos arquivos.
 2. Executar `python3 scripts/iniciativa.py inventariar iniciativas/<slug>`. Havendo original sem texto citável, delegar a Etapa 0 ao `source-documentalist` e pedir ao usuário a validação das conversões antes do Módulo 1. Conversão não validada não impede o avanço, mas suas evidências sustentam apenas Suposições.
 3. Definir a trilha e os aprovadores de cada módulo com o usuário. Registrar a trilha em `contexto.md`.
 4. Perguntar quais frentes estão ativas (Design, Produto ou ambas) e quem responde por cada uma. Uma pessoa pode acumular as duas. Registrar em `contexto.md`, na linha Frentes.
+5. Perguntar se a iniciativa será acompanhada no PMStudio. Se sim, registrar na seção Portfólio de `contexto.md` a Categoria, a Fase, o Modelo de gestão e os Líderes, com os nomes do workspace. Os demais campos da seção são preenchidos no Módulo 2.
 
 ## Trilhas
 
@@ -140,6 +141,7 @@ Frente de Produto em imersão com vários produtos (convenção ainda não testa
 3. Se o módulo fecha um bloco (coluna "Revisão independente" = Sim), delegar a revisão ao `artifact-reviewer`. Parecer "Reprovado" retorna ao agente do módulo.
 4. Apresentar ao aprovador o resumo, o resultado da verificação e, quando houver, o parecer.
 5. Com a aprovação, acrescentar uma linha à tabela de Aprovações de `aprovacoes.md`: nome, data, resultado da verificação, parecer e pendências aceitas.
+6. Se a seção Portfólio de `contexto.md` estiver preenchida, executar `python3 scripts/iniciativa.py exportar-pmstudio iniciativas/<slug>` depois das aprovações dos Módulos 2, 4 e 6 e atualizar a Fase. O arquivo gerado é importado no PMStudio; a esteira não escreve no PMStudio.
 
 A revisão independente ocorre por bloco, e não por módulo, para não repetir a leitura dos mesmos artefatos. A detecção precoce nos módulos intermediários fica a cargo do script.
 

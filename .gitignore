@@ -17,3 +17,6 @@ iniciativas/*/00-insumos/originais/*/*
 iniciativas/*/historico.jsonl
 iniciativas/*/.ia-logs/
 iniciativas/*/ia.json
+
+# Pacote de importação do PMStudio: derivado dos artefatos
+iniciativas/*/pmstudio/

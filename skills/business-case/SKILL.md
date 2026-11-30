@@ -20,7 +20,7 @@ Documento da frente de Produto. Registra valores informados; não os estima.
 2. Esforço em pontos do `04-feature-frames.md` é unidade relativa. Converter em horas ou reais exige dado informado.
 3. Retorno líquido, ROI e payback só são calculados com valores que têm fonte. Sem eles, a seção Retorno lista os dados necessários e não apresenta número.
 4. Faixas e cenários só existem se o usuário fornecer os limites. Não inventar cenário conservador, base ou otimista.
-5. Cada linha de Benefício, Custo e Retorno cita evidência (E###), arquivo de origem ou traz `[pendente de dados]`, `[inferência]` ou `[informado por <nome>]`. O script confere.
+5. Cada linha de Benefício, Valor por alavanca, Custo e Retorno cita evidência (E###), arquivo de origem ou traz `[pendente de dados]`, `[inferência]` ou `[informado por <nome>]`. O script confere.
 6. Benefício não monetário é listado à parte e não é convertido em valor.
 
 ## Algoritmo de Execução
@@ -35,8 +35,9 @@ Documento da frente de Produto. Registra valores informados; não os estima.
 
 1. Em Custo, listar os Feature Frames do MVP com o esforço revisado e a soma. Acrescentar equipe e operação com os dados informados.
 2. Calcular Retorno com as fórmulas do modelo, apenas onde há valores com fonte.
-3. Em Sensibilidade, apontar a premissa que mais pesa na conclusão, em geral a de adesão ou de volume. Variar uma por vez, só com faixas informadas.
-4. Reclassificar a conclusão se uma hipótese de risco alto foi refutada (`02b-validacao-hipoteses.md`, quando existir).
+3. Se o Tipo de valor da seção Portfólio de `contexto.md` for Monetário, preencher Valor por alavanca: potencial e meta por alavanca e por ano, somente com dado citado. A soma do potencial de um ano não pode diferir do benefício anual sem explicação em Premissas e lacunas.
+4. Em Sensibilidade, apontar a premissa que mais pesa na conclusão, em geral a de adesão ou de volume. Variar uma por vez, só com faixas informadas.
+5. Reclassificar a conclusão se uma hipótese de risco alto foi refutada (`02b-validacao-hipoteses.md`, quando existir).
 
 ## Fechamento
 

@@ -1,6 +1,6 @@
 # One-Pager: Reserva de salas (exemplo fictício)
 
-> **Base:** 01-discovery.md@9899665e, 02-estrategia.md@de51cdf8
+> **Base:** 01-discovery.md@9899665e, 02-estrategia.md@a999a8f2
 
 ## Brief
 

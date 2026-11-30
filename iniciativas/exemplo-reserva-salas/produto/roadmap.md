@@ -1,6 +1,6 @@
 # Roadmap Narrative: Reserva de salas (exemplo fictício)
 
-> **Base:** 02-estrategia.md@de51cdf8, 04-feature-frames.md@c3b6f9f2
+> **Base:** 02-estrategia.md@a999a8f2, 04-feature-frames.md@ceec6d01
 
 ## Brief
 
