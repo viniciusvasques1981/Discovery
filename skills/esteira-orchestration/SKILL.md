@@ -30,7 +30,7 @@ A conversa principal coordena; o conteúdo fica nos arquivos.
 | Trilha | Composição | Indicação |
 | :--- | :--- | :--- |
 | **Pocket** | Um único documento, pela skill `pocket-feature-frame`; sem agentes | Ajuste pequeno em produto existente, que passa na triagem de sete critérios |
-| **Expressa** | Módulos 1 a 6, sem etapas opcionais | Imersão de 2 dias; prazo fixo; problema já conhecido pelo time |
+| **Expressa** | Módulos 1 a 6, sem etapas opcionais | Problema já conhecido pelo time e sem hipótese de risco alto que exija coleta com pessoas |
 | **Completa** | Módulos 1 a 6 com as etapas 2B, 3B e 5B | Problema novo, hipóteses de risco alto, fluxo crítico ou irreversível |
 
 Escolha, nesta ordem:
@@ -53,9 +53,9 @@ A trilha define o tamanho da iniciativa. A **frente** define quem produz o quê.
 | Trecho | Design | Produto |
 | :--- | :--- | :--- |
 | Tronco partilhado | Módulos 0, 1 e 2 | Módulos 0, 1 e 2 |
-| Primeira janela paralela (após o 2, antes do 4) | Módulo 3 (3B, se escolhida) | One-Pager, Business Case (benefício), Decision Memos |
+| Primeiro trecho paralelo (após o 2, antes do 4) | Módulo 3 (3B, se escolhida) | One-Pager, Business Case (benefício), Decision Memos |
 | Convergência | Módulo 4: o recorte de MVP exige as duas frentes | Módulo 4 |
-| Segunda janela paralela (após o 4, antes do 6) | Módulos 5 e 5B | Roadmap Narrative, Business Case (custo e retorno) |
+| Segundo trecho paralelo (após o 4, antes do 6) | Módulos 5 e 5B | Roadmap Narrative, Business Case (custo e retorno) |
 | Convergência | Módulo 6 | Módulo 6 |
 | Pós-entrega | Módulos 7 e 8, em conjunto | Módulos 7 e 8, em conjunto |
 
@@ -160,6 +160,7 @@ Se uma condição não for atendida, apontar o que falta e não avançar. O usu�
 ## Regras
 
 - Um módulo por vez.
-- No cronograma da imersão de 2 dias, o Módulo 5 é conduzido antes do Módulo 4. Na execução com agentes, manter a ordem 3 → 4 → 5, pois a skill do Módulo 5 depende dos Feature Frames.
+- Manter a ordem 3 → 4 → 5, pois a skill do Módulo 5 depende dos Feature Frames.
+- O processo é assíncrono: não há duração, horário nem sessão por módulo. O avanço depende da aprovação de uma pessoa, e não do relógio. O estado fica em `contexto.md` e `aprovacoes.md`, de modo que qualquer pessoa retome o trabalho de onde parou.
 - Alteração em artefato já aprovado é registrada em `aprovacoes.md` (data, o que mudou e por quê).
 - A aprovação é sempre de uma pessoa. Nenhum agente registra aprovação em nome do usuário.

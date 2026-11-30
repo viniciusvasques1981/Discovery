@@ -17,7 +17,7 @@ Etapa 5B — opcional — da Esteira de Produto AI-Enhanced.
 
 ## Por que é opcional
 
-A etapa exige recrutamento e sessões com usuários e acrescenta dias ao ciclo. Não cabe na imersão de 2 dias. Quando não executada, a usabilidade passa a ser verificada apenas em produção (Módulo 7), com custo de correção maior, e a decisão é registrada em `aprovacoes.md` como risco aceito.
+A etapa exige recrutamento e sessões com usuários e o avanço aguarda o resultado. Quando não executada, a usabilidade passa a ser verificada apenas em produção (Módulo 7), com custo de correção maior, e a decisão é registrada em `aprovacoes.md` como risco aceito.
 
 Critério para recomendar a execução: o fluxo é novo para a Protopersona, envolve tarefa crítica ou irreversível, ou há Feature Frame com Confiança Baixa.
 

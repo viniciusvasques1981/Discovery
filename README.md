@@ -96,10 +96,10 @@ Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira
 | Trilha | Composição | Indicação |
 | :--- | :--- | :--- |
 | **Pocket** | Um documento curto ([`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md)) | Ajuste pequeno em produto existente, que caiba em uma única issue |
-| **Expressa** | Módulos 1 a 6 | Imersão de 2 dias; prazo fixo |
+| **Expressa** | Módulos 1 a 6 | Problema já conhecido pelo time; sem etapas que dependam de coleta com pessoas |
 | **Completa** | Módulos 1 a 6 com as etapas 2B, 3B e 5B | Problema novo, hipóteses de risco alto, fluxo crítico |
 
-A trilha pocket tem uma triagem de sete critérios; um "Não" encaminha a demanda para a trilha expressa. As etapas opcionais dependem de coleta com pessoas e acrescentam dias ao ciclo. Quando não executadas, o risco aceito fica registrado em `contexto.md`.
+A trilha pocket tem uma triagem de sete critérios; um "Não" encaminha a demanda para a trilha expressa. As etapas opcionais dependem de coleta com pessoas ou dados; o avanço aguarda o resultado. Quando não executadas, o risco aceito fica registrado em `contexto.md`.
 
 ## Vários produtos da mesma imersão
 
@@ -158,7 +158,7 @@ Referência de preenchimento: [iniciativas/exemplo-reserva-salas](iniciativas/ex
 
 | Documento | Conteúdo |
 | :--- | :--- |
-| [docs/guia-da-esteira.md](docs/guia-da-esteira.md) | Processo de referência, prompts sugeridos e cronograma da imersão de 2 dias |
+| [docs/guia-da-esteira.md](docs/guia-da-esteira.md) | Processo de referência, prompts sugeridos e sequência dos módulos |
 | [docs/mapa-da-esteira.md](docs/mapa-da-esteira.md) | Módulos, skills, agentes e artefatos; critério skill ou agente; extensões ao guia |
 | [docs/instalacao.md](docs/instalacao.md) | Instalação em Claude Code, Gemini CLI, GitHub Copilot e aplicativos de chat; automações |
 | [docs/manutencao.md](docs/manutencao.md) | Fonte única, comandos e rotinas de manutenção |

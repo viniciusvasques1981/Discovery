@@ -229,7 +229,7 @@ flowchart LR
 
 | Etapa | Obrigatória | Impacto no prazo | Motivo |
 | :--- | :--- | :--- | :--- |
-| Módulos 1 a 6 | Sim | Base da imersão de 2 dias | — |
+| Módulos 1 a 6 | Sim | Base do fluxo do guia | — |
 | Checagem de viabilidade técnica (Módulo 4) | Sim | Baixo | Feita por agente na mesma sessão; confirmação do time no Módulo 6 |
 | Pontuação de valor e confiança (Módulo 4) | Sim | Baixo | Três campos por Feature Frame |
 | Plano de instrumentação e dados pessoais (Módulos 1 e 6) | Sim | Baixo | Seções adicionais em artefatos existentes |
@@ -351,5 +351,5 @@ Pontos em que guia e skills divergem e a decisão adotada:
 | Tema | Guia | Skill original | Decisão |
 | :--- | :--- | :--- | :--- |
 | OKRs | "Proponha 3 OKRs" | 1 Objetivo com 3 Key Results | Padrão de 1 Objetivo com 3 KRs; até 3 Objetivos quando houver mais de uma frente estratégica |
-| Ordem dos Módulos 4 e 5 | No cronograma de 2 dias, o Módulo 5 ocorre antes do Módulo 4 | A skill de UI recebe Feature Frames como entrada | Execução com agentes segue 3 → 4 → 5; o cronograma presencial permanece como no guia |
+| Ordem dos Módulos 4 e 5 | O guia original, com cronograma de 2 dias, conduzia o Módulo 5 antes do 4 | A skill de UI recebe Feature Frames como entrada | O cronograma foi removido; a ordem é 3 → 4 → 5 |
 | Assistente de código | Copilot | Cursor e GitHub Copilot | System Prompt neutro, aplicável a qualquer assistente |
