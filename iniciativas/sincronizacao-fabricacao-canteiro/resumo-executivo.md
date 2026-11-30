@@ -17,10 +17,10 @@ A proposta de MVP concentra-se em três capacidades: (1) painel de sincronizaç�
 | 2 — Estratégia | Elaborados propósito, visão, hipóteses e OKRs de exemplo. | Direção: previsibilidade, rastreabilidade e eficiência. Valores de baseline/meta registrados nos materiais são fictícios e devem ser substituídos por dados reais antes de qualquer decisão. |
 | 2B — Validação de hipóteses | Registrado um exercício fictício sobre a hipótese de que visibilidade centralizada reduziria atraso e retrabalho. | Resultado ilustrativo, não é evidência de validação com participantes reais. |
 | 3 — Modelagem | Descritas protopersonas de gestão de operações e coordenação de obra, mapa de empatia e jornada To-Be. | Jornada proposta: identificar alteração, entender impacto, comunicar à obra, ajustar sequência e acompanhar materiais. |
-| 3B — Árvore de oportunidades | Comparadas oportunidades de painel integrado, impacto de alterações, rastreio de componentes e balanceamento de equipes. | Priorização simulada do painel, impacto de alterações e rastreio; balanceamento avançado fica para avaliação posterior. |
+| 3B — Árvore de oportunidades | Não executada: o artefato não consta na iniciativa. | Sem priorização por árvore de oportunidades. |
 | 4 — Feature Frames | Delimitados FF-01 painel de sincronização, FF-02 impacto de alterações e FF-03 status de componentes/ferramental, com limites de escopo. | MVP recomendado; App offline-first, RBAC, fotos obrigatórias, previsão avançada e integrações profundas não estão aprovados como escopo. |
 | 5 — Prototipação | Especificada arquitetura conceitual do Dashboard Gerencial, estados, ingestão/qualidade de dados, acessibilidade e fluxos propostos do App Operacional. | Design System e stack não fornecidos. App Operacional é proposta pendente; protótipo não foi implementado nem validado com usuários reais. |
-| 5B — Teste de usabilidade | Documentado um cenário e achados fictícios para telas gerenciais. | Demonstração de método, sem teste com usuários reais ou resultados observacionais válidos. |
+| 5B — Teste de usabilidade | Não executada: o artefato não consta na iniciativa. | Sem teste de usabilidade, simulado ou real. |
 | 6 — Handoff | Preparado backlog para FF-01 a FF-03, critérios de aceite Gherkin, propostas de endpoints e entidades, regras, instrumentação e pendências. | Contratos são propostas `[a validar com o time técnico]`; script de montagem/verificação e revisão independente não foram executados nesta conversa. |
 | 7 — Medição | Registrado diagnóstico comportamental conceitual e possibilidades de correção. | Não há telemetria de produto lançado; é diagnóstico hipotético, não análise de uso real. |
 | 8 — Experimentação | Desenhados experimentos para resposta a alterações, paradas por indisponibilidade e balanceamento de equipes. | Planos para execução futura; nenhum experimento foi conduzido e nenhum resultado foi medido. |
@@ -56,10 +56,8 @@ A proposta de MVP concentra-se em três capacidades: (1) painel de sincronizaç�
 - `02-estrategia.md`
 - `02b-validacao-hipoteses.md`
 - `03-modelagem.md`
-- `03b-arvore-oportunidades.md`
 - `04-feature-frames.md`
 - `05-prototipacao.md`
-- `05b-teste-usabilidade.md`
 - `06-handoff.md`
 - `07-diagnostico-comportamental.md`
 - `08-experimentos.md`

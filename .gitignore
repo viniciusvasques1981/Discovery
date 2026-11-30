@@ -1,0 +1,19 @@
+dist/
+__pycache__/
+.DS_Store
+
+# Material bruto de imersão pode conter dados confidenciais
+# A estrutura de pastas (com .gitkeep) é versionada; o conteúdo, não
+iniciativas/*/00-insumos/*
+!iniciativas/*/00-insumos/originais/
+iniciativas/*/00-insumos/originais/*
+!iniciativas/*/00-insumos/originais/*/
+iniciativas/*/00-insumos/originais/*/*
+!iniciativas/*/00-insumos/originais/*/.gitkeep
+# Exceção: insumos fictícios da iniciativa de exemplo
+!iniciativas/exemplo-reserva-salas/00-insumos/**
+
+# Interface local: histórico de execuções das IAs e logs podem conter conteúdo derivado de insumos confidenciais
+iniciativas/*/historico.jsonl
+iniciativas/*/.ia-logs/
+iniciativas/*/ia.json

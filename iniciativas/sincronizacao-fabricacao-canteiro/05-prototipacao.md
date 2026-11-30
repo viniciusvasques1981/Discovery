@@ -85,7 +85,7 @@ A arquitetura proposta contém duas superfícies e dois perfis de uso distintos.
 
 > As telas abaixo reproduzem a proposta recebida. Autenticação, multi-tenancy local, uso offline, captura obrigatória de foto e notificações imediatas não estão cobertos de forma explícita pelos Feature Frames atuais. Devem ser validados e enquadrados antes do desenvolvimento.
 
-### T-04 — Autenticação e Seleção de Obra
+#### T-04 — Autenticação e Seleção de Obra (proposta, fora do MVP)
 
 | | |
 | :--- | :--- |
@@ -124,7 +124,7 @@ Mostrar claramente conectado, offline, sincronização pendente ou erro. Conteú
 
 Exibir identificadores e status vindos da fonte; campos desconhecidos ficam explicitamente indisponíveis, sem valores presumidos.
 
-### T-07 — Apontamento e Captura Fotográfica
+#### T-07 — Apontamento e Captura Fotográfica (proposta, fora do MVP)
 
 | | |
 | :--- | :--- |
@@ -137,7 +137,7 @@ Exibir identificadores e status vindos da fonte; campos desconhecidos ficam expl
 
 A foto é dado potencialmente identificável. Antes de torná-la obrigatória, definir finalidade, acesso, retenção, consentimento/base aplicável e tratamento offline com responsáveis de privacidade/segurança. O protótipo não assume esses requisitos como aprovados.
 
-### T-08 — Confirmação e Fila de Sincronização
+#### T-08 — Confirmação e Fila de Sincronização (proposta, fora do MVP)
 
 | | |
 | :--- | :--- |

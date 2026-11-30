@@ -22,14 +22,18 @@ Tabela gerada a partir de `esteira.json`. Não editar à mão.
 | 7 — Medição | `behavioral-analytics-ux-fixes` | `growth-analyst` | `07-diagnostico-comportamental.md` |
 | 8 — Experimentação | `behavioral-experimentation-cro` | `growth-analyst` | `08-experimentos.md` |
 | Revisão independente | `artifact-evidence-review` | `artifact-reviewer` | `revisoes.md` |
+| Preparação da imersão | `immersion-folder-setup` | — | `00-insumos/originais/*` |
 | Ajuste pequeno (trilha pocket) | `pocket-feature-frame` | — | `ajustes/AJ-NN-<slug>.md` |
 | Orquestração | `esteira-orchestration` | — | `contexto.md`, `aprovacoes.md` |
 | Alinhamento entre produtos | `cross-product-alignment` | — | `interface.md`, `vizinhos/` |
 | Painel de perspectivas | `get-more-perspectives` | — | — |
 | Estilo de escrita | `match-my-writing-style` | — | — |
+| Comunicação e decisão (frente de Produto) | `doc-brief`, `product-one-pager`, `business-case`, `decision-memo`, `roadmap-narrative`, `executive-summary` | — | `produto/*.md`, `produto/decisoes/DEC-NN-<slug>.md` |
 <!-- /gerado:modulos-agents -->
 
 Trilhas: **pocket** (ajuste pequeno, um documento, sem agentes), **expressa** (módulos 1 a 6) e **completa** (com as etapas opcionais 2B, 3B e 5B). A escolha e o fechamento de cada módulo estão na skill `esteira-orchestration`.
+
+**Frentes** (eixo independente das trilhas): **Design** e **Produto** trabalham em paralelo sobre a mesma iniciativa. Tronco partilhado nos módulos 0 a 2, convergência nos módulos 4 e 6. Skills e agentes partilhados ou exclusivos: `docs/mapa-da-esteira.md`.
 
 ## Regras gerais
 
@@ -43,6 +47,7 @@ Trilhas: **pocket** (ajuste pequeno, um documento, sem agentes), **expressa** (m
 8. **Resposta curta.** Um agente devolve à conversa principal um resumo de até dez linhas e o caminho do artefato, não o conteúdo.
 9. **Vários produtos.** Quando a imersão origina mais de um produto, a iniciativa da imersão é o tronco e cada produto é derivado dela para o próprio repositório (`iniciativa.py derivar`). Artefatos herdados não são alterados no produto. Um produto lê do outro apenas o `interface.md`.
 10. **Formato.** Artefatos em português do Brasil, em Markdown, seguindo o modelo em `assets/` da skill. Gherkin com `# language: pt`.
+11. **Frentes.** Cada frente atualiza só a própria seção de `contexto.md`. Documentos de `produto/` derivam dos artefatos, começam por um Brief (leitor, decisão pedida, extensão) e levam carimbo de base (`iniciativa.py carimbar`). Valores financeiros e datas só com fonte ou confirmação; sem dado, `[pendente de dados]`.
 
 Os caminhos `assets/` e `scripts/` citados nas skills são relativos à pasta da skill. Neste repositório, os mesmos scripts também estão em `scripts/`, na raiz.
 
@@ -56,9 +61,13 @@ iniciativas/<slug>/
 ├── aprovacoes.md          aprovações, etapas opcionais e alterações
 ├── revisoes.md            pareceres da revisão independente
 ├── 01-discovery.md … 08-experimentos.md
+├── produto/               frente de Produto: one-pager, business-case, roadmap, resumo-executivo e decisoes/DEC-NN-<slug>.md
 ├── partilha.md             só em imersão com vários produtos: o que cada produto herda
 ├── origem.json, interface.md, vizinhos/   só em produto derivado de uma imersão
-└── ajustes/               documentos da trilha pocket
+├── ajustes/               documentos da trilha pocket
+└── historico.jsonl, ia.json, .ia-logs/   gerados pela interface local (`scripts/interface.py`); fora do versionamento
 ```
+
+Interface local (opcional): `python3 scripts/interface.py`; ver `docs/interface.md`. Ela aciona CLIs de IA, mas as regras acima valem igual: a aprovação continua humana.
 
 Insumos podem conter dados confidenciais. `00-insumos/` não é versionado; a exceção é a iniciativa de exemplo, que é fictícia.

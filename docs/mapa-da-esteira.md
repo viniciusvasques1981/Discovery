@@ -55,12 +55,100 @@ Componentes transversais:
 | Componente | Tipo | Função | Skill | Agente |
 | :--- | :--- | :--- | :--- | :--- |
 | Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](../skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](../agents/artifact-reviewer.md) |
+| Preparação da imersão | Skill | Cria a iniciativa e as pastas de insumos: entrevistas, documentos, vídeos, imagens e textos | [`immersion-folder-setup`](../skills/immersion-folder-setup/SKILL.md) | — |
 | Ajuste pequeno (trilha pocket) | Skill | Ajuste pequeno em um único documento curto | [`pocket-feature-frame`](../skills/pocket-feature-frame/SKILL.md) | — |
 | Orquestração | Skill | Define a trilha, delega cada módulo, aciona verificação e revisão e registra as aprovações | [`esteira-orchestration`](../skills/esteira-orchestration/SKILL.md) | — |
 | Alinhamento entre produtos | Skill | Em imersões com mais de um produto: publica a interface do produto, lê a dos vizinhos e trata dependências e sobreposições | [`cross-product-alignment`](../skills/cross-product-alignment/SKILL.md) | — |
 | Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](../skills/get-more-perspectives/SKILL.md) | — |
 | Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md) | — |
+| Comunicação e decisão (frente de Produto) | Skills | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`doc-brief`](../skills/doc-brief/SKILL.md), [`product-one-pager`](../skills/product-one-pager/SKILL.md), [`business-case`](../skills/business-case/SKILL.md), [`decision-memo`](../skills/decision-memo/SKILL.md), [`roadmap-narrative`](../skills/roadmap-narrative/SKILL.md), [`executive-summary`](../skills/executive-summary/SKILL.md) | — |
 <!-- /gerado:transversais-mapa -->
+
+## Frentes paralelas: Design e Produto
+
+A esteira atende duas funções sobre a mesma iniciativa. A **trilha** (pocket, expressa, completa) mede o tamanho da demanda; a **frente** indica quem produz cada artefato. As frentes são um eixo independente: qualquer trilha pode ser conduzida por uma ou por ambas.
+
+```mermaid
+flowchart LR
+    subgraph T[Tronco partilhado]
+        M0[0 Insumos] --> M1[1 Discovery] --> M2[2 Estratégia]
+    end
+    M2 --> D3[3 Modelagem]:::d
+    M2 --> P1[One-Pager, Business Case benefício, Decision Memos]:::p
+    D3 --> M4{4 Feature Frame}
+    P1 --> M4
+    M4 --> D5[5 Prototipação, 5B]:::d
+    M4 --> P2[Roadmap, Business Case custo e retorno]:::p
+    D5 --> M6{6 Handoff}
+    P2 --> M6
+    M6 --> M78[7 Medição, 8 Experimentação]
+    classDef d fill:#e8f0fe,stroke:#4a6fa5
+    classDef p fill:#e6f4ea,stroke:#4f8a5b
+```
+
+Azul: frente de Design. Verde: frente de Produto. Losangos: pontos de convergência, em que as duas frentes aprovam. O Resumo Executivo pode ser elaborado ao fim de cada bloco de revisão (módulos 2, 4, 6 e 8).
+
+### O que é partilhado e o que é exclusivo
+
+Um componente é **partilhado** quando as duas funções contribuem para o conteúdo do artefato e **exclusivo** quando só uma o produz e a outra apenas o lê. A classificação é uma proposta e fica em `esteira.json > frentes` de cada módulo e componente; ajuste-a conforme a divisão de trabalho da sua equipe. Agentes e skills ordenados da maior para a menor partilha:
+
+<!-- gerado:partilha-mapa -->
+| Componente | Tipo | Design | Produto | Situação |
+| :--- | :--- | :--- | :--- | :--- |
+| [`source-documentalist`](../agents/source-documentalist.md) | Agente | ● | ● | Partilhado |
+| [`discovery-strategist`](../agents/discovery-strategist.md) | Agente | ● | ● | Partilhado |
+| [`experience-modeler`](../agents/experience-modeler.md) | Agente | ● | ● | Partilhado |
+| [`handoff-tech-lead`](../agents/handoff-tech-lead.md) | Agente | ● | ● | Partilhado |
+| [`growth-analyst`](../agents/growth-analyst.md) | Agente | ● | ● | Partilhado |
+| [`artifact-reviewer`](../agents/artifact-reviewer.md) | Agente | ● | ● | Partilhado |
+| [`source-intake-documentation`](../skills/source-intake-documentation/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`discovery-product-strategy`](../skills/discovery-product-strategy/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`hypothesis-validation-research`](../skills/hypothesis-validation-research/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`behavioral-modeling-feature-framing`](../skills/behavioral-modeling-feature-framing/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`technical-feasibility-check`](../skills/technical-feasibility-check/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`technical-handoff-prompt-engineering`](../skills/technical-handoff-prompt-engineering/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`behavioral-analytics-ux-fixes`](../skills/behavioral-analytics-ux-fixes/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`behavioral-experimentation-cro`](../skills/behavioral-experimentation-cro/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`artifact-evidence-review`](../skills/artifact-evidence-review/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`immersion-folder-setup`](../skills/immersion-folder-setup/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`pocket-feature-frame`](../skills/pocket-feature-frame/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`esteira-orchestration`](../skills/esteira-orchestration/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`cross-product-alignment`](../skills/cross-product-alignment/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`get-more-perspectives`](../skills/get-more-perspectives/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`match-my-writing-style`](../skills/match-my-writing-style/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`interface-designer`](../agents/interface-designer.md) | Agente | ● | — | Exclusivo de Design |
+| [`systemic-ui-interaction-design`](../skills/systemic-ui-interaction-design/SKILL.md) | Skill | ● | — | Exclusivo de Design |
+| [`prototype-usability-testing`](../skills/prototype-usability-testing/SKILL.md) | Skill | ● | — | Exclusivo de Design |
+| [`doc-brief`](../skills/doc-brief/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`product-one-pager`](../skills/product-one-pager/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`business-case`](../skills/business-case/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`decision-memo`](../skills/decision-memo/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`roadmap-narrative`](../skills/roadmap-narrative/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`executive-summary`](../skills/executive-summary/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+<!-- /gerado:partilha-mapa -->
+
+Observações sobre a classificação proposta:
+
+- A frente de Produto não tem agente próprio. Os documentos leem poucos arquivos, derivam de artefatos já aprovados e dependem de diálogo com o decisor; pelos critérios da seção "Skill ou agente", são skills.
+- A frente de Design tem como exclusivos os Módulos 3, 5 e 5B. O Módulo 3 é partilhado em parte: a Árvore de Oportunidades (3B) e o Módulo 4 usam a mesma skill e o mesmo agente em ambas as frentes.
+- Os módulos 7 e 8 são partilhados porque o diagnóstico alimenta correções de interface (Design) e decisões de priorização e experimento (Produto).
+
+### Documentos da frente de Produto
+
+Derivam dos artefatos dos módulos. Cada um começa por um Brief (leitor, decisão pedida e extensão) e leva um carimbo de base: o script avisa quando um artefato de origem muda depois do documento.
+
+<!-- gerado:documentos-produto-mapa -->
+| Documento | Skill | Quando | Lê | Artefato | Pergunta que responde |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Brief do documento | [`doc-brief`](../skills/doc-brief/SKILL.md) | Antes de qualquer documento da frente de Produto | — | bloco `## Brief` de cada documento | Quem lê, o que decide e quanto cabe? |
+| One-Pager | [`product-one-pager`](../skills/product-one-pager/SKILL.md) | Após o Módulo 2 | 01-discovery.md, 02-estrategia.md | `produto/one-pager.md` | Vale investir nesta aposta? |
+| Business Case | [`business-case`](../skills/business-case/SKILL.md) | Benefício após o Módulo 2; custo e retorno após o Módulo 4 | 02-estrategia.md, 04-feature-frames.md | `produto/business-case.md` | O benefício justifica o custo? |
+| Decision Memo (com trade-off) | [`decision-memo`](../skills/decision-memo/SKILL.md) | Em cada decisão com mais de uma opção viável | O artefato que originou a decisão | `produto/decisoes/DEC-NN-<slug>.md` | O que foi decidido, por quem, o que se perde e se pode ser desfeito? |
+| Roadmap Narrative | [`roadmap-narrative`](../skills/roadmap-narrative/SKILL.md) | Após o Módulo 4 | 02-estrategia.md, 04-feature-frames.md | `produto/roadmap.md` | Em que ordem e por quê, sem prometer datas? |
+| Resumo Executivo | [`executive-summary`](../skills/executive-summary/SKILL.md) | Ao fim de cada bloco (módulos 2, 4, 6 e 8) ou sob demanda | contexto.md e o artefato do bloco | `produto/resumo-executivo.md` | Qual é a conclusão e o que se pede? |
+<!-- /gerado:documentos-produto-mapa -->
+
+Regras de conferência (`iniciativa.py verificar`): Brief completo; carimbo de base; Key Results e Feature Frames citados existem; One-Pager e Resumo dentro da extensão; linhas de Benefício, Custo e Retorno com fonte ou `[pendente de dados]`; "Agora" do Roadmap igual ao MVP e nenhuma data sem confirmação; Decision Memo com pelo menos duas opções, trade-off, reversibilidade e, se aprovado, registro em `aprovacoes.md`.
 
 ## Etapa 0: entrada de insumos
 
@@ -182,6 +270,7 @@ Aplicação:
 | `experience-modeler`, `interface-designer` | Agente | Caso mais fraco: insumos pequenos e validações frequentes com o usuário. Mantidos por uniformidade e porque, no Copilot, agentes funcionam como modos selecionáveis. Podem ser dispensados usando as skills diretamente |
 | `get-more-perspectives` | Skill | Método reutilizável; os pareceres são gerados em subagentes separados quando disponíveis, para preservar a independência |
 | `match-my-writing-style` | Skill | Instrução permanente de estilo; não há tarefa a delegar |
+| Skills de comunicação e decisão (frente de Produto) | Skill | Leem poucos artefatos já aprovados, dialogam com quem decide e não exigem independência de quem produziu; um contexto separado só acrescentaria custo |
 
 ## Passagem de contexto (Regra de Ouro)
 

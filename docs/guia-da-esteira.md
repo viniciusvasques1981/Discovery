@@ -141,6 +141,7 @@ O texto acima reproduz o guia original. O repositório acrescenta:
 
 | Acréscimo | Tipo | Impacto no cronograma de 2 dias |
 | :---- | :---- | :---- |
+| Preparação da imersão (`iniciativa.py iniciar`: cria a iniciativa e as pastas de entrevistas, documentos, vídeos e imagens) | No início de toda imersão, antes de receber material | Um comando, sem leitura do modelo |
 | Etapa 0 — Entrada de insumos (áudio, vídeo, imagens, documentos, protótipos e boards) | Quando há material que não está em texto | Depende do volume; pode ocorrer durante a imersão |
 | Módulo 7 — Medição e Módulo 8 — Experimentação | Ciclo pós-entrega | Nenhum: ocorrem após a entrega |
 | Etapa 2B — Validação de Hipóteses | Opcional | Dias; ocorre fora da imersão |
@@ -150,5 +151,6 @@ O texto acima reproduz o guia original. O repositório acrescenta:
 | Plano de instrumentação e dados pessoais nos Módulos 1 e 6 | Obrigatório | Baixo |
 | Revisão independente e aprovador por módulo | Obrigatório | Baixo |
 | Vários produtos por imersão, com separação na entrada do Módulo 4 | Quando aplicável | Nenhum na imersão; cada produto segue em repositório próprio |
+| Frentes paralelas de Design e de Produto, com documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo) | Opcional, pela frente de Produto | Nenhum na imersão; os documentos derivam dos módulos e são elaborados nas janelas entre eles |
 
 A trilha expressa (Módulos 1 a 6, sem etapas opcionais) mantém o cronograma do guia. Detalhes em [mapa-da-esteira.md](mapa-da-esteira.md).

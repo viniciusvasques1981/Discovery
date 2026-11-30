@@ -30,6 +30,7 @@ DIST = ROOT / "dist"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 REGION_RE = re.compile(r"(<!-- gerado:([a-z-]+) -->\n)(.*?)(<!-- /gerado:\2 -->)", re.S)
 AGENT_SUFFIXES = ("-strategist", "-modeler", "-designer", "-lead", "-analyst", "-orchestrator", "-reviewer")
+FRENTES = {"design", "produto"}
 
 # Arquivos que contêm tabelas geradas a partir de esteira.json
 GENERATED_FILES = ["AGENTS.md", "README.md", "docs/mapa-da-esteira.md", "skills/esteira-orchestration/SKILL.md"]
@@ -82,7 +83,46 @@ def render(view: str, reg: dict) -> str:
         rows = [[_label(m), _names(m["agentes"], "agent", None), _names(m["skills"], "skill", None), _files(m["artefatos"]),
                  "Sim" if m["revisao"] else "—", m["aprovador"]] for m in mods]
         return _table(["Módulo / Etapa", "Agente", "Skill", "Artefato", "Revisão independente", "Aprovador padrão"], rows)
+    base = view.rsplit("-", 1)[0] if view.endswith(("-mapa", "-readme")) else view
+    prefix = "../" if view.endswith("-mapa") else "" if view.endswith("-readme") else None
+    if base == "partilha":
+        return _table(["Componente", "Tipo", "Design", "Produto", "Situação"], _partilha_rows(reg, prefix))
+    if base == "documentos-produto" and prefix is None:
+        # versão compacta para a skill de orquestração, que é carregada em toda iniciativa
+        rows = [[d["documento"], _names([d["skill"]], "skill", None), d["quando"]] for d in reg["documentos_produto"]]
+        return _table(["Documento", "Skill", "Quando"], rows)
+    if base == "documentos-produto":
+        rows = [[d["documento"], _names([d["skill"]], "skill", prefix), d["quando"], d["le"], _files([d["artefato"]]) if "`" not in d["artefato"] else d["artefato"], d["responde"]]
+                for d in reg["documentos_produto"]]
+        return _table(["Documento", "Skill", "Quando", "Lê", "Artefato", "Pergunta que responde"], rows)
     raise KeyError(view)
+
+
+def frentes_por_componente(reg: dict) -> dict[str, dict[str, set[str]]]:
+    """Frentes que usam cada skill e cada agente: união das frentes dos módulos e componentes que os citam."""
+    uso: dict[str, dict[str, set[str]]] = {"skill": {}, "agent": {}}
+    for g in reg["modulos"] + reg["transversais"]:
+        for s in g["skills"]:
+            uso["skill"].setdefault(s, set()).update(g["frentes"])
+        for a in g["agentes"]:
+            uso["agent"].setdefault(a, set()).update(g["frentes"])
+    return uso
+
+
+def _partilha_rows(reg: dict, prefix: str | None) -> list[list[str]]:
+    uso = frentes_por_componente(reg)
+    rows: list[tuple[int, list[str]]] = []
+    for kind, tipo in (("agent", "Agente"), ("skill", "Skill")):
+        for name, fr in uso[kind].items():
+            if fr == FRENTES:
+                rank, situacao = 0, "Partilhado"
+            elif fr == {"design"}:
+                rank, situacao = 1, "Exclusivo de Design"
+            else:
+                rank, situacao = 2, "Exclusivo de Produto"
+            rows.append((rank, [_names([name], kind, prefix), tipo, "●" if "design" in fr else "—", "●" if "produto" in fr else "—", situacao]))
+    rows.sort(key=lambda r: r[0])
+    return [r for _, r in rows]
 
 
 def regenerate(text: str, reg: dict) -> str:
@@ -173,6 +213,18 @@ def validate() -> int:
         errors.append(f"esteira.json: agente '{name}' referenciado e inexistente")
     for name in sorted(set(reg["modelos"]["papeis"]) ^ agent_names):
         errors.append(f"esteira.json > modelos.papeis: divergência com agents/ em '{name}'")
+
+    # frentes (Design e Produto)
+    for g in reg["modulos"] + reg["transversais"]:
+        label = g.get("id") or g["nome"]
+        fr = g.get("frentes")
+        if not fr or not set(fr) <= FRENTES:
+            errors.append(f"esteira.json: '{label}' sem `frentes` válidas (use {sorted(FRENTES)})")
+    for d in reg.get("documentos_produto", []):
+        if d["skill"] not in reg["skills"]:
+            errors.append(f"esteira.json > documentos_produto: skill '{d['skill']}' inexistente")
+        elif not any(d["skill"] in t["skills"] and t["frentes"] == ["produto"] for t in reg["transversais"]):
+            errors.append(f"esteira.json > documentos_produto: '{d['skill']}' deve estar em um componente exclusivo da frente de Produto")
 
     # skills
     first_segments = {n.split("-")[0] + "-" for n in skill_names}

@@ -1,18 +1,26 @@
-# Módulo 7 — Diagnóstico Comportamental
+# Módulo 8 — Experimentos
 
-## Diagnóstico
+## Experimento 1 — Redução de atraso por impacto de alteração
 
-A operação apresenta sinais de baixa sincronização comportamental entre planejamento e execução. A ausência de uma visão compartilhada faz com que cada função interprete o status de forma diferente, o que reforça a dependência de reuniões manuai e planilhas.
+**Hipótese:** se a alteração de projeto for visualizada com impacto de cronograma, a equipe responderá antes e reduzirá atrasos.
 
-## Achados
+**Métrica guardiã:** tempo médio de resposta à alteração.
 
-- atrasos de cronograma não são percebidos na mesma janela por fábrica e obra
-- alterações de projeto chegam atrasadas para o canteiro
-- a visualização de material indisponível é insuficiente na prática operacional
+**Design:** A/B ou teste antes/depois em um cenário simulado.
 
-## Correções sugeridas
+## Experimento 2 — Redução de paradas por falta de material
 
-- painel único para os líderes operacionais
-- alertas claros por frente e material
-- integração simples de bases de referência para reduzir ambiguidades
+**Hipótese:** se o rastreio de materiais for centralizado, a indisponibilidade será percebida mais cedo.
+
+**Métrica guardiã:** número de paradas por indisponibilidade.
+
+## Experimento 3 — Balanceamento de equipes
+
+**Hipótese:** se o sequenciamento for mais transparente, a produtividade da equipe aumentará.
+
+**Métrica guardiã:** tempo de ociosidade e turnover por frente.
+
+## Conclusão fictícia
+
+Os experimentos devem ser conduzidos após a entrega do MVP, com foco em melhorar resposta de mudança e rastreabilidade operacional.
 

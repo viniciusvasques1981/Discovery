@@ -6,6 +6,7 @@ trechos citados, copiar Out of Scope e Por quê para o handoff e conferir a
 consistência dos artefatos.
 
 Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores):
+    iniciativa.py iniciar   <dir> [--nome "Nome"]  cria a iniciativa e as pastas de insumos (entrevistas, documentos, videos, imagens)
     iniciativa.py inventariar <dir>               relaciona originais e textos citáveis em 00-insumos/INVENTARIO.md
     iniciativa.py numerar   <dir>                 numera as linhas de 00-insumos/ em 00-insumos/numerados/
     iniciativa.py citar     <dir> D1:L0012 ...    exibe as linhas citadas (aceita faixas: D1:L0012-L0015)
@@ -13,6 +14,7 @@ Uso (o diretório é a pasta da iniciativa, ex.: iniciativas/portal-fornecedores
     iniciativa.py citar     <dir> --nao-citadas   exibe as linhas dos insumos que nenhuma evidência cita
     iniciativa.py montar    <dir> [--checar]      preenche os blocos derivados de 06-handoff.md
     iniciativa.py verificar <dir>                 confere os artefatos; sai com código 1 se houver erro
+    iniciativa.py carimbar  <dir> <doc> [fontes]  grava em um documento de produto/ a versão (hash) dos artefatos de que deriva
 
 Imersão com mais de um produto (o tronco é a iniciativa no repositório da imersão):
     iniciativa.py derivar   <tronco> <produto> <destino>   cria a instância do produto a partir do tronco
@@ -30,9 +32,14 @@ TEXT_EXT = {".md", ".txt", ".vtt", ".srt", ".csv", ".tsv", ".log"}
 REF_RE = re.compile(r"D(\d+):L(\d+)(?:-L?(\d+))?")
 EVID_RE = re.compile(r"\bE\d{3}\b")
 MAX_LINE = 320
+BASE_RE = re.compile(r"^> \*\*Base:\*\*[ \t]*(.*)$", re.M)
+FONTE_RE = re.compile(r"([\w./-]+\.md)@([0-9a-f]{8})")
+DATA_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b|\b[TQ][1-4]\b")
+FONTE_VALOR_RE = re.compile(r"E\d{3}|\[(?:pendente de dados|inferência|informado[^\]]*)\]|\b0\d[a-z]?-[a-z-]+\.md")
 
 PLACEHOLDERS = re.compile(
-    r"\[(?:título|nome|slug|iniciativa|limite(?: verificável)?|estado inicial|ação|resultado observável|objetivo|n)\]"
+    r"\[(?:título|nome|slug|iniciativa|limite(?: verificável)?|estado inicial|ação|resultado observável|objetivo|n"
+    r"|leitor|decisão ou ação|extensão|texto|decisor|critério|opção [A-Z]|responsável)\]"
     r"|\b(?:KR|FF-|J|P|S|H|T-|AJ-)_(?![A-Za-z0-9])|(?<![=\w])AAAA-MM-DD|\[NN\]"
 )
 
@@ -287,10 +294,12 @@ def verificar(root: Path) -> int:
     exists = lambda n: (root / n).exists()
 
     artefatos = sorted(p for p in root.glob("*.md") if re.match(r"\d\d", p.name) or p.name in ("contexto.md", "evidencias.md"))
+    artefatos += sorted((root / "produto").rglob("*.md")) if (root / "produto").is_dir() else []
+    rel = lambda p: str(p.relative_to(root))
     for p in artefatos:
         hits = sorted(set(PLACEHOLDERS.findall(read(p))))
         if hits:
-            err.append(f"{p.name}: campos do modelo não preenchidos: {', '.join(hits[:6])}")
+            err.append(f"{rel(p)}: campos do modelo não preenchidos: {', '.join(hits[:6])}")
     done.append(f"campos de modelo em {len(artefatos)} artefatos")
 
     # evidências
@@ -312,7 +321,7 @@ def verificar(root: Path) -> int:
                 continue
             unknown = sorted(set(EVID_RE.findall(read(p))) - evid_ids)
             if unknown:
-                err.append(f"{p.name}: cita evidência inexistente: {', '.join(unknown[:6])}")
+                err.append(f"{rel(p)}: cita evidência inexistente: {', '.join(unknown[:6])}")
         done.append(f"{len(evid_ids)} evidências e suas referências")
     elif exists("01-discovery.md"):
         warn.append("evidencias.md ausente: a origem dos itens não pôde ser conferida")
@@ -400,6 +409,7 @@ def verificar(root: Path) -> int:
 
     verificar_insumos(root, err, warn, done)
     verificar_produtos(root, err, warn, done)
+    verificar_documentos_produto(root, err, warn, done)
 
     if exists("contexto.md"):
         size = len(read(root / "contexto.md"))
@@ -414,6 +424,172 @@ def verificar(root: Path) -> int:
         print(f"ok     {d}")
     print(f"\n{len(err)} erro(s), {len(warn)} aviso(s)")
     return 1 if err else 0
+
+
+# ---------------------------------------------------------------- documentos de produto (frente de Produto)
+
+def _hash8(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def carimbar(root: Path, args: list[str]) -> int:
+    """Grava no documento a linha `> **Base:**` com o hash de cada artefato de origem."""
+    if not args:
+        print("Uso: iniciativa.py carimbar <dir> <documento> [artefato-de-origem ...]", file=sys.stderr)
+        return 2
+    doc = root / args[0]
+    if not doc.is_file():
+        print(f"Documento não encontrado: {doc}", file=sys.stderr)
+        return 1
+    text = read(doc)
+    atual = BASE_RE.search(text)
+    fontes = args[1:] or (sorted({f for f, _ in FONTE_RE.findall(atual.group(1))}) if atual else [])
+    if not fontes:
+        print("Informe os artefatos de origem na primeira vez (ex.: 02-estrategia.md 04-feature-frames.md).", file=sys.stderr)
+        return 2
+    faltam = [f for f in fontes if not (root / f).is_file()]
+    if faltam:
+        print(f"Artefato de origem inexistente: {', '.join(faltam)}", file=sys.stderr)
+        return 1
+    linha = "> **Base:** " + ", ".join(f"{f}@{_hash8(root / f)}" for f in fontes)
+    if atual:
+        text = BASE_RE.sub(lambda _: linha, text, count=1)
+    else:
+        text = re.sub(r"^(# .+\n)", lambda m: m.group(1) + "\n" + linha + "\n", text, count=1, flags=re.M)
+    doc.write_text(text, encoding="utf-8")
+    print(f"carimbado  {args[0]}: {', '.join(fontes)}")
+    return 0
+
+
+def _palavras(text: str) -> int:
+    """Palavras do corpo: exclui título, linha Base, seção Brief e linhas de tabela vazia."""
+    text = BASE_RE.sub("", text)
+    brief = _section(text, "Brief")
+    if brief:
+        text = text.replace(brief, "")
+    text = re.sub(r"^#+ .*$|^\|[\s:|-]+\|$", "", text, flags=re.M)
+    return len(re.findall(r"\w+", text))
+
+
+def _linhas_de_dados(secao: str) -> list[str]:
+    """Linhas de tabela que não são cabeçalho nem separador."""
+    linhas = secao.splitlines()
+    out = []
+    for i, l in enumerate(linhas):
+        if not l.startswith("|") or re.fullmatch(r"\|[\s:|-]+\|", l):
+            continue
+        if i + 1 < len(linhas) and re.fullmatch(r"\|[\s:|-]+\|", linhas[i + 1]):
+            continue
+        out.append(l)
+    return out
+
+
+def _campo(secao: str, nome: str) -> str:
+    m = re.search(rf"\|\s*\*\*{re.escape(nome)}\*\*\s*\|\s*(.*?)\s*\|\s*$", secao, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def verificar_documentos_produto(root: Path, err: list[str], warn: list[str], done: list[str]) -> None:
+    pasta = root / "produto"
+    docs = sorted(pasta.rglob("*.md")) if pasta.is_dir() else []
+    if not docs:
+        return
+    krs = set(strategy(root)["krs"])
+    frames = feature_frames(root)
+    ffs, mvp = {f["id"] for f in frames}, {f["id"] for f in frames if f["mvp"]}
+    aprov = read(root / "aprovacoes.md") if (root / "aprovacoes.md").exists() else ""
+
+    for p in docs:
+        r, text = str(p.relative_to(root)), read(p)
+
+        brief = _section(text, "Brief")
+        for campo in ("Leitor", "Decisão ou ação pedida", "Extensão"):
+            if not _campo(brief, campo):
+                err.append(f"{r}: Brief sem '{campo}'")
+
+        base = BASE_RE.search(text)
+        fontes = FONTE_RE.findall(base.group(1)) if base else []
+        if not fontes:
+            err.append(f"{r}: sem carimbo de base (execute: iniciativa.py carimbar {root} {r} <artefatos de origem>)")
+        for f, h in fontes:
+            if not (root / f).is_file():
+                err.append(f"{r}: artefato de base inexistente: {f}")
+            elif _hash8(root / f) != h:
+                warn.append(f"{r}: {f} mudou depois do carimbo; revise o documento e execute: iniciativa.py carimbar")
+
+        if krs:
+            for k in sorted(set(re.findall(r"\bKR\d+\b", text)) - krs):
+                err.append(f"{r}: cita {k}, que não existe em 02-estrategia.md")
+        if ffs:
+            for f in sorted(set(re.findall(r"\bFF-\d+\b", text)) - ffs):
+                err.append(f"{r}: cita {f}, que não existe em 04-feature-frames.md")
+
+        nome = p.name
+        if nome == "one-pager.md":
+            for s in ("Problema", "Para quem", "Proposta", "Como saberemos que funcionou", "Riscos e o que ainda não sabemos", "Decisão pedida"):
+                if not _section(text, s).strip():
+                    err.append(f"{r}: seção '{s}' vazia ou ausente")
+            n = _palavras(text)
+            if n > 350:
+                warn.append(f"{r}: {n} palavras fora do Brief; uma página tem cerca de 350")
+
+        elif nome == "business-case.md":
+            for s in ("Benefício", "Custo", "Retorno"):
+                for linha in _linhas_de_dados(_section(text, s)):
+                    if not FONTE_VALOR_RE.search(linha):
+                        celula = linha.strip("| ").split("|")[0].strip()
+                        err.append(f"{r}: '{celula}' em {s} sem evidência, arquivo de origem ou marca [pendente de dados]/[inferência]/[informado por …]")
+
+        elif nome == "roadmap.md":
+            for i, linha in enumerate(text.splitlines(), 1):
+                if BASE_RE.match(linha):
+                    continue
+                if DATA_RE.search(linha) and "[data confirmada por" not in linha:
+                    err.append(f"{r}: linha {i} traz data sem '[data confirmada por <nome>]'")
+            agora: set[str] = set()
+            for linha in _linhas_de_dados(_section(text, "Horizontes")):
+                if re.match(r"\|\s*Agora\s*\|", linha):
+                    agora |= set(re.findall(r"FF-\d+", linha))
+            if mvp:
+                for f in sorted(mvp - agora):
+                    err.append(f"{r}: {f} está no MVP e não aparece em 'Agora'")
+                for f in sorted(agora - mvp):
+                    err.append(f"{r}: {f} está em 'Agora' e não está no MVP")
+
+        elif nome == "resumo-executivo.md":
+            resumo = _section(text, "Resumo")
+            for marca in ("**Conclusão:**", "**Decisão pedida:**"):
+                if marca not in resumo:
+                    err.append(f"{r}: Resumo sem {marca}")
+            n = len(re.findall(r"\w+", resumo))
+            if n > 250:
+                warn.append(f"{r}: Resumo com {n} palavras; o limite é 250")
+            if not (EVID_RE.search(resumo) or re.search(r"\b(?:KR\d+|FF-\d+)\b", resumo)):
+                warn.append(f"{r}: Resumo sem evidência, Key Result ou Feature Frame citado")
+
+        elif p.parent.name == "decisoes":
+            m = re.match(r"(DEC-\d+)-[a-z0-9-]+\.md$", nome)
+            if not m:
+                err.append(f"{r}: nome fora do padrão DEC-NN-<slug>.md")
+                continue
+            opcoes = [l for l in _linhas_de_dados(_section(text, "Opções")) if re.match(r"\|\s*[A-Z]\s*—", l)]
+            if len(opcoes) < 2:
+                err.append(f"{r}: {len(opcoes)} opção(ões); o mínimo é 2")
+            decisao = _section(text, "Decisão")
+            for campo in ("Escolha", "Decisor", "Critério"):
+                if not _campo(decisao, campo):
+                    err.append(f"{r}: Decisão sem '{campo}'")
+            if not re.sub(r"\s", "", _section(text, "O que se perde")):
+                err.append(f"{r}: 'O que se perde' vazio; o trade-off é obrigatório")
+            rev = _section(text, "Reversibilidade")
+            for campo in ("Reversível?", "Como saberemos que errou"):
+                if not _campo(rev, campo):
+                    err.append(f"{r}: Reversibilidade sem '{campo}'")
+            if _campo(decisao, "Situação").lower().startswith("aprovada") and m.group(1) not in aprov:
+                err.append(f"{r}: situação Aprovada, mas {m.group(1)} não consta em aprovacoes.md")
+
+    done.append(f"{len(docs)} documentos de produto: brief, carimbo, referências e regras de cada tipo")
 
 
 # ---------------------------------------------------------------- entrada de insumos
@@ -577,6 +753,11 @@ APROVACOES_VAZIO = """# Aprovações e Registro: {nome}
 ## Etapas opcionais
 
 | Etapa | Executada | Decisão de quem | Motivo / risco aceito |
+| :--- | :--- | :--- | :--- |
+
+## Decisões de produto
+
+| DEC | Decisão | Decisor | Data |
 | :--- | :--- | :--- | :--- |
 
 ## Alterações em artefatos já aprovados
@@ -877,13 +1058,77 @@ def verificar_produtos(root: Path, err: list[str], warn: list[str], done: list[s
         done.append(f"mapa de partilha: {len(mapa['produtos'])} produtos, {len(mapa['itens'])} itens, {len(mapa['estagios'])} estágios")
 
 
+# ---------------------------------------------------------------- iniciar
+
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}$")
+PASTAS_ORIGINAIS = ("entrevistas", "documentos", "videos", "imagens")
+MODELOS_INICIAIS = ("contexto.md", "aprovacoes.md", "evidencias.md", "revisoes.md")
+
+
+def _pasta_modelos() -> Path | None:
+    aqui = Path(__file__).resolve().parent
+    for c in (aqui.parent / "templates", aqui.parent / "assets"):
+        if all((c / m).is_file() for m in MODELOS_INICIAIS):
+            return c
+    return None
+
+
+def iniciar(root: Path, nome: str = "") -> int:
+    """Cria a pasta de uma iniciativa com os modelos iniciais e a estrutura de 00-insumos/."""
+    slug = root.name
+    if not SLUG_RE.match(slug):
+        print("O nome da pasta deve ter minúsculas, números e hífen (ex.: portal-fornecedores).", file=sys.stderr)
+        return 2
+    modelos = _pasta_modelos()
+    if modelos is None:
+        print("Modelos não encontrados (templates/ ou assets/ ao lado de scripts/).", file=sys.stderr)
+        return 1
+    nome = nome.strip() or slug.replace("-", " ").capitalize()
+    from datetime import date
+    hoje = date.today().isoformat()
+    criados: list[str] = []
+    root.mkdir(parents=True, exist_ok=True)
+    for m in MODELOS_INICIAIS:
+        dest = root / m
+        if dest.exists():
+            continue
+        t = read(modelos / m)
+        for a, b in (("[nome]", nome), ("[iniciativa]", nome), ("[slug]", slug), ("[responsável]", "a definir"), ("AAAA-MM-DD", hoje)):
+            t = t.replace(a, b)
+        dest.write_text(t, encoding="utf-8")
+        criados.append(m)
+    for pasta in PASTAS_ORIGINAIS:
+        d = root / "00-insumos" / "originais" / pasta
+        d.mkdir(parents=True, exist_ok=True)
+        if not (d / ".gitkeep").exists():
+            (d / ".gitkeep").write_text("", encoding="utf-8")
+            criados.append(f"00-insumos/originais/{pasta}/")
+    if not criados:
+        print(f"Nada a criar: {root} já tem a estrutura.")
+        return 0
+    for c in criados:
+        print(f"criado  {c}")
+    print()
+    print("Onde colocar o material:")
+    print("  00-insumos/originais/entrevistas/   gravações de entrevista (áudio e vídeo) e transcrições brutas")
+    print("  00-insumos/originais/documentos/    PDF, Word, apresentações, planilhas")
+    print("  00-insumos/originais/videos/        vídeos de workshop, de sessões e de demonstração")
+    print("  00-insumos/originais/imagens/       fotos de quadro, wireframes, desenhos de tela")
+    print("  00-insumos/<nome>.md                texto citável (insumo já em texto ou derivado de um original)")
+    print("Depois: iniciativa.py inventariar " + str(root))
+    return 0
+
+
 def main() -> int:
     args = sys.argv[1:]
-    comandos = ("inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos")
+    comandos = ("iniciar", "inventariar", "numerar", "citar", "montar", "verificar", "derivar", "publicar", "vizinhos", "carimbar")
     if len(args) < 2 or args[0] not in comandos:
         print(__doc__)
         return 2
     root = Path(args[1])
+    if args[0] == "iniciar":
+        nome = args[args.index("--nome") + 1] if "--nome" in args and args.index("--nome") + 1 < len(args) else ""
+        return iniciar(root, nome)
     if not root.is_dir():
         print(f"Iniciativa não encontrada: {root}", file=sys.stderr)
         return 1
@@ -904,6 +1149,8 @@ def main() -> int:
         return publicar(root, "--checar" in args[2:])
     if args[0] == "vizinhos":
         return vizinhos(root)
+    if args[0] == "carimbar":
+        return carimbar(root, args[2:])
     return verificar(root)
 
 

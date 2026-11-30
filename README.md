@@ -33,12 +33,59 @@ Componentes transversais:
 | Componente | Tipo | Função | Skill | Agente |
 | :--- | :--- | :--- | :--- | :--- |
 | Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](agents/artifact-reviewer.md) |
+| Preparação da imersão | Skill | Cria a iniciativa e as pastas de insumos: entrevistas, documentos, vídeos, imagens e textos | [`immersion-folder-setup`](skills/immersion-folder-setup/SKILL.md) | — |
 | Ajuste pequeno (trilha pocket) | Skill | Ajuste pequeno em um único documento curto | [`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md) | — |
 | Orquestração | Skill | Define a trilha, delega cada módulo, aciona verificação e revisão e registra as aprovações | [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | — |
 | Alinhamento entre produtos | Skill | Em imersões com mais de um produto: publica a interface do produto, lê a dos vizinhos e trata dependências e sobreposições | [`cross-product-alignment`](skills/cross-product-alignment/SKILL.md) | — |
 | Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | — |
 | Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | — |
+| Comunicação e decisão (frente de Produto) | Skills | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`doc-brief`](skills/doc-brief/SKILL.md), [`product-one-pager`](skills/product-one-pager/SKILL.md), [`business-case`](skills/business-case/SKILL.md), [`decision-memo`](skills/decision-memo/SKILL.md), [`roadmap-narrative`](skills/roadmap-narrative/SKILL.md), [`executive-summary`](skills/executive-summary/SKILL.md) | — |
 <!-- /gerado:transversais-readme -->
+
+## Frentes de Design e de Produto
+
+A esteira atende duas funções em paralelo sobre a mesma iniciativa. O tronco (módulos 0 a 2) e os módulos 4 e 6 são partilhados; a frente de Produto acrescenta documentos de comunicação e decisão (one-pager, business case, decision memo, roadmap, resumo executivo). A trilha (pocket, expressa, completa) mede o tamanho; a frente indica quem produz.
+
+Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira.json`.
+
+<!-- gerado:partilha-readme -->
+| Componente | Tipo | Design | Produto | Situação |
+| :--- | :--- | :--- | :--- | :--- |
+| [`source-documentalist`](agents/source-documentalist.md) | Agente | ● | ● | Partilhado |
+| [`discovery-strategist`](agents/discovery-strategist.md) | Agente | ● | ● | Partilhado |
+| [`experience-modeler`](agents/experience-modeler.md) | Agente | ● | ● | Partilhado |
+| [`handoff-tech-lead`](agents/handoff-tech-lead.md) | Agente | ● | ● | Partilhado |
+| [`growth-analyst`](agents/growth-analyst.md) | Agente | ● | ● | Partilhado |
+| [`artifact-reviewer`](agents/artifact-reviewer.md) | Agente | ● | ● | Partilhado |
+| [`source-intake-documentation`](skills/source-intake-documentation/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`hypothesis-validation-research`](skills/hypothesis-validation-research/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`technical-feasibility-check`](skills/technical-feasibility-check/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`technical-handoff-prompt-engineering`](skills/technical-handoff-prompt-engineering/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`behavioral-analytics-ux-fixes`](skills/behavioral-analytics-ux-fixes/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`behavioral-experimentation-cro`](skills/behavioral-experimentation-cro/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`immersion-folder-setup`](skills/immersion-folder-setup/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`cross-product-alignment`](skills/cross-product-alignment/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`interface-designer`](agents/interface-designer.md) | Agente | ● | — | Exclusivo de Design |
+| [`systemic-ui-interaction-design`](skills/systemic-ui-interaction-design/SKILL.md) | Skill | ● | — | Exclusivo de Design |
+| [`prototype-usability-testing`](skills/prototype-usability-testing/SKILL.md) | Skill | ● | — | Exclusivo de Design |
+| [`doc-brief`](skills/doc-brief/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`product-one-pager`](skills/product-one-pager/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`business-case`](skills/business-case/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`decision-memo`](skills/decision-memo/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`roadmap-narrative`](skills/roadmap-narrative/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+| [`executive-summary`](skills/executive-summary/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
+<!-- /gerado:partilha-readme -->
+
+## Interface local
+
+`python3 scripts/interface.py` abre uma interface em `127.0.0.1` com a jornada de cada iniciativa (status e pendências por etapa, atalhos para os artefatos), entrada de insumos, escolha da IA por etapa entre os CLIs já autenticados (Claude Code, Gemini CLI, Codex CLI, Copilot CLI) e histórico do que cada IA fez. Detalhes e limites: `docs/interface.md`.
 
 ## Trilhas
 

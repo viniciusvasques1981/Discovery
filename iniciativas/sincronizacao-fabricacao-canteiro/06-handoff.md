@@ -9,22 +9,22 @@
 
 ### ISSUE FF-01 — Painel de sincronização fábrica x canteiro
 
-**Por quê:**
-- O problema central é a baixa sincronização entre planejamento fabril e execução no canteiro.
-- Os OKRs do produto priorizam previsibilidade operacional, redução de atrasos e melhoria do controle de impactos.
+<!-- montar:por-que -->
+**Por quê:**  Contribui para KR2 (Taxa de atrasos por frente de trabalho).
+<!-- /montar:por-que -->
 
-**Escopo:**
-- Centralizar status de cronograma, produção e obra em um painel operacional.
-- Exibir sincronização por frente de trabalho e por status de liberação.
-- Apresentar origem dos dados e a última atualização conhecida.
+<!-- montar:escopo -->
+**Escopo:** Painel gerencial com leitura consolidada da sincronização entre fábrica e canteiro e acesso ao status por frente.
+<!-- /montar:escopo -->
 
 **Telas:** T-01, T-02, T-03
 
-**Out of Scope:**
-- automação completa de replanejamento
-- previsão avançada de demanda
-- integração profunda com todas as fontes operacionais de um único passo
-- dashboard executivo com regras de negócio não definidas pela operação
+<!-- montar:out-of-scope -->
+**Out of Scope** (transcrito do Feature Frame):
+
+- Não substitui todas as fontes de dados.
+- Não vai além de ingestão seletiva e visualização das informações disponíveis.
+<!-- /montar:out-of-scope -->
 
 **Critérios de aceite:**
 
@@ -55,21 +55,22 @@ Funcionalidade: painel de sincronização fábrica x canteiro
 
 ### ISSUE FF-02 — Impacto de alterações de projeto
 
-**Por quê:**
-- Alterações de projeto geram atraso e retrabalho quando não chegam em tempo real ao canteiro.
-- O produto precisa apoiar a decisão com impacto de cronograma, materiais e equipes.
+<!-- montar:por-que -->
+**Por quê:**  Contribui para KR1 (Tempo médio de resposta a alterações de projeto).
+<!-- /montar:por-que -->
 
-**Escopo:**
-- Registrar alterações com contexto de projeto, frente e impacto esperável.
-- Exibir o impacto em cronograma, materiais e equipes afetadas.
-- Indicar a necessidade de revisão de sequência e despacho.
+<!-- montar:escopo -->
+**Escopo:** Destacar as alterações registradas e seus impactos conhecidos em cronograma, materiais e frentes afetadas.
+<!-- /montar:escopo -->
 
 **Telas:** T-02, T-09
 
-**Out of Scope:**
-- cálculo de otimização automatizada de sequência
-- decisões de escopo sem registro formal
-- remoção automática de pendências não aprovadas
+<!-- montar:out-of-scope -->
+**Out of Scope** (transcrito do Feature Frame):
+
+- Não prevê alterações não registradas.
+- Não automatiza decisões de replanejamento.
+<!-- /montar:out-of-scope -->
 
 **Critérios de aceite:**
 
@@ -100,21 +101,22 @@ Funcionalidade: impacto de alterações de projeto
 
 ### ISSUE FF-03 — Status de componentes e ferramental
 
-**Por quê:**
-- A indisponibilidade de materiais, formas e gabaritos gera paradas intermitentes, ociosidade e turnover.
-- O rastreio precisa ser simples, confiável e ligado ao uso real por frente.
+<!-- montar:por-que -->
+**Por quê:**  Contribui para KR3 (Paradas intermitentes por indisponibilidade).
+<!-- /montar:por-que -->
 
-**Escopo:**
-- Exibir disponibilidade por material, forma e ferramental em cada frente.
-- Apresentar status de indisponibilidade, atraso e histórico de movimentação.
-- Assumir que a ação depende de identificação consistente de materiais e fontes.
+<!-- montar:escopo -->
+**Escopo:** Apresentar o status disponível de componentes, formas e ferramental por frente, condicionado à existência e à qualidade dos dados de origem.
+<!-- /montar:escopo -->
 
 **Telas:** T-03, T-06, T-09
 
-**Out of Scope:**
-- otimização automática de estoque
-- previsão de demanda de materiais por ciclo de produção
-- rastreio de embarque logístico completo
+<!-- montar:out-of-scope -->
+**Out of Scope** (transcrito do Feature Frame):
+
+- Não funciona sem identificadores consistentes e sem atualização das fontes.
+- Não otimiza estoque automaticamente.
+<!-- /montar:out-of-scope -->
 
 **Critérios de aceite:**
 
@@ -196,7 +198,10 @@ Funcionalidade: status de componentes e ferramental
 
 ```text
 # Contexto do produto
-O produto é um sistema de sincronização operacional entre fábrica e canteiro, com foco em visibilidade do cronograma, impacto de alterações, rastreio de componentes e redução de ociosidade por indisponibilidade de materiais e formas.
+# >>> montar:contexto-produto
+Por quê: 
+Visão: Para gestores de operações, diretores industriais e engenheiros de canteiro, cujo problema é a baixa sincronização entre a fabricação de elementos estruturais e a execução da montagem, o `SyncOps` é uma plataforma de gestão operacional que reduz atrasos, retrabalho e ociosidade por meio de visibilidade em tempo real, rastreabilidade de mudanças e priorização de sequenciamento.
+# <<< montar:contexto-produto
 
 # Stack e bibliotecas permitidas
 [lista a validar com o time técnico]. Não adicionar dependências fora desta lista sem aprovação.
@@ -213,10 +218,18 @@ O produto é um sistema de sincronização operacional entre fábrica e canteiro
 - dados de origem e última atualização devem ser exibidos
 - telas de dashboard não podem mostrar indicadores sem fonte e sem status claro
 
-# Limites de escopo
-- não implementar otimização avançada de agenda, previsão de demanda ou automação completa de logística
-- não assumir que o app operacional está no MVP sem decisão formal de escopo
-- não criar integrações que não estejam explicitamente aprovadas
+# Limites de escopo — não implementar
+# >>> montar:limites
+FF-01 — Painel de Sincronização Fábrica x Canteiro:
+- Não substitui todas as fontes de dados.
+- Não vai além de ingestão seletiva e visualização das informações disponíveis.
+FF-02 — Impacto de Alterações de Projeto:
+- Não prevê alterações não registradas.
+- Não automatiza decisões de replanejamento.
+FF-03 — Status de Componentes e Ferramental:
+- Não funciona sem identificadores consistentes e sem atualização das fontes.
+- Não otimiza estoque automaticamente.
+# <<< montar:limites
 
 # Definição de pronto
 Os cenários BDD de cada issue devem passar e o sistema deve manter rastreio de eventos e dados de origem.

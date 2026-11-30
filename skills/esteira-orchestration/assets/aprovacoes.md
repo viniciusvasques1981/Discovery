@@ -20,6 +20,14 @@ Etapa não executada é risco aceito: registrar quem decidiu e o motivo.
 | 3B — Árvore de Oportunidades | Sim / Não | | |
 | 5B — Teste de Usabilidade | Sim / Não | | |
 
+## Decisões de produto
+
+Decisões registradas em `produto/decisoes/`. Memo com situação Aprovada exige linha aqui.
+
+| DEC | Decisão | Decisor | Data |
+| :--- | :--- | :--- | :--- |
+| | | | |
+
 ## Alterações em artefatos já aprovados
 
 | Data | Artefato | O que mudou | Motivo |
