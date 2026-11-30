@@ -73,6 +73,6 @@ Estas regras cabem ao PMStudio e estão registradas aqui para que os dois lados 
 3. Entregas chegam com status Previsto e com horizonte, sem data. O período na matriz é definido no PMStudio, coerente com a regra de datas confirmadas de `produto/roadmap.md`.
 4. Nome de categoria, fase, modelo de gestão, alavanca ou ambição que não exista no workspace é apontado na importação, sem criação automática.
 
-## Pendências no PMStudio
+## Lado do PMStudio
 
-O modelo de dados do PRD do PMStudio ainda não tem `external_ref` nem os campos `measurement_type`, `baseline` e `window` em `key_results`. Sem eles, a reimportação duplica registros e a leitura da linha de base se perde. A inclusão deve ser registrada no PRD antes do R2.
+O PRD do PMStudio registra este contrato desde 30/11/2026: `external_ref` em iniciativas, objetivos, Key Results e entregas; `measurement_type`, `baseline` e `window` nos Key Results; `horizon` nas entregas; e as regras RN-20 a RN-22, que correspondem às regras de importação acima. A importação entra no R2, com o FF-14.
