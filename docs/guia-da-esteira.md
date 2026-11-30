@@ -124,6 +124,25 @@ O momento de "passar o bastão" falando a língua do robô (Copilot) e do desenv
 | 5. Protótipo | Agile Prototyping | Fluxos de tela e Guia UI |
 | 6. Handoff | Agile Handoff | Issues GitHub e BDDs |
 
+## Correspondência com o Double Diamond
+
+O Double Diamond é um modelo de processo de design popularizado pelo Design Council britânico em 2005, adaptado do modelo de divergência e convergência de Béla Bánáthy (1996). Tem quatro fases, que alternam abrir (divergir) e fechar (convergir): o primeiro diamante trata do problema e o segundo, da solução. A esteira não o implementa; a tabela é uma leitura por aproximação (inferência), e não faz parte do modelo original.
+
+| Fase | Tipo | Módulos da esteira | Saída | Validação na esteira |
+| :---- | :---- | :---- | :---- | :---- |
+| Descobrir | Divergir | 0 e 1 | Evidências numeradas, Matriz CSD e dores | Cada afirmação cita a evidência; o que vai além recebe `[inferência]` |
+| Definir | Convergir | 2, 2B (opcional) e 3 | Visão, OKRs, persona e Jornada To-Be | Revisão independente ao fim do Módulo 2; a 2B testa hipóteses de risco alto |
+| Desenvolver | Divergir | 3B (opcional), 5 e 5B (opcional) | Opções de solução, fluxos de tela e componentes | A 5B testa o protótipo com pessoas, com resultados informados pelo usuário |
+| Entregar | Convergir | 4, 6, 7 e 8 | Recorte de MVP, issues com BDD, diagnóstico e experimentos | Revisão independente nos módulos 4, 6 e 8; Key Results medidos após a entrega |
+
+Três diferenças em relação ao modelo:
+
+1. **O escopo fecha antes do protótipo.** O Módulo 4 converge para o recorte de MVP antes da prototipação (ordem 3, 4, 5). No Double Diamond, prototipar e testar fazem parte de Desenvolver.
+2. **O ciclo continua após a entrega.** Os módulos 7 e 8 medem o comportamento real e planejam experimentos. O Double Diamond termina em Entregar.
+3. **Rastreabilidade e aprovação.** O modelo descreve fases. A esteira acrescenta artefatos com evidência citada, Out of Scope imutável, duas frentes (Design e Produto) e aprovação humana a cada módulo.
+
+Fonte: [Design Council, história do Double Diamond](https://www.designcouncil.org.uk/our-resources/the-double-diamond/history-of-the-double-diamond/).
+
 ## Sequência dos módulos
 
 O guia original organizava os módulos em uma imersão presencial de 2 dias, com períodos fixos. Neste repositório o processo é assíncrono: não há duração, horário nem sessão por módulo, e cada módulo é concluído quando a pessoa responsável o aprova.

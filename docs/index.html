@@ -186,6 +186,23 @@ footer{border-top:1px solid var(--rule);margin-top:clamp(3rem,7vw,5rem);padding:
 .fcols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
 footer b{color:var(--ink);font-size:1.1rem}
 footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
+.dd{margin-top:clamp(1.5rem,4vw,2.5rem);border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:clamp(1rem,3vw,2rem)}
+.dd svg{display:block;width:100%;height:auto}
+.dd .d1{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.dd .d2{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linejoin:round}
+.dd .cut{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:5 6}
+.dd .ph{font-family:var(--ui);font-weight:500;font-size:22px;fill:var(--ink);text-anchor:middle}
+.dd .md{font-family:var(--ui);font-size:18px;fill:var(--muted);text-anchor:middle}
+.dd .pt{font-family:var(--ui);font-weight:500;font-size:16px;fill:var(--ink);text-anchor:middle}
+.dd .dot1{fill:var(--accent)}.dd .dot2{fill:var(--cyan)}.dd .dot3{fill:var(--faded)}
+.dd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:1.25rem}
+.dd-cards .ft{font-size:clamp(1.4rem,2.4vw,1.8rem)}
+.dd-cards ul{margin-top:0}
+.dd-cards li{flex-direction:column;gap:.2rem}
+.dd-cards li span:last-child{text-align:left}
+.dd-cards .tag{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:980px){.dd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dd-cards{grid-template-columns:minmax(0,1fr)}}
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -275,6 +292,83 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <p>O material bruto vira uma base de evidências com referência de linha. Todo item cita a evidência que o sustenta; o que vai além recebe a marca <code>[inferência]</code>.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="double-diamond">
+    <div class="wrap">
+      <div class="sh">
+        <span class="eyebrow">Referência de processo</span>
+        <h2>A esteira e o Double Diamond</h2>
+        <p>O Double Diamond é um modelo de processo de design popularizado pelo Design Council britânico em 2005, adaptado do modelo de divergência e convergência de Béla Bánáthy (1996). Quatro fases alternam abrir e fechar: o primeiro diamante trata do problema, o segundo da solução. A esteira não o implementa, mas é possível ler os módulos por ele.</p>
+      </div>
+      <div class="dd">
+        <svg viewBox="0 0 720 262" role="img" aria-labelledby="dd-t dd-d">
+          <title id="dd-t">Double Diamond</title>
+          <desc id="dd-d">Dois losangos lado a lado. O primeiro, Descobrir (divergir) e Definir (convergir), vai do problema ao problema definido. O segundo, Desenvolver (divergir) e Entregar (convergir), vai do problema definido à solução.</desc>
+          <polygon class="d1" points="30,134 195,44 360,134 195,224"/>
+          <polygon class="d2" points="360,134 525,44 690,134 525,224"/>
+          <line class="cut" x1="195" y1="52" x2="195" y2="216"/>
+          <line class="cut" x1="525" y1="52" x2="525" y2="216"/>
+          <circle class="dot1" cx="30" cy="134" r="8"/><circle class="dot2" cx="360" cy="134" r="8"/><circle class="dot3" cx="690" cy="134" r="8"/>
+          <text class="pt" x="36" y="22">Problema</text><text class="pt" x="360" y="22">Problema definido</text><text class="pt" x="684" y="22">Solução</text>
+          <text class="ph" x="116" y="142">Descobrir</text><text class="ph" x="278" y="142">Definir</text><text class="ph" x="452" y="142">Desenvolver</text><text class="ph" x="608" y="142">Entregar</text>
+          <text class="md" x="113" y="254">divergir</text><text class="md" x="278" y="254">convergir</text><text class="md" x="443" y="254">divergir</text><text class="md" x="608" y="254">convergir</text>
+        </svg>
+      </div>
+      <div class="dd-cards">
+        <article class="card">
+          <p class="tag">Divergir</p>
+          <p class="ft">Descobrir</p>
+          <ul>
+            <li><span>Módulos</span><span>0 (insumos) e 1 (Discovery)</span></li>
+            <li><span>Saída</span><span>Evidências numeradas, Matriz CSD e dores</span></li>
+            <li><span>Validação</span><span>Cada afirmação cita a evidência; o que vai além recebe <code>[inferência]</code></span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="tag">Convergir</p>
+          <p class="ft">Definir</p>
+          <ul>
+            <li><span>Módulos</span><span>2 (Estratégia), 2B (opcional) e 3 (Modelagem)</span></li>
+            <li><span>Saída</span><span>Visão, OKRs, persona e Jornada To-Be</span></li>
+            <li><span>Validação</span><span>Revisão independente ao fim do Módulo 2; a 2B testa hipóteses de risco alto</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="tag">Divergir</p>
+          <p class="ft">Desenvolver</p>
+          <ul>
+            <li><span>Módulos</span><span>3B (opcional), 5 (Prototipação) e 5B (opcional)</span></li>
+            <li><span>Saída</span><span>Opções de solução, fluxos de tela e componentes</span></li>
+            <li><span>Validação</span><span>A 5B testa o protótipo com pessoas; os resultados são informados pelo usuário</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="tag">Convergir</p>
+          <p class="ft">Entregar</p>
+          <ul>
+            <li><span>Módulos</span><span>4 (Feature Frame), 6 (Handoff), 7 e 8</span></li>
+            <li><span>Saída</span><span>Recorte de MVP, issues com BDD, diagnóstico e experimentos</span></li>
+            <li><span>Validação</span><span>Revisão independente nos módulos 4, 6 e 8; Key Results medidos após a entrega</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="features" style="margin-top:1.25rem">
+        <article class="card">
+          <h3>O escopo fecha antes do protótipo</h3>
+          <p>O Módulo 4 converge para o recorte de MVP antes da prototipação (ordem 3, 4, 5). No Double Diamond, prototipar e testar fazem parte de Desenvolver. Aqui a prototipação especifica só o que o MVP contém.</p>
+        </article>
+        <article class="card">
+          <h3>O ciclo continua após a entrega</h3>
+          <p>Os módulos 7 e 8 medem o comportamento real e planejam experimentos, depois de lançar. O Double Diamond termina em Entregar.</p>
+        </article>
+        <article class="card">
+          <h3>Rastreabilidade e aprovação</h3>
+          <p>O modelo descreve fases. A esteira acrescenta artefatos com evidência citada, Out of Scope imutável, duas frentes e aprovação humana a cada módulo.</p>
+        </article>
+      </div>
+      <p class="panel-n" style="margin-top:1.25rem">A correspondência é uma leitura por aproximação, e não parte do modelo original. Base: <a href="https://www.designcouncil.org.uk/our-resources/the-double-diamond/history-of-the-double-diamond/" rel="noopener">Design Council, história do Double Diamond</a>. O desenho acima é próprio.</p>
     </div>
   </section>
 
