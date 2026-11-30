@@ -27,7 +27,7 @@ Trilha pocket da Esteira de Produto AI-Enhanced. Condensa os Módulos 1 a 7 em u
 | Catálogo e priorização de Feature Frames | Dispensados: há um único Feature Frame |
 | Especificação completa de telas e Design System | Reduzida ao que muda |
 | Contratos de arquitetura e System Prompt | Dispensados: ajuste que os exija não é pocket |
-| Revisão independente por agente | Substituída pela autoverificação ao final do documento |
+| Revisão independente por agente | Substituída pela autoverificação em seis portas e pela conferência por script |
 | Aprovação por módulo | Substituída por uma aprovação única |
 
 ## Regras de execução
@@ -87,7 +87,16 @@ O que conferir, onde e quando. O resultado é preenchido depois da publicação;
 
 ### 7. Autoverificação e aprovação
 
-Preencher a tabela de autoverificação do modelo. Apresentar o documento ao aprovador e registrar nome, papel e data. A skill não registra aprovação em nome do usuário.
+A autoverificação são seis portas binárias, cada uma com "Passa" ou "Falha":
+
+1. **Evidência:** há fonte rastreável; valor ausente está como `[pendente de dados]`; suposição está como `[inferência]`. Falha se a justificativa for só opinião de stakeholder ou pedido sem dado.
+2. **Escopo técnico:** uma issue, esforço até 5, sem dado pessoal novo, sem alteração de contrato de API e sem sinal de escalonamento. Falha se o desenho cresceu durante o detalhamento: escalonar.
+3. **Histórico:** não contraria Out of Scope, OKR nem decisão registrada na iniciativa. Havendo iniciativa e nenhuma consulta aos artefatos vigentes, falha. Conflito encaminha para a trilha expressa.
+4. **Limites:** Out of Scope específico, com casos de borda nomeados e idêntico nos itens 3 e 5. Vazio ou genérico ("outras melhorias futuras") falha.
+5. **Interface:** antes e depois, estados aplicáveis (padrão, carregando, vazio, erro), microcopy literal e acessibilidade. Só o caminho feliz falha.
+6. **Verificação:** ao menos três cenários (feliz, exceção, não regressão) em Dado/Quando/Então, sem termo vago ("funciona corretamente", "é rápido"), e uma métrica com fonte e momento de medição.
+
+Executar as portas 1 a 4 e 5 antes de redigir a issue (item 5) e a porta 6 ao final. Item em "Falha" impede a emissão da issue e a aprovação: apontar qual porta falhou e o que falta. Depois, rodar `iniciativa.py verificar`, que confere por script o que é mecânico (triagem, evidência, Out of Scope idêntico, estados, cenários, verificação, tabela). As portas 1 (suposição), 3 e a qualidade do Out of Scope dependem de leitura. Apresentar o documento ao aprovador e registrar nome, papel e data. A skill não registra aprovação em nome do usuário.
 
 ## Gatilhos de escalonamento durante a execução
 

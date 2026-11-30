@@ -116,9 +116,11 @@ Funcionalidade: [nome]
 
 | Verificação | Resultado |
 | :--- | :--- |
-| Triagem com todas as respostas "Sim" | |
-| Evidência citada com fonte | |
-| Nenhum número estimado; valores ausentes marcados `[pendente de dados]` | |
-| Out of Scope idêntico nos itens 3 e 5 | |
-| Ajuste não contraria Out of Scope vigente da iniciativa | |
-| Cenário de não regressão presente | |
+| 1. Evidência: fonte rastreável citada, valor ausente marcado `[pendente de dados]` e suposição marcada `[inferência]` | |
+| 2. Escopo técnico: cabe em uma issue com esforço até 5, sem dado pessoal novo, sem alteração de contrato de API e sem sinal de escalonamento | |
+| 3. Histórico: não contraria Out of Scope, OKR nem decisão vigente da iniciativa; sem iniciativa, declarado na triagem | |
+| 4. Limites: Out of Scope específico, idêntico nos itens 3 e 5 | |
+| 5. Interface: antes e depois, estados aplicáveis (padrão, carregando, vazio, erro), microcopy literal e acessibilidade | |
+| 6. Verificação: ao menos três cenários BDD (feliz, exceção, não regressão) sem termo vago e uma métrica com fonte e momento de medição | |
+
+Cada item recebe "Passa" ou "Falha". Item em "Falha" impede a emissão da issue (item 5) e a aprovação.

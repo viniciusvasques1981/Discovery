@@ -13,13 +13,13 @@
 
 | Critério | Sim / Não |
 | :--- | :--- |
-| Altera um único ponto de um fluxo existente (um estágio da jornada) | Sim — J1, tela T-01 |
-| Cabe em uma única issue, com esforço até 5 em Fibonacci | Sim — esforço 2 |
-| Não cria nem altera coleta, uso ou exposição de dados pessoais | Sim |
-| Não exige integração nova nem mudança de modelo de dados ou de contrato de API | Sim — alteração apenas de interface |
-| É reversível sem migração de dados | Sim |
-| Não altera a Visão de Produto, os OKRs nem um limite Out of Scope vigente | Sim — mantém "Não exibe quem reservou cada horário" (FF-01) |
-| O problema tem ao menos uma evidência (item 1) | Sim |
+| Altera uma única etapa de interação (tela, modal ou componente) de uma jornada existente, sem efeito colateral em outros fluxos ou perfis | Sim — J1, tela T-01 |
+| Cabe em uma única issue, com esforço até 5 na escala do time | Sim — esforço 2 |
+| Não coleta dado pessoal novo, não expõe dado pessoal existente a novos perfis ou telas e não altera finalidade nem retenção | Sim |
+| Não exige integração externa, nova entidade no modelo de dados nem alteração de contrato de API existente (aceita novo parâmetro ou campo opcional retrocompatível) | Sim — alteração apenas de interface |
+| Pode ser desfeito por rollback ou feature flag, sem script de limpeza nem migração reversa | Sim |
+| Não altera a Visão de Produto, os OKRs nem um Out of Scope vigente (conferido em `04-feature-frames.md`) | Sim — mantém "Não exibe quem reservou cada horário" (FF-01) |
+| Tem ao menos uma evidência rastreável (item 1) | Sim |
 
 ## 1. Problema e evidência
 
@@ -122,11 +122,13 @@ Funcionalidade: Célula de horário ocupado na grade de disponibilidade
 
 | Verificação | Resultado |
 | :--- | :--- |
-| Triagem com todas as respostas "Sim" | Conforme |
-| Evidência citada com fonte | Conforme |
-| Nenhum número estimado; valores ausentes marcados `[pendente de dados]` | Conforme |
-| Out of Scope idêntico nos itens 3 e 5 | Conforme |
-| Ajuste não contraria Out of Scope vigente da iniciativa | Conforme |
-| Cenário de não regressão presente | Conforme |
+| 1. Evidência: fonte rastreável citada, valor ausente marcado `[pendente de dados]` e suposição marcada `[inferência]` | Passa |
+| 2. Escopo técnico: cabe em uma issue com esforço até 5, sem dado pessoal novo, sem alteração de contrato de API e sem sinal de escalonamento | Passa |
+| 3. Histórico: não contraria Out of Scope, OKR nem decisão vigente da iniciativa; sem iniciativa, declarado na triagem | Passa |
+| 4. Limites: Out of Scope específico, idêntico nos itens 3 e 5 | Passa |
+| 5. Interface: antes e depois, estados aplicáveis (padrão, carregando, vazio, erro), microcopy literal e acessibilidade | Passa |
+| 6. Verificação: ao menos três cenários BDD (feliz, exceção, não regressão) sem termo vago e uma métrica com fonte e momento de medição | Passa |
+
+Cada item recebe "Passa" ou "Falha". Item em "Falha" impede a emissão da issue (item 5) e a aprovação.
 
 **Fora deste ajuste:** estado Loading do botão "Confirmar reserva" (achado A2) — é outro ponto do fluxo e deve ter documento próprio.

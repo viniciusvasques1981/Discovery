@@ -300,6 +300,7 @@ def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
     artefatos = sorted(p for p in root.glob("*.md") if re.match(r"\d\d", p.name) or p.name in ("contexto.md", "evidencias.md"))
     artefatos += sorted((root / "produto").rglob("*.md")) if (root / "produto").is_dir() else []
     artefatos += sorted((root / "design").rglob("*.md")) if (root / "design").is_dir() else []
+    artefatos += sorted((root / "ajustes").glob("AJ-*.md")) if (root / "ajustes").is_dir() else []
     rel = lambda p: str(p.relative_to(root))
     for p in artefatos:
         hits = sorted(set(PLACEHOLDERS.findall(read(p))))
@@ -416,6 +417,7 @@ def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
     verificar_produtos(root, err, warn, done)
     verificar_documentos_produto(root, err, warn, done)
     verificar_documentos_design(root, err, warn, done)
+    verificar_ajustes(root, err, warn, done)
     verificar_andamento(root, warn, lacunas, done, parado_dias)
 
     if exists("contexto.md"):
@@ -433,6 +435,117 @@ def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
         print(f"ok     {d}")
     print(f"\n{len(err)} erro(s), {len(warn)} aviso(s), {len(lacunas)} lacuna(s) de dado")
     return 1 if err else 0
+
+
+# ---------------------------------------------------------------- ajustes da trilha pocket
+
+VAGO_RE = re.compile(r"\b(?:corretamente|rapidamente|é rápido|adequadamente|funciona bem)\b", re.I)
+GENERICO_RE = re.compile(r"\b(?:outras? melhorias|futur[ao]s?|etc|demais)\b", re.I)
+
+
+def _bullets(trecho: str) -> list[str]:
+    out = []
+    for l in trecho.splitlines():
+        if l.startswith("- "):
+            out.append(re.sub(r"\s+", " ", l[2:].strip()))
+        elif out and l.strip() and not l.startswith(("**", "```", "#", "|")):
+            out[-1] += " " + l.strip()
+        elif out and (l.startswith(("**", "```", "#"))):
+            break
+    return out
+
+
+def _linha_campo(secao: str, nome: str) -> str:
+    m = re.search(rf"\*\*{re.escape(nome)}[^*]*:?\*\*:?\s*(.*)", secao)
+    return m.group(1).strip() if m else ""
+
+
+def verificar_ajustes(root: Path, err: list[str], warn: list[str], done: list[str]) -> None:
+    """Confere os documentos da trilha pocket (ajustes/AJ-NN-<slug>.md): as portas da autoverificação que um script pode checar."""
+    pasta = root / "ajustes"
+    docs = sorted(pasta.glob("AJ-*.md")) if pasta.is_dir() else []
+    if not docs:
+        return
+    for p in docs:
+        r, text = str(p.relative_to(root)), read(p)
+        m = re.match(r"(AJ-\d+)-[a-z0-9-]+\.md$", p.name)
+        if not m:
+            err.append(f"{r}: nome fora do padrão AJ-NN-<slug>.md")
+            continue
+        cab = text.split("\n## ", 1)[0]
+        if _campo(cab, "Identificador") != m.group(1):
+            err.append(f"{r}: Identificador difere do nome do arquivo ({m.group(1)})")
+        situacao = _campo(cab, "Situação").lower()
+        if situacao.startswith("escalonado"):
+            continue
+        aprovado = situacao.startswith("aprovado") or (not situacao and bool(re.search(r"\d{4}-\d{2}-\d{2}", _campo(cab, "Aprovador"))))
+
+        tri = [l.strip("| ").split("|") for l in _linhas_de_dados(_section(text, "0. Triagem"))]
+        if len(tri) != 7:
+            err.append(f"{r}: triagem com {len(tri)} critério(s); o modelo tem 7")
+        for c in tri:
+            if len(c) < 2 or not c[1].strip().lower().startswith("sim"):
+                err.append(f"{r}: triagem com resposta diferente de Sim ('{c[0].strip()[:50]}…'); o ajuste não é pocket")
+
+        evid = [l.strip("| ").split("|") for l in _linhas_de_dados(_section(text, "1. Problema e evidência"))]
+        if not any(len(c) >= 3 and c[1].strip() and c[2].strip() for c in evid):
+            err.append(f"{r}: sem evidência com descrição e fonte no item 1")
+
+        res = _section(text, "2. Resultado esperado")
+        if not _campo(res, "Métrica"):
+            err.append(f"{r}: item 2 sem Métrica")
+        valor = _campo(res, "Valor atual")
+        if not (re.search(r"\d", valor) or "[pendente de dados]" in valor):
+            err.append(f"{r}: Valor atual sem número com fonte e sem [pendente de dados]")
+
+        oos3 = _bullets(text.split("**Out of Scope (Limites Rígidos):**", 1)[1]) if "**Out of Scope (Limites Rígidos):**" in text else []
+        oos5 = _bullets(text.split("**Out of Scope** (transcrito do item 3):", 1)[1]) if "**Out of Scope** (transcrito do item 3):" in text else []
+        if not oos3 or any("[" in b or not b.lower().startswith("não") for b in oos3):
+            err.append(f"{r}: Out of Scope do item 3 vazio, com marcador por preencher ou sem o formato 'Não …'")
+        elif oos3 != oos5:
+            err.append(f"{r}: Out of Scope do item 5 não é idêntico ao do item 3")
+        for b in oos3:
+            if GENERICO_RE.search(b):
+                warn.append(f"{r}: Out of Scope genérico ('{b[:60]}'); enumere o caso de borda que fica fora")
+
+        itf = _section(text, "4. Interface")
+        estados = _linha_campo(itf, "Estados afetados")
+        if not estados:
+            err.append(f"{r}: Interface sem 'Estados afetados'")
+        else:
+            faltam = [n for n, pad in (("carregando", r"carregando|loading"), ("vazio", r"vazio|empty"), ("erro", r"erro|error|validação"), ("sucesso", r"sucesso|padrão|default")) if not re.search(pad, estados, re.I)]
+            if faltam and not re.search(r"apenas|somente|não se aplica|sem impacto", estados, re.I):
+                warn.append(f"{r}: 'Estados afetados' não menciona {', '.join(faltam)} nem declara que não se aplicam")
+        if not _linha_campo(itf, "Microcopy"):
+            err.append(f"{r}: Interface sem 'Microcopy'")
+
+        hand = _section(text, "5. Handoff")
+        cenarios = re.split(r"^\s*Cenário:", hand, flags=re.M)[1:]
+        if len(cenarios) < 3:
+            err.append(f"{r}: {len(cenarios)} cenário(s) BDD; o mínimo é 3")
+        if not re.search(r"Não regressão", hand):
+            err.append(f"{r}: sem cenário de não regressão")
+        for c in cenarios:
+            cid = re.match(r"\s*\[([^\]]+)\]", c)
+            if not all(re.search(rf"^\s*{k}\b", c, re.M) for k in ("Dado", "Quando", "Então")):
+                err.append(f"{r}: cenário {cid.group(1) if cid else '?'} sem Dado, Quando e Então")
+            if VAGO_RE.search(c):
+                warn.append(f"{r}: cenário {cid.group(1) if cid else '?'} com termo vago ('{VAGO_RE.search(c).group(0)}'); use resultado observável")
+
+        ver = _section(text, "6. Verificação pós-entrega")
+        for campo in ("O que conferir", "Onde", "Quando"):
+            if not _campo(ver, campo):
+                err.append(f"{r}: Verificação pós-entrega sem '{campo}'")
+
+        auto = [l.strip("| ").split("|") for l in _linhas_de_dados(_section(text, "Autoverificação"))]
+        reprov = [c[0].strip() for c in auto if len(c) < 2 or c[1].strip().lower() != "passa"]
+        if len(auto) != 6:
+            err.append(f"{r}: autoverificação com {len(auto)} item(ns); o modelo tem 6")
+        elif aprovado and reprov:
+            err.append(f"{r}: aprovado com autoverificação sem 'Passa' em: {'; '.join(x[:40] for x in reprov)}")
+        elif any(len(c) >= 2 and c[1].strip().lower() == "falha" for c in auto):
+            warn.append(f"{r}: autoverificação com item em Falha; não gere nem entregue a issue antes de corrigir")
+    done.append(f"{len(docs)} ajuste(s) pocket: triagem, evidência, Out of Scope, interface, BDD, verificação e autoverificação")
 
 
 # ---------------------------------------------------------------- andamento e lacunas de dado
