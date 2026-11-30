@@ -223,8 +223,8 @@ def validate() -> int:
     for d in reg.get("documentos_produto", []):
         if d["skill"] not in reg["skills"]:
             errors.append(f"esteira.json > documentos_produto: skill '{d['skill']}' inexistente")
-        elif not any(d["skill"] in t["skills"] and t["frentes"] == ["produto"] for t in reg["transversais"]):
-            errors.append(f"esteira.json > documentos_produto: '{d['skill']}' deve estar em um componente exclusivo da frente de Produto")
+        elif not any(d["skill"] in t["skills"] and "produto" in t["frentes"] for t in reg["transversais"]):
+            errors.append(f"esteira.json > documentos_produto: '{d['skill']}' deve estar em um componente que inclua a frente de Produto")
 
     # skills
     first_segments = {n.split("-")[0] + "-" for n in skill_names}

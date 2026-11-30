@@ -96,10 +96,10 @@ Tabela gerada a partir de `esteira.json`.
 | 2B — Validação de Hipóteses (opcional) | `discovery-strategist` | `hypothesis-validation-research` | `02b-validacao-hipoteses.md` | — | Product Manager |
 | 3 — Modelagem | `experience-modeler` | `behavioral-modeling-feature-framing` | `03-modelagem.md` | — | Product Manager |
 | 3B — Árvore de Oportunidades (opcional) | `experience-modeler` | `behavioral-modeling-feature-framing` | `03b-arvore-oportunidades.md` | — | Product Manager |
-| 4 — Feature Frame | `experience-modeler`, `handoff-tech-lead` | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `04-feature-frames.md` | Sim | Product Manager e Tech Lead |
+| 4 — Feature Frame | `experience-modeler`, `handoff-tech-lead` | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `04-feature-frames.md` | Sim | Product Manager, Product Designer e Tech Lead |
 | 5 — Prototipação | `interface-designer` | `systemic-ui-interaction-design` | `05-prototipacao.md` | — | Product Designer |
 | 5B — Teste de Usabilidade (opcional) | `interface-designer` | `prototype-usability-testing` | `05b-teste-usabilidade.md` | — | Product Designer |
-| 6 — Handoff | `handoff-tech-lead` | `technical-handoff-prompt-engineering` | `06-handoff.md` | Sim | Tech Lead |
+| 6 — Handoff | `handoff-tech-lead` | `technical-handoff-prompt-engineering` | `06-handoff.md` | Sim | Tech Lead, Product Manager ou Product Designer (qualquer um) |
 | 7 — Medição | `growth-analyst` | `behavioral-analytics-ux-fixes` | `07-diagnostico-comportamental.md` | — | Product Manager |
 | 8 — Experimentação | `growth-analyst` | `behavioral-experimentation-cro` | `08-experimentos.md` | Sim | Product Manager |
 <!-- /gerado:delegacao -->

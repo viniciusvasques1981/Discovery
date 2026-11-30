@@ -28,7 +28,8 @@ Tabela gerada a partir de `esteira.json`. Não editar à mão.
 | Alinhamento entre produtos | `cross-product-alignment` | — | `interface.md`, `vizinhos/` |
 | Painel de perspectivas | `get-more-perspectives` | — | — |
 | Estilo de escrita | `match-my-writing-style` | — | — |
-| Comunicação e decisão (frente de Produto) | `doc-brief`, `product-one-pager`, `business-case`, `decision-memo`, `roadmap-narrative`, `executive-summary` | `product-communicator` | `produto/*.md`, `produto/decisoes/DEC-NN-<slug>.md` |
+| Brief do documento | `doc-brief` | — | `bloco `## Brief` de cada documento` |
+| Comunicação e decisão (frente de Produto) | `product-one-pager`, `business-case`, `decision-memo`, `roadmap-narrative`, `executive-summary` | `product-communicator` | `produto/*.md`, `produto/decisoes/DEC-NN-<slug>.md` |
 <!-- /gerado:modulos-agents -->
 
 Trilhas: **pocket** (ajuste pequeno, um documento, sem agentes), **expressa** (módulos 1 a 6) e **completa** (com as etapas opcionais 2B, 3B e 5B). A escolha e o fechamento de cada módulo estão na skill `esteira-orchestration`.

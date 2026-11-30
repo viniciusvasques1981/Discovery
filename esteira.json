@@ -152,7 +152,7 @@
       "artefatos": [
         "04-feature-frames.md"
       ],
-      "aprovador": "Product Manager e Tech Lead",
+      "aprovador": "Product Manager, Product Designer e Tech Lead",
       "revisao": true,
       "frentes": [
         "design",
@@ -216,7 +216,7 @@
       "artefatos": [
         "06-handoff.md"
       ],
-      "aprovador": "Tech Lead",
+      "aprovador": "Tech Lead, Product Manager ou Product Designer (qualquer um)",
       "revisao": true,
       "frentes": [
         "design",
@@ -382,11 +382,26 @@
       ]
     },
     {
+      "nome": "Brief do documento",
+      "tipo": "Skill",
+      "funcao": "Fixa leitor, decisão pedida e extensão antes de qualquer documento escrito para quem decide",
+      "skills": [
+        "doc-brief"
+      ],
+      "agentes": [],
+      "artefatos": [
+        "bloco `## Brief` de cada documento"
+      ],
+      "frentes": [
+        "design",
+        "produto"
+      ]
+    },
+    {
       "nome": "Comunicação e decisão (frente de Produto)",
       "tipo": "Skills + agente",
       "funcao": "Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira",
       "skills": [
-        "doc-brief",
         "product-one-pager",
         "business-case",
         "decision-memo",
