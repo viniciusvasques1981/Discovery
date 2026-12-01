@@ -47,7 +47,7 @@ A validação, a verificação do exemplo e os testes rodam em cada push e pull 
 
 **Criar uma skill.** Crie `skills/<nome>/SKILL.md` com `name` igual ao nome da pasta e `description` dizendo o que faz e quando usar. Registre a skill em `esteira.json`, em `skills` (modelos e scripts) e em um módulo ou componente transversal. Execute `sync` e `validate`.
 
-**Criar ou remover um agente.** Crie ou apague o arquivo em `agents/` e ajuste `esteira.json` em `modulos`/`transversais` e em `modelos.papeis`.
+**Criar ou remover um agente.** Crie ou apague o arquivo em `agents/` e ajuste `esteira.json` em `modulos`/`transversais` e em `modelos.papeis`. Exceções de nível por módulo ficam em `modelos.por_modulo` (a validação confere as chaves e os níveis).
 
 **Alterar uma skill.** Reexecute o módulo correspondente sobre `iniciativas/exemplo-reserva-salas/00-insumos/` e compare com o artefato do exemplo.
 
