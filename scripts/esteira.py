@@ -304,6 +304,12 @@ def validate() -> int:
             if m and int(m.group(1)) != expected:
                 errors.append(f"docs/index.html: informa {m.group(1)} {label}; o repositório tem {expected}")
 
+    # toda skill e todo agente aparecem na lista de componentes da página
+    if page.exists():
+        for nome in sorted(skill_names | agent_names):
+            if not re.search(rf"<li>{re.escape(nome)}<span>", html):
+                errors.append(f"docs/index.html: '{nome}' não aparece na lista de componentes")
+
     # links relativos em Markdown
     for md in ROOT.rglob("*.md"):
         if any(part in {".git", "dist", "node_modules"} for part in md.parts):
