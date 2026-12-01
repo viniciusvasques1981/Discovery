@@ -39,6 +39,7 @@ A validação, a verificação do exemplo e os testes rodam em cada push e pull 
 - Referência, em skill ou agente, a skill ou agente inexistente.
 - `model:` fixado no arquivo canônico de um agente.
 - Contagem de skills e agentes em `docs/index.html` diferente da real.
+- Skill ou agente ausente da lista de componentes de `docs/index.html` (`<li>nome<span>`).
 - Link relativo quebrado em qualquer Markdown.
 
 ## Rotinas
@@ -51,7 +52,7 @@ A validação, a verificação do exemplo e os testes rodam em cada push e pull 
 
 **Alterar uma skill.** Reexecute o módulo correspondente sobre `iniciativas/exemplo-reserva-salas/00-insumos/` e compare com o artefato do exemplo.
 
-**Alterar a página `docs/index.html`.** Ela não é gerada. A validação confere apenas as contagens de skills e agentes.
+**Alterar a página `docs/index.html`.** Ela não é gerada. A validação confere as contagens de skills e agentes e se cada um aparece na lista de componentes; o restante do texto (por exemplo, quem executa cada trilha) é revisado à mão quando a estrutura muda.
 
 ## Frentes de Design e de Produto
 

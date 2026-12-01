@@ -395,7 +395,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <p class="when">Produtos e soluções médios, com problema já conhecido pelo time e sem etapas que dependam de coleta com pessoas.</p>
           <ul>
             <li><span>Entrega</span><span>6 artefatos + contexto</span></li>
-            <li><span>Quem executa</span><span>5 agentes especialistas</span></li>
+            <li><span>Quem executa</span><span>3 agentes-persona e o source-guardian</span></li>
             <li><span>Aprovação</span><span>Por módulo</span></li>
             <li><span>Etapas opcionais</span><span>Nenhuma</span></li>
           </ul>
@@ -405,7 +405,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <p class="when">Produtos grandes, problema novo, hipóteses de risco alto ou fluxo crítico.</p>
           <ul>
             <li><span>Entrega</span><span>Até 9 artefatos + contexto</span></li>
-            <li><span>Quem executa</span><span>5 agentes especialistas</span></li>
+            <li><span>Quem executa</span><span>3 agentes-persona e o source-guardian</span></li>
             <li><span>Aprovação</span><span>Por módulo</span></li>
             <li><span>Etapas opcionais</span><span>2B, 3B e 5B</span></li>
           </ul>
@@ -1050,7 +1050,7 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
       <div class="sh">
         <span class="eyebrow">Componentes</span>
         <h2>O que há no repositório</h2>
-        <p>Skill define o método e roda na conversa. Agente assume um papel e trabalha em contexto separado, o que importa para material volumoso e para a revisão independente.</p>
+        <p>Skill define o método e roda na conversa. Agente assume um papel (persona) e trabalha em contexto separado, o que importa para material volumoso, para a revisão independente e para a arbitragem de divergências. Cada agente atende vários módulos e carrega só a skill do módulo pedido.</p>
       </div>
       <div class="stack">
         <div>
@@ -1075,6 +1075,8 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
             <li>pocket-feature-frame<span>Trilha pocket</span></li>
             <li>cross-product-alignment<span>Alinhamento entre produtos da mesma imersão</span></li>
             <li>artifact-evidence-review<span>Método da revisão independente</span></li>
+            <li>immersion-folder-setup<span>Preparação da imersão: pastas e material bruto</span></li>
+            <li>divergence-arbitration<span>Arbitragem de divergências entre agentes-persona</span></li>
             <li>get-more-perspectives<span>Painel de 3 a 5 pontos de vista</span></li>
             <li>match-my-writing-style<span>Textos no estilo do usuário</span></li>
           </ul>
@@ -1082,10 +1084,10 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
         <div>
           <h3>Agentes</h3>
           <ul>
+            <li>product-manager<span>Persona de PM: módulos 1, 2, 2B, 4 e 8 e documentos de Produto</span></li>
+            <li>product-designer<span>Persona de Product Designer: módulos 3, 3B, 5, 5B e 7 e decisões de interface</span></li>
+            <li>technical-reference<span>Persona de Tech Lead: viabilidade (módulo 4) e handoff (módulo 6)</span></li>
             <li>source-guardian<span>Entrada de insumos, revisão independente e arbitragem</span></li>
-            <li>product-manager<span>Discovery, estratégia, Feature Frame, experimentos e documentos de Produto</span></li>
-            <li>product-designer<span>Modelagem, prototipação, medição e decisões de interface</span></li>
-            <li>technical-reference<span>Viabilidade e handoff</span></li>
           </ul>
         </div>
       </div>
@@ -1099,6 +1101,12 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
             <li>decision-memo<span>Decisão com opções, trade-off e reversibilidade</span></li>
             <li>roadmap-narrative<span>Horizontes sem datas, após o Módulo 4</span></li>
             <li>executive-summary<span>Conclusão primeiro, até 250 palavras</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Skills da frente de Design</h3>
+          <ul>
+            <li>interface-decision-rationale<span>Justificativa de decisão de interface (DI)</span></li>
           </ul>
         </div>
       </div>
