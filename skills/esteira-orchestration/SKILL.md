@@ -21,7 +21,7 @@ A conversa principal coordena; o conteúdo fica nos arquivos.
 ## Abertura
 
 1. Criar `iniciativas/<slug>/` com `contexto.md` e `aprovacoes.md` (modelos em `assets/`) e a pasta `00-insumos/`. Material já em texto fica em `00-insumos/`; gravações, imagens, documentos e exportações de protótipo ou de board ficam em `00-insumos/originais/`; para protótipo lido por conector, uma nota com o link e os quadros lidos.
-2. Executar `python3 scripts/iniciativa.py inventariar iniciativas/<slug>`. Havendo original sem texto citável, delegar a Etapa 0 ao `source-documentalist` e pedir ao usuário a validação das conversões antes do Módulo 1. Conversão não validada não impede o avanço, mas suas evidências sustentam apenas Suposições.
+2. Executar `python3 scripts/iniciativa.py inventariar iniciativas/<slug>`. Havendo original sem texto citável, delegar a Etapa 0 ao `source-guardian` (modo entrada de insumos) e pedir ao usuário a validação das conversões antes do Módulo 1. Conversão não validada não impede o avanço, mas suas evidências sustentam apenas Suposições.
 3. Definir a trilha e os aprovadores de cada módulo com o usuário. Registrar a trilha em `contexto.md`.
 4. Perguntar quais frentes estão ativas (Design, Produto ou ambas) e quem responde por cada uma. Uma pessoa pode acumular as duas. Registrar em `contexto.md`, na linha Frentes.
 5. Perguntar se a iniciativa será acompanhada no PMStudio. Se sim, registrar na seção Portfólio de `contexto.md` a Categoria, a Fase, o Modelo de gestão e os Líderes, com os nomes do workspace. Os demais campos da seção são preenchidos no Módulo 2.
@@ -81,8 +81,8 @@ Regras:
 4. Documento de `produto/` deriva dos artefatos e leva um carimbo de base (`iniciativa.py carimbar`). Se um artefato partilhado muda depois da aprovação, a alteração é registrada em `aprovacoes.md` e `verificar` avisa os documentos de produto desatualizados, que são revisados e carimbados de novo.
 5. O Resumo Executivo é elaborado ao fim de cada bloco de revisão (módulos 2, 4, 6 e 8) quando houver leitor que dependa dele; não é obrigatório.
 6. A aprovação de cada documento é de quem decide o conteúdo (sponsor, finanças, liderança). Decisões aprovadas, de produto (DEC) ou de interface (DI), entram na tabela Decisões de produto de `aprovacoes.md`.
-7. Os documentos de `produto/` são delegados ao agente `product-communicator`. Antes de delegar, a conversa principal obtém com a pessoa o Brief (leitor, decisão pedida e extensão) e, no Decision Memo, o título e o decisor, e os entrega na delegação. O agente não dialoga com o usuário: sem o Brief, devolve o que falta.
-   Na frente de Design, a justificativa de decisão de interface (`design/decisoes/DI-NN-<slug>.md`) é feita por `interface-designer` com a skill `interface-decision-rationale`, e a conversa principal obtém o mesmo Brief e o decisor antes de delegar.
+7. Os documentos de `produto/` são delegados ao agente `product-manager`. Antes de delegar, a conversa principal obtém com a pessoa o Brief (leitor, decisão pedida e extensão) e, no Decision Memo, o título e o decisor, e os entrega na delegação. O agente não dialoga com o usuário: sem o Brief, devolve o que falta.
+   Na frente de Design, a justificativa de decisão de interface (`design/decisoes/DI-NN-<slug>.md`) é feita por `product-designer` com a skill `interface-decision-rationale`, e a conversa principal obtém o mesmo Brief e o decisor antes de delegar.
 8. O paralelismo real exige duas pessoas, duas conversas ou subagentes concorrentes. Em uma conversa única, executar as frentes em sequência, ambas partindo da leitura de `contexto.md`. O comportamento com subagentes concorrentes não foi testado nas plataformas.
 
 ## Delegação
@@ -92,21 +92,35 @@ Tabela gerada a partir de `esteira.json`.
 <!-- gerado:delegacao -->
 | Módulo / Etapa | Agente | Skill | Artefato | Revisão independente | Aprovador padrão |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 0 — Entrada de insumos | `source-documentalist` | `source-intake-documentation` | `00-insumos/*.md`, `00-insumos/INVENTARIO.md` | — | Product Manager |
-| 1 — Discovery | `discovery-strategist` | `discovery-product-strategy` | `evidencias.md`, `01-discovery.md` | — | Sponsor |
-| 2 — Estratégia | `discovery-strategist` | `discovery-product-strategy` | `02-estrategia.md` | Sim | Sponsor |
-| 2B — Validação de Hipóteses (opcional) | `discovery-strategist` | `hypothesis-validation-research` | `02b-validacao-hipoteses.md` | — | Product Manager |
-| 3 — Modelagem | `experience-modeler` | `behavioral-modeling-feature-framing` | `03-modelagem.md` | — | Product Manager |
-| 3B — Árvore de Oportunidades (opcional) | `experience-modeler` | `behavioral-modeling-feature-framing` | `03b-arvore-oportunidades.md` | — | Product Manager |
-| 4 — Feature Frame | `experience-modeler`, `handoff-tech-lead` | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `04-feature-frames.md` | Sim | Product Manager, Product Designer e Tech Lead |
-| 5 — Prototipação | `interface-designer` | `systemic-ui-interaction-design` | `05-prototipacao.md` | — | Product Designer |
-| 5B — Teste de Usabilidade (opcional) | `interface-designer` | `prototype-usability-testing` | `05b-teste-usabilidade.md` | — | Product Designer |
-| 6 — Handoff | `handoff-tech-lead` | `technical-handoff-prompt-engineering` | `06-handoff.md` | Sim | Tech Lead, Product Manager ou Product Designer (qualquer um) |
-| 7 — Medição | `growth-analyst` | `behavioral-analytics-ux-fixes` | `07-diagnostico-comportamental.md` | — | Product Manager |
-| 8 — Experimentação | `growth-analyst` | `behavioral-experimentation-cro` | `08-experimentos.md` | Sim | Product Manager |
+| 0 — Entrada de insumos | `source-guardian` | `source-intake-documentation` | `00-insumos/*.md`, `00-insumos/INVENTARIO.md` | — | Product Manager |
+| 1 — Discovery | `product-manager` | `discovery-product-strategy` | `evidencias.md`, `01-discovery.md` | — | Sponsor |
+| 2 — Estratégia | `product-manager` | `discovery-product-strategy` | `02-estrategia.md` | Sim | Sponsor |
+| 2B — Validação de Hipóteses (opcional) | `product-manager` | `hypothesis-validation-research` | `02b-validacao-hipoteses.md` | — | Product Manager |
+| 3 — Modelagem | `product-designer` | `behavioral-modeling-feature-framing` | `03-modelagem.md` | — | Product Manager |
+| 3B — Árvore de Oportunidades (opcional) | `product-designer` | `behavioral-modeling-feature-framing` | `03b-arvore-oportunidades.md` | — | Product Manager |
+| 4 — Feature Frame | `product-manager`, `technical-reference` | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `04-feature-frames.md` | Sim | Product Manager, Product Designer e Tech Lead |
+| 5 — Prototipação | `product-designer` | `systemic-ui-interaction-design` | `05-prototipacao.md` | — | Product Designer |
+| 5B — Teste de Usabilidade (opcional) | `product-designer` | `prototype-usability-testing` | `05b-teste-usabilidade.md` | — | Product Designer |
+| 6 — Handoff | `technical-reference` | `technical-handoff-prompt-engineering` | `06-handoff.md` | Sim | Tech Lead, Product Manager ou Product Designer (qualquer um) |
+| 7 — Medição | `product-designer` | `behavioral-analytics-ux-fixes` | `07-diagnostico-comportamental.md` | — | Product Manager |
+| 8 — Experimentação | `product-manager` | `behavioral-experimentation-cro` | `08-experimentos.md` | Sim | Product Manager |
 <!-- /gerado:delegacao -->
 
-Com subagentes disponíveis, delegar ao agente indicado. Sem subagentes (aplicativos de chat), executar a skill do módulo na própria conversa e fazer a revisão independente em uma conversa nova, somente com os artefatos do bloco.
+Com subagentes disponíveis, delegar ao agente indicado. Cada agente atende vários módulos: a delegação informa o módulo (no `source-guardian`, o modo: entrada, revisão ou arbitragem), e o agente carrega somente a skill correspondente. Sem subagentes (aplicativos de chat), executar a skill do módulo na própria conversa e fazer a revisão independente em uma conversa nova, somente com os artefatos do bloco.
+
+### Nível de modelo por delegação
+
+O nível padrão de cada agente está em `esteira.json` > `modelos.papeis`. As exceções por módulo estão em `modelos.por_modulo`: Módulos 5, 5B, 7 e 8, decisão de interface (DI) e documentos de `produto/` em nível padrão; arbitragem em nível avançado. A conversa principal indica o nível ao delegar quando a plataforma permite (Claude permite; Gemini e Copilot não foram verificados). Sem essa indicação, vale o nível do agente: a falha é de custo, não de qualidade.
+
+### Agentes-persona e divergência
+
+`product-manager`, `product-designer` e `technical-reference` olham a iniciativa por ângulos diferentes e preparam o trabalho para as pessoas de cada papel. Não decidem, não aprovam e não representam a posição de uma pessoa real. Quando duas personas sustentam posições incompatíveis sobre o mesmo item e a evidência não resolve:
+
+1. Pedir a cada persona envolvida a própria posição, em até dez linhas, com a evidência ou o artefato que a sustenta. Posição ausente é registrada como `[posição não informada]`.
+2. Delegar ao `source-guardian` (modo arbitragem, skill `divergence-arbitration`). Ele só arbitra o que não produziu.
+3. Levar o registro `ARB-NN` de `arbitragens.md` à pessoa que decide. A decisão humana, a pessoa e a data são preenchidas por ela, com linha em `aprovacoes.md`.
+
+Divergência que um fato verificável resolve corrige-se no artefato, sem arbitragem.
 
 Skills de apoio, acionáveis em qualquer ponto: `get-more-perspectives` (decisões com mais de uma opção viável) e `match-my-writing-style` (textos de comunicação em nome do usuário).
 
@@ -138,7 +152,7 @@ Frente de Produto em imersão com vários produtos (convenção ainda não testa
 
 1. O agente entrega o artefato e atualiza a própria seção de `contexto.md`.
 2. Executar `python3 scripts/iniciativa.py verificar iniciativas/<slug>`. Erros retornam ao agente do módulo. Esta etapa não consome contexto relevante e ocorre em todos os módulos.
-3. Se o módulo fecha um bloco (coluna "Revisão independente" = Sim), delegar a revisão ao `artifact-reviewer`. Parecer "Reprovado" retorna ao agente do módulo.
+3. Se o módulo fecha um bloco (coluna "Revisão independente" = Sim), delegar a revisão ao `source-guardian` (modo revisão independente). Parecer "Reprovado" retorna ao agente do módulo.
 4. Apresentar ao aprovador o resumo, o resultado da verificação e, quando houver, o parecer.
 5. Com a aprovação, acrescentar uma linha à tabela de Aprovações de `aprovacoes.md`: nome, data, resultado da verificação, parecer e pendências aceitas.
 6. Se a seção Portfólio de `contexto.md` estiver preenchida, executar `python3 scripts/iniciativa.py exportar-pmstudio iniciativas/<slug>` depois das aprovações dos Módulos 2, 4 e 6 e atualizar a Fase. O arquivo gerado é importado no PMStudio; a esteira não escreve no PMStudio.

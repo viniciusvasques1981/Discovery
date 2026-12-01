@@ -11,7 +11,7 @@
         "source-intake-documentation"
       ],
       "agentes": [
-        "source-documentalist"
+        "source-guardian"
       ],
       "artefatos": [
         "00-insumos/*.md",
@@ -34,7 +34,7 @@
         "discovery-product-strategy"
       ],
       "agentes": [
-        "discovery-strategist"
+        "product-manager"
       ],
       "artefatos": [
         "evidencias.md",
@@ -57,7 +57,7 @@
         "discovery-product-strategy"
       ],
       "agentes": [
-        "discovery-strategist"
+        "product-manager"
       ],
       "artefatos": [
         "02-estrategia.md"
@@ -79,7 +79,7 @@
         "hypothesis-validation-research"
       ],
       "agentes": [
-        "discovery-strategist"
+        "product-manager"
       ],
       "artefatos": [
         "02b-validacao-hipoteses.md"
@@ -101,7 +101,7 @@
         "behavioral-modeling-feature-framing"
       ],
       "agentes": [
-        "experience-modeler"
+        "product-designer"
       ],
       "artefatos": [
         "03-modelagem.md"
@@ -123,7 +123,7 @@
         "behavioral-modeling-feature-framing"
       ],
       "agentes": [
-        "experience-modeler"
+        "product-designer"
       ],
       "artefatos": [
         "03b-arvore-oportunidades.md"
@@ -146,8 +146,8 @@
         "technical-feasibility-check"
       ],
       "agentes": [
-        "experience-modeler",
-        "handoff-tech-lead"
+        "product-manager",
+        "technical-reference"
       ],
       "artefatos": [
         "04-feature-frames.md"
@@ -169,7 +169,7 @@
         "systemic-ui-interaction-design"
       ],
       "agentes": [
-        "interface-designer"
+        "product-designer"
       ],
       "artefatos": [
         "05-prototipacao.md"
@@ -190,7 +190,7 @@
         "prototype-usability-testing"
       ],
       "agentes": [
-        "interface-designer"
+        "product-designer"
       ],
       "artefatos": [
         "05b-teste-usabilidade.md"
@@ -211,7 +211,7 @@
         "technical-handoff-prompt-engineering"
       ],
       "agentes": [
-        "handoff-tech-lead"
+        "technical-reference"
       ],
       "artefatos": [
         "06-handoff.md"
@@ -233,7 +233,7 @@
         "behavioral-analytics-ux-fixes"
       ],
       "agentes": [
-        "growth-analyst"
+        "product-designer"
       ],
       "artefatos": [
         "07-diagnostico-comportamental.md"
@@ -255,7 +255,7 @@
         "behavioral-experimentation-cro"
       ],
       "agentes": [
-        "growth-analyst"
+        "product-manager"
       ],
       "artefatos": [
         "08-experimentos.md"
@@ -277,10 +277,28 @@
         "artifact-evidence-review"
       ],
       "agentes": [
-        "artifact-reviewer"
+        "source-guardian"
       ],
       "artefatos": [
         "revisoes.md"
+      ],
+      "frentes": [
+        "design",
+        "produto"
+      ]
+    },
+    {
+      "nome": "Arbitragem de divergências",
+      "tipo": "Skill + agente",
+      "funcao": "Recomenda entre posições divergentes dos agentes-persona, em registro para decisão humana",
+      "skills": [
+        "divergence-arbitration"
+      ],
+      "agentes": [
+        "source-guardian"
+      ],
+      "artefatos": [
+        "arbitragens.md"
       ],
       "frentes": [
         "design",
@@ -405,7 +423,7 @@
         "interface-decision-rationale"
       ],
       "agentes": [
-        "interface-designer"
+        "product-designer"
       ],
       "artefatos": [
         "design/decisoes/DI-NN-<slug>.md"
@@ -426,7 +444,7 @@
         "executive-summary"
       ],
       "agentes": [
-        "product-communicator"
+        "product-manager"
       ],
       "artefatos": [
         "produto/*.md",
@@ -673,20 +691,34 @@
       "scripts": [
         "iniciativa.py"
       ]
+    },
+    "divergence-arbitration": {
+      "assets": [
+        "arbitragem.md"
+      ],
+      "scripts": [
+        "iniciativa.py"
+      ]
     }
   },
   "modelos": {
     "_comentario": "Nível de modelo por agente. `esteira.py install` grava o campo `model:` no agente quando a plataforma tem um nome definido para o nível; valor vazio mantém o modelo da sessão. Preencha gemini e copilot com os nomes de modelo disponíveis na sua conta.",
     "papeis": {
-      "discovery-strategist": "avancado",
-      "experience-modeler": "avancado",
-      "interface-designer": "padrao",
-      "handoff-tech-lead": "padrao",
-      "growth-analyst": "padrao",
-      "artifact-reviewer": "padrao",
-      "source-documentalist": "padrao",
-      "product-communicator": "padrao"
+      "product-manager": "avancado",
+      "product-designer": "avancado",
+      "technical-reference": "padrao",
+      "source-guardian": "padrao"
     },
+    "por_modulo": {
+      "5": "padrao",
+      "5B": "padrao",
+      "7": "padrao",
+      "8": "padrao",
+      "DI": "padrao",
+      "produto": "padrao",
+      "arbitragem": "avancado"
+    },
+    "_comentario_por_modulo": "Exceções ao nível do agente, por módulo (id do módulo), 'DI' (decisão de interface), 'produto' (documentos de produto) ou 'arbitragem'. A conversa principal indica o nível ao delegar; `esteira.py install` grava só o nível do agente.",
     "plataformas": {
       "claude": {
         "leve": "haiku",

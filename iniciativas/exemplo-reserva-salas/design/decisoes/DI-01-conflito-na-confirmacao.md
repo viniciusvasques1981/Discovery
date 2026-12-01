@@ -1,6 +1,6 @@
 # DI-01: Como a confirmação de reserva trata o conflito de horário
 
-> **Base:** 04-feature-frames.md@ceec6d01, 05-prototipacao.md@68f3a942
+> **Base:** 04-feature-frames.md@a11408b7, 05-prototipacao.md@68f3a942
 
 ## Brief
 

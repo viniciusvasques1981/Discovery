@@ -9,19 +9,20 @@ Tabela gerada a partir de `esteira.json`. Não editar à mão.
 <!-- gerado:modulos-agents -->
 | Módulo / Etapa | Skill | Agente | Artefato |
 | :--- | :--- | :--- | :--- |
-| 0 — Entrada de insumos | `source-intake-documentation` | `source-documentalist` | `00-insumos/*.md`, `00-insumos/INVENTARIO.md` |
-| 1 — Discovery | `discovery-product-strategy` | `discovery-strategist` | `evidencias.md`, `01-discovery.md` |
-| 2 — Estratégia | `discovery-product-strategy` | `discovery-strategist` | `02-estrategia.md` |
-| 2B — Validação de Hipóteses (opcional) | `hypothesis-validation-research` | `discovery-strategist` | `02b-validacao-hipoteses.md` |
-| 3 — Modelagem | `behavioral-modeling-feature-framing` | `experience-modeler` | `03-modelagem.md` |
-| 3B — Árvore de Oportunidades (opcional) | `behavioral-modeling-feature-framing` | `experience-modeler` | `03b-arvore-oportunidades.md` |
-| 4 — Feature Frame | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `experience-modeler`, `handoff-tech-lead` | `04-feature-frames.md` |
-| 5 — Prototipação | `systemic-ui-interaction-design` | `interface-designer` | `05-prototipacao.md` |
-| 5B — Teste de Usabilidade (opcional) | `prototype-usability-testing` | `interface-designer` | `05b-teste-usabilidade.md` |
-| 6 — Handoff | `technical-handoff-prompt-engineering` | `handoff-tech-lead` | `06-handoff.md` |
-| 7 — Medição | `behavioral-analytics-ux-fixes` | `growth-analyst` | `07-diagnostico-comportamental.md` |
-| 8 — Experimentação | `behavioral-experimentation-cro` | `growth-analyst` | `08-experimentos.md` |
-| Revisão independente | `artifact-evidence-review` | `artifact-reviewer` | `revisoes.md` |
+| 0 — Entrada de insumos | `source-intake-documentation` | `source-guardian` | `00-insumos/*.md`, `00-insumos/INVENTARIO.md` |
+| 1 — Discovery | `discovery-product-strategy` | `product-manager` | `evidencias.md`, `01-discovery.md` |
+| 2 — Estratégia | `discovery-product-strategy` | `product-manager` | `02-estrategia.md` |
+| 2B — Validação de Hipóteses (opcional) | `hypothesis-validation-research` | `product-manager` | `02b-validacao-hipoteses.md` |
+| 3 — Modelagem | `behavioral-modeling-feature-framing` | `product-designer` | `03-modelagem.md` |
+| 3B — Árvore de Oportunidades (opcional) | `behavioral-modeling-feature-framing` | `product-designer` | `03b-arvore-oportunidades.md` |
+| 4 — Feature Frame | `behavioral-modeling-feature-framing`, `technical-feasibility-check` | `product-manager`, `technical-reference` | `04-feature-frames.md` |
+| 5 — Prototipação | `systemic-ui-interaction-design` | `product-designer` | `05-prototipacao.md` |
+| 5B — Teste de Usabilidade (opcional) | `prototype-usability-testing` | `product-designer` | `05b-teste-usabilidade.md` |
+| 6 — Handoff | `technical-handoff-prompt-engineering` | `technical-reference` | `06-handoff.md` |
+| 7 — Medição | `behavioral-analytics-ux-fixes` | `product-designer` | `07-diagnostico-comportamental.md` |
+| 8 — Experimentação | `behavioral-experimentation-cro` | `product-manager` | `08-experimentos.md` |
+| Revisão independente | `artifact-evidence-review` | `source-guardian` | `revisoes.md` |
+| Arbitragem de divergências | `divergence-arbitration` | `source-guardian` | `arbitragens.md` |
 | Preparação da imersão | `immersion-folder-setup` | — | `00-insumos/originais/*` |
 | Ajuste pequeno (trilha pocket) | `pocket-feature-frame` | — | `ajustes/AJ-NN-<slug>.md` |
 | Orquestração | `esteira-orchestration` | — | `contexto.md`, `aprovacoes.md` |
@@ -29,8 +30,8 @@ Tabela gerada a partir de `esteira.json`. Não editar à mão.
 | Painel de perspectivas | `get-more-perspectives` | — | — |
 | Estilo de escrita | `match-my-writing-style` | — | — |
 | Brief do documento | `doc-brief` | — | `bloco `## Brief` de cada documento` |
-| Comunicação e decisão (frente de Design) | `interface-decision-rationale` | `interface-designer` | `design/decisoes/DI-NN-<slug>.md` |
-| Comunicação e decisão (frente de Produto) | `product-one-pager`, `business-case`, `decision-memo`, `roadmap-narrative`, `executive-summary` | `product-communicator` | `produto/*.md`, `produto/decisoes/DEC-NN-<slug>.md` |
+| Comunicação e decisão (frente de Design) | `interface-decision-rationale` | `product-designer` | `design/decisoes/DI-NN-<slug>.md` |
+| Comunicação e decisão (frente de Produto) | `product-one-pager`, `business-case`, `decision-memo`, `roadmap-narrative`, `executive-summary` | `product-manager` | `produto/*.md`, `produto/decisoes/DEC-NN-<slug>.md` |
 <!-- /gerado:modulos-agents -->
 
 Trilhas: **pocket** (ajuste pequeno, um documento, sem agentes), **expressa** (módulos 1 a 6) e **completa** (com as etapas opcionais 2B, 3B e 5B). A escolha e o fechamento de cada módulo estão na skill `esteira-orchestration`.
@@ -51,6 +52,7 @@ Trilhas: **pocket** (ajuste pequeno, um documento, sem agentes), **expressa** (m
 10. **Formato.** Artefatos em português do Brasil, em Markdown, seguindo o modelo em `assets/` da skill. Gherkin com `# language: pt`.
 11. **Frentes.** Cada frente atualiza só a própria seção de `contexto.md`. Documentos de `produto/` e de `design/` derivam dos artefatos, começam por um Brief (leitor, decisão pedida, extensão) e levam carimbo de base (`iniciativa.py carimbar`). Valores financeiros e datas só com fonte ou confirmação; sem dado, `[pendente de dados]`.
 12. **Ritmo assíncrono.** O processo não impõe duração, horário nem sessão por módulo (como no Design Thinking e no Design Sprint). O avanço depende da aprovação humana, e o estado fica em `contexto.md` e `aprovacoes.md`, o que permite retomar o trabalho a qualquer momento. `iniciativa.py verificar` avisa módulo sem aprovação há mais de 14 dias (`--parado-dias N`) e lista as lacunas de dado de cada etapa (`LACUNA`); nenhum dos dois bloqueia o avanço.
+13. **Agentes-persona.** `product-manager`, `product-designer` e `technical-reference` olham a iniciativa por ângulos diferentes e preparam o trabalho para as pessoas de cada papel; não decidem, não aprovam e não representam a posição de uma pessoa real. Cada invocação cobre um módulo e carrega só a skill dele. Posições incompatíveis entre personas vão ao `source-guardian` (skill `divergence-arbitration`), que recomenda em `arbitragens.md`; a decisão é humana. O `source-guardian` nunca revisa nem arbitra o que produziu.
 
 Os caminhos `assets/` e `scripts/` citados nas skills são relativos à pasta da skill. Neste repositório, os mesmos scripts também estão em `scripts/`, na raiz.
 
@@ -63,6 +65,7 @@ iniciativas/<slug>/
 ├── contexto.md            índice de decisões, uma seção curta por módulo
 ├── aprovacoes.md          aprovações, etapas opcionais e alterações
 ├── revisoes.md            pareceres da revisão independente
+├── arbitragens.md         só quando duas personas divergem: posições, opções, critérios, recomendação e decisão humana (ARB-NN)
 ├── 01-discovery.md … 08-experimentos.md
 ├── produto/               frente de Produto: one-pager, business-case, roadmap, resumo-executivo e decisoes/DEC-NN-<slug>.md
 ├── design/                frente de Design: decisoes/DI-NN-<slug>.md (justificativa de decisão de interface)

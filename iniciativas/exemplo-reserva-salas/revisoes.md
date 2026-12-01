@@ -1,6 +1,6 @@
 # Revisões Independentes: Reserva de salas (exemplo fictício)
 
-Registro das revisões do agente `artifact-reviewer`, uma seção por bloco. O exemplo detalha os blocos dos Módulos 2 e 6; os demais constam pelo parecer em `aprovacoes.md`.
+Registro das revisões do agente `source-guardian`, uma seção por bloco. O exemplo detalha os blocos dos Módulos 2 e 6; os demais constam pelo parecer em `aprovacoes.md`.
 
 ## Revisão do bloco do Módulo 2 — 2026-11-03
 

@@ -1,6 +1,6 @@
 # Business Case: Reserva de salas (exemplo fictício)
 
-> **Base:** 02-estrategia.md@a999a8f2, 04-feature-frames.md@ceec6d01
+> **Base:** 02-estrategia.md@a999a8f2, 04-feature-frames.md@a11408b7
 
 ## Brief
 

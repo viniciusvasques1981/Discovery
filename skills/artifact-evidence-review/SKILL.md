@@ -54,6 +54,8 @@ Executar `python3 scripts/iniciativa.py citar iniciativas/<slug> --evidencias`. 
 - o tipo está correto (Dado exige número ou registro; opinião de participante é Declaração);
 - a fonte corresponde a quem fala na linha.
 
+A saída marca `[conversão não validada: Dn (arquivo)]` nas evidências cujas linhas vêm de insumo convertido de um original (áudio, imagem, protótipo, documento) e ainda não validado por uma pessoa. A revisão confere a evidência contra o texto convertido, não contra o original. Registrar essas evidências em "Limites desta revisão", com a causa. Se a conversão foi feita pelo mesmo agente que revisa (`source-guardian`), declarar isso no parecer.
+
 Cobertura: a pedido do aprovador, executar `citar --nao-citadas` para ver as linhas que nenhuma evidência usa e apontar omissões relevantes. Essa leitura equivale ao restante do material bruto e não faz parte da revisão padrão.
 
 ### 3. Sustentação das afirmações

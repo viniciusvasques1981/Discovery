@@ -22,7 +22,7 @@ Documento da frente de Design que leva uma escolha de interface a quem decide. E
 3. Cada linha de Fundamento cita a fonte: evidência (E001…), achado de `05b-teste-usabilidade.md` ou critério técnico nomeado. O que vai além recebe `[inferência]`. Preferência estética sem fundamento não é fundamento.
 4. Efeito esperado liga a decisão a um Key Result de `02-estrategia.md`. Sem linha de base ou sem estimativa de efeito, registrar `[pendente de dados]`; não estimar.
 5. "O que se perde" é obrigatório. Inclui o custo para o usuário final e para o desenvolvimento, quando houver.
-6. A decisão não amplia o escopo. Opção que exija item do Out of Scope do Feature Frame volta ao `experience-modeler` e deixa de ser decisão de interface.
+6. A decisão não amplia o escopo. Opção que exija item do Out of Scope do Feature Frame volta ao `product-manager` e deixa de ser decisão de interface.
 7. Situação "Proposta" passa a "Aprovada" somente com a aprovação de uma pessoa, registrada na tabela Decisões de produto de `aprovacoes.md` com o código DI-NN. O script acusa documento aprovado sem registro.
 8. Teste de usabilidade e dados de uso são informados pelo usuário. O agente não simula participantes.
 

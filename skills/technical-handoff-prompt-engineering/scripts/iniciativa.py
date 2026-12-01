@@ -46,7 +46,7 @@ FONTE_VALOR_RE = re.compile(r"E\d{3}|\[(?:pendente de dados|inferência|informad
 
 PLACEHOLDERS = re.compile(
     r"\[(?:título|nome|slug|iniciativa|limite(?: verificável)?|estado inicial|ação|resultado observável|objetivo|n"
-    r"|leitor|decisão ou ação|extensão|texto|decisor|critério|opção [A-Z]|responsável)\]"
+    r"|leitor|decisão ou ação|extensão|texto|decisor|critério|opção [A-Z]|responsável|item em disputa|personas?)\]"
     r"|\b(?:KR|FF-|J|P|S|H|T-|AJ-)_(?![A-Za-z0-9])|(?<![=\w])AAAA-MM-DD|\[NN\]"
 )
 
@@ -140,6 +140,16 @@ def _evidence_rows(root: Path) -> list[tuple[str, str]]:
     return [(m.group(1), m.group(0)) for m in re.finditer(r"^\|\s*(E\d{3})\s*\|.*$", read(path), re.M)]
 
 
+def _docs_nao_validados(root: Path) -> dict[int, str]:
+    """Documentos numerados (Dn) que são conversão de original e não foram validados por uma pessoa."""
+    idx = root / "00-insumos" / "numerados" / "indice.json"
+    if not idx.is_file():
+        return {}
+    index = json.loads(read(idx))
+    return {int(index[d["arquivo"]][1:]): d["arquivo"] for d in insumos(root)["docs"]
+            if d["origens"] and not d["validacao"].lower().startswith("validad") and d["arquivo"] in index}
+
+
 def citar(root: Path, args: list[str]) -> int:
     numbered = _load_numbered(root)
     if not numbered:
@@ -147,10 +157,15 @@ def citar(root: Path, args: list[str]) -> int:
         return 1
     fmt = lambda k: f"D{k[0]}:L{k[1]:04d} | {numbered.get(k, '*** LINHA INEXISTENTE ***')}"
     if args == ["--evidencias"]:
+        nao_validados = _docs_nao_validados(root)
         for eid, row in _evidence_rows(root):
             print(row)
-            for key in _expand(row):
+            chaves = _expand(row)
+            for key in chaves:
                 print("    " + fmt(key))
+            docs = sorted({k[0] for k in chaves} & set(nao_validados))
+            if docs:
+                print("    [conversão não validada: " + ", ".join(f"D{d} ({nao_validados[d]})" for d in docs) + "]")
         return 0
     if args == ["--nao-citadas"]:
         cited = {k for _, row in _evidence_rows(root) for k in _expand(row)}
@@ -306,6 +321,7 @@ def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
     artefatos += sorted((root / "produto").rglob("*.md")) if (root / "produto").is_dir() else []
     artefatos += sorted((root / "design").rglob("*.md")) if (root / "design").is_dir() else []
     artefatos += sorted((root / "ajustes").glob("AJ-*.md")) if (root / "ajustes").is_dir() else []
+    artefatos += [root / "arbitragens.md"] if (root / "arbitragens.md").is_file() else []
     rel = lambda p: str(p.relative_to(root))
     for p in artefatos:
         hits = sorted(set(PLACEHOLDERS.findall(read(p))))
@@ -422,6 +438,7 @@ def verificar(root: Path, parado_dias: int = PARADO_DIAS) -> int:
     verificar_produtos(root, err, warn, done)
     verificar_documentos_produto(root, err, warn, done)
     verificar_documentos_design(root, err, warn, done)
+    verificar_arbitragens(root, err, warn, done)
     verificar_ajustes(root, err, warn, done)
     verificar_portfolio(root, err, warn, done)
     verificar_andamento(root, warn, lacunas, done, parado_dias)
@@ -982,6 +999,77 @@ def verificar_documentos_design(root: Path, err: list[str], warn: list[str], don
             err.append(f"{r}: situação Aprovada, mas {m.group(1)} não consta em aprovacoes.md")
 
     done.append(f"{len(docs)} justificativas de interface: brief, carimbo, opções, fundamento e trade-off")
+
+
+def _subsecao(bloco: str, titulo: str) -> str:
+    m = re.search(rf"^### {re.escape(titulo)}.*?$", bloco, re.M)
+    if not m:
+        return ""
+    nxt = re.search(r"^### ", bloco[m.end():], re.M)
+    return bloco[m.end():m.end() + nxt.start()] if nxt else bloco[m.end():]
+
+
+def verificar_arbitragens(root: Path, err: list[str], warn: list[str], done: list[str]) -> None:
+    """Confere arbitragens.md: posições, opções, critérios, recomendação e decisão humana registrada."""
+    path = root / "arbitragens.md"
+    if not path.is_file():
+        return
+    text = read(path)
+    krs = set(strategy(root)["krs"])
+    ffs = {f["id"] for f in feature_frames(root)}
+    aprov = read(root / "aprovacoes.md") if (root / "aprovacoes.md").exists() else ""
+    blocos = list(re.finditer(r"^## (ARB-\d+) — (.+)$", text, re.M))
+    if not blocos:
+        err.append("arbitragens.md: nenhuma seção '## ARB-NN — título'")
+        return
+    ids = [b.group(1) for b in blocos]
+    for dup in sorted({i for i in ids if ids.count(i) > 1}):
+        err.append(f"arbitragens.md: {dup} repetido")
+
+    for i, b in enumerate(blocos):
+        fim = blocos[i + 1].start() if i + 1 < len(blocos) else len(text)
+        bloco, aid = text[b.start():fim], b.group(1)
+        r = f"arbitragens.md {aid}"
+        topo = bloco.split("\n### ", 1)[0]
+        for campo in ("Item em disputa", "Personas", "Decisor"):
+            if not _campo(topo, campo):
+                err.append(f"{r}: sem '{campo}'")
+
+        posicoes = _linhas_de_dados(_subsecao(bloco, "Posições"))
+        if len(posicoes) < 2:
+            err.append(f"{r}: {len(posicoes)} posição(ões); o mínimo é 2 (posição ausente entra como [posição não informada])")
+        for linha in posicoes:
+            if not (EVID_RE.search(linha) or re.search(r"\.md\b|\[inferência\]|\[posição não informada\]", linha)):
+                celula = linha.strip("| ").split("|")[0].strip()
+                err.append(f"{r}: posição de '{celula}' sem evidência, arquivo de origem ou marca [inferência]")
+
+        opcoes = [l for l in _linhas_de_dados(_subsecao(bloco, "Opções")) if re.match(r"\|\s*[A-Z]\s*—", l)]
+        if len(opcoes) < 2:
+            err.append(f"{r}: {len(opcoes)} opção(ões); o mínimo é 2")
+        if not re.sub(r"\s", "", _subsecao(bloco, "Critérios")):
+            err.append(f"{r}: 'Critérios' vazio")
+        if not re.sub(r"\s", "", _subsecao(bloco, "Recomendação")):
+            err.append(f"{r}: 'Recomendação' vazia")
+
+        if krs:
+            for k in sorted(set(re.findall(r"\bKR\d+\b", bloco)) - krs):
+                err.append(f"{r}: cita {k}, que não existe em 02-estrategia.md")
+        if ffs:
+            for f in sorted(set(re.findall(r"\bFF-\d+\b", bloco)) - ffs):
+                err.append(f"{r}: cita {f}, que não existe em 04-feature-frames.md")
+
+        decisao = _subsecao(bloco, "Decisão humana")
+        escolha = _campo(decisao, "Decisão")
+        if not escolha:
+            err.append(f"{r}: 'Decisão humana' sem o campo Decisão (use Pendente enquanto uma pessoa não decidir)")
+        elif not escolha.lower().startswith("pendente"):
+            for campo in ("Pessoa", "Data"):
+                if not _campo(decisao, campo):
+                    err.append(f"{r}: decisão registrada sem '{campo}'")
+            if aid not in aprov:
+                err.append(f"{r}: decisão registrada, mas {aid} não consta em aprovacoes.md")
+
+    done.append(f"{len(blocos)} arbitragens: posições, opções, critérios e decisão humana registrada")
 
 
 # ---------------------------------------------------------------- entrada de insumos

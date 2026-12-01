@@ -140,7 +140,7 @@
 | FF-04 | 8 | 8 | Migração dos saldos da planilha; regras de plano não documentadas | Alto | Viável com ressalva |
 | FF-05 | 5 | 5 | Sem integração com fechaduras (E017); registro manual | Médio | Viável |
 
-**Responsável pela checagem:** agente `handoff-tech-lead` — 04/11/2026. Parecer preliminar: o esquema atual do banco não foi fornecido. `[a validar com o time técnico]`
+**Responsável pela checagem:** agente `technical-reference` — 04/11/2026. Parecer preliminar: o esquema atual do banco não foi fornecido. `[a validar com o time técnico]`
 
 ## Matriz de priorização
 
