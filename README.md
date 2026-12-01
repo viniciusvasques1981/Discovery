@@ -11,18 +11,18 @@ Tabela gerada a partir de `esteira.json`.
 <!-- gerado:modulos-readme -->
 | Módulo / Etapa | Framework | Entrega principal | Skill | Agente | Artefato |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 0 — Entrada de insumos | Documentação de insumos | Texto citável de cada material bruto, com origem, método e validação | [`source-intake-documentation`](skills/source-intake-documentation/SKILL.md) | [`source-documentalist`](agents/source-documentalist.md) | `00-insumos/*.md`, `00-insumos/INVENTARIO.md` |
-| 1 — Discovery | Design Thinking (Empatia) | Base de evidências, Matriz CSD e dores validadas | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) | `evidencias.md`, `01-discovery.md` |
-| 2 — Estratégia | Golden Circle, Lean UX | Visão de Produto, hipóteses e OKRs | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) | `02-estrategia.md` |
-| 2B — Validação de Hipóteses (opcional) | Lean UX | Plano e resultado de validação | [`hypothesis-validation-research`](skills/hypothesis-validation-research/SKILL.md) | [`discovery-strategist`](agents/discovery-strategist.md) | `02b-validacao-hipoteses.md` |
-| 3 — Modelagem | UCD | Protopersona, Mapa de Empatia e Jornada To-Be | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md) | `03-modelagem.md` |
-| 3B — Árvore de Oportunidades (opcional) | Opportunity Solution Tree | Oportunidades e soluções comparadas | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md) | `03b-arvore-oportunidades.md` |
-| 4 — Feature Frame | Feature Frame, Lean Inception | Escopo delimitado, viabilidade técnica e recorte de MVP | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md), [`technical-feasibility-check`](skills/technical-feasibility-check/SKILL.md) | [`experience-modeler`](agents/experience-modeler.md), [`handoff-tech-lead`](agents/handoff-tech-lead.md) | `04-feature-frames.md` |
-| 5 — Prototipação | Agile Prototyping | Fluxo de telas, componentes e guia de UI | [`systemic-ui-interaction-design`](skills/systemic-ui-interaction-design/SKILL.md) | [`interface-designer`](agents/interface-designer.md) | `05-prototipacao.md` |
-| 5B — Teste de Usabilidade (opcional) | Teste baseado em tarefas | Roteiro, achados e ajustes | [`prototype-usability-testing`](skills/prototype-usability-testing/SKILL.md) | [`interface-designer`](agents/interface-designer.md) | `05b-teste-usabilidade.md` |
-| 6 — Handoff | Agile Handoff | Issues, BDD, plano de instrumentação e System Prompt | [`technical-handoff-prompt-engineering`](skills/technical-handoff-prompt-engineering/SKILL.md) | [`handoff-tech-lead`](agents/handoff-tech-lead.md) | `06-handoff.md` |
-| 7 — Medição | Heurísticas de usabilidade | Diagnóstico comportamental e correções de UX | [`behavioral-analytics-ux-fixes`](skills/behavioral-analytics-ux-fixes/SKILL.md) | [`growth-analyst`](agents/growth-analyst.md) | `07-diagnostico-comportamental.md` |
-| 8 — Experimentação | Experimentação A/B/n | Plano de experimento com métricas guardiãs | [`behavioral-experimentation-cro`](skills/behavioral-experimentation-cro/SKILL.md) | [`growth-analyst`](agents/growth-analyst.md) | `08-experimentos.md` |
+| 0 — Entrada de insumos | Documentação de insumos | Texto citável de cada material bruto, com origem, método e validação | [`source-intake-documentation`](skills/source-intake-documentation/SKILL.md) | [`source-guardian`](agents/source-guardian.md) | `00-insumos/*.md`, `00-insumos/INVENTARIO.md` |
+| 1 — Discovery | Design Thinking (Empatia) | Base de evidências, Matriz CSD e dores validadas | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`product-manager`](agents/product-manager.md) | `evidencias.md`, `01-discovery.md` |
+| 2 — Estratégia | Golden Circle, Lean UX | Visão de Produto, hipóteses e OKRs | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | [`product-manager`](agents/product-manager.md) | `02-estrategia.md` |
+| 2B — Validação de Hipóteses (opcional) | Lean UX | Plano e resultado de validação | [`hypothesis-validation-research`](skills/hypothesis-validation-research/SKILL.md) | [`product-manager`](agents/product-manager.md) | `02b-validacao-hipoteses.md` |
+| 3 — Modelagem | UCD | Protopersona, Mapa de Empatia e Jornada To-Be | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`product-designer`](agents/product-designer.md) | `03-modelagem.md` |
+| 3B — Árvore de Oportunidades (opcional) | Opportunity Solution Tree | Oportunidades e soluções comparadas | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md) | [`product-designer`](agents/product-designer.md) | `03b-arvore-oportunidades.md` |
+| 4 — Feature Frame | Feature Frame, Lean Inception | Escopo delimitado, viabilidade técnica e recorte de MVP | [`behavioral-modeling-feature-framing`](skills/behavioral-modeling-feature-framing/SKILL.md), [`technical-feasibility-check`](skills/technical-feasibility-check/SKILL.md) | [`product-manager`](agents/product-manager.md), [`technical-reference`](agents/technical-reference.md) | `04-feature-frames.md` |
+| 5 — Prototipação | Agile Prototyping | Fluxo de telas, componentes e guia de UI | [`systemic-ui-interaction-design`](skills/systemic-ui-interaction-design/SKILL.md) | [`product-designer`](agents/product-designer.md) | `05-prototipacao.md` |
+| 5B — Teste de Usabilidade (opcional) | Teste baseado em tarefas | Roteiro, achados e ajustes | [`prototype-usability-testing`](skills/prototype-usability-testing/SKILL.md) | [`product-designer`](agents/product-designer.md) | `05b-teste-usabilidade.md` |
+| 6 — Handoff | Agile Handoff | Issues, BDD, plano de instrumentação e System Prompt | [`technical-handoff-prompt-engineering`](skills/technical-handoff-prompt-engineering/SKILL.md) | [`technical-reference`](agents/technical-reference.md) | `06-handoff.md` |
+| 7 — Medição | Heurísticas de usabilidade | Diagnóstico comportamental e correções de UX | [`behavioral-analytics-ux-fixes`](skills/behavioral-analytics-ux-fixes/SKILL.md) | [`product-designer`](agents/product-designer.md) | `07-diagnostico-comportamental.md` |
+| 8 — Experimentação | Experimentação A/B/n | Plano de experimento com métricas guardiãs | [`behavioral-experimentation-cro`](skills/behavioral-experimentation-cro/SKILL.md) | [`product-manager`](agents/product-manager.md) | `08-experimentos.md` |
 <!-- /gerado:modulos-readme -->
 
 Os módulos 1 a 6 seguem o [Guia da Esteira](docs/guia-da-esteira.md). Os módulos 7 e 8 e as etapas opcionais estendem o guia.
@@ -32,7 +32,8 @@ Componentes transversais:
 <!-- gerado:transversais-readme -->
 | Componente | Tipo | Função | Skill | Agente |
 | :--- | :--- | :--- | :--- | :--- |
-| Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | [`artifact-reviewer`](agents/artifact-reviewer.md) |
+| Revisão independente | Skill + agente | Confere a origem das afirmações ao fim de cada bloco (módulos 2, 4, 6 e 8) | [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | [`source-guardian`](agents/source-guardian.md) |
+| Arbitragem de divergências | Skill + agente | Recomenda entre posições divergentes dos agentes-persona, em registro para decisão humana | [`divergence-arbitration`](skills/divergence-arbitration/SKILL.md) | [`source-guardian`](agents/source-guardian.md) |
 | Preparação da imersão | Skill | Cria a iniciativa e as pastas de insumos: entrevistas, documentos, vídeos, imagens e textos | [`immersion-folder-setup`](skills/immersion-folder-setup/SKILL.md) | — |
 | Ajuste pequeno (trilha pocket) | Skill | Ajuste pequeno em um único documento curto | [`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md) | — |
 | Orquestração | Skill | Define a trilha, delega cada módulo, aciona verificação e revisão e registra as aprovações | [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | — |
@@ -40,8 +41,8 @@ Componentes transversais:
 | Painel de perspectivas | Skill | Painel de 3 a 5 pontos de vista para decisões | [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | — |
 | Estilo de escrita | Skill | Aplica o estilo de escrita do usuário a textos de comunicação | [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | — |
 | Brief do documento | Skill | Fixa leitor, decisão pedida e extensão antes de qualquer documento escrito para quem decide | [`doc-brief`](skills/doc-brief/SKILL.md) | — |
-| Comunicação e decisão (frente de Design) | Skill | Justificativa das decisões de interface perante quem decide, com fundamento técnico e efeito em Key Result | [`interface-decision-rationale`](skills/interface-decision-rationale/SKILL.md) | [`interface-designer`](agents/interface-designer.md) |
-| Comunicação e decisão (frente de Produto) | Skills + agente | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`product-one-pager`](skills/product-one-pager/SKILL.md), [`business-case`](skills/business-case/SKILL.md), [`decision-memo`](skills/decision-memo/SKILL.md), [`roadmap-narrative`](skills/roadmap-narrative/SKILL.md), [`executive-summary`](skills/executive-summary/SKILL.md) | [`product-communicator`](agents/product-communicator.md) |
+| Comunicação e decisão (frente de Design) | Skill | Justificativa das decisões de interface perante quem decide, com fundamento técnico e efeito em Key Result | [`interface-decision-rationale`](skills/interface-decision-rationale/SKILL.md) | [`product-designer`](agents/product-designer.md) |
+| Comunicação e decisão (frente de Produto) | Skills + agente | Documentos para liderança, finanças e áreas vizinhas, derivados dos artefatos da esteira | [`product-one-pager`](skills/product-one-pager/SKILL.md), [`business-case`](skills/business-case/SKILL.md), [`decision-memo`](skills/decision-memo/SKILL.md), [`roadmap-narrative`](skills/roadmap-narrative/SKILL.md), [`executive-summary`](skills/executive-summary/SKILL.md) | [`product-manager`](agents/product-manager.md) |
 <!-- /gerado:transversais-readme -->
 
 ## Frentes de Design e de Produto
@@ -53,12 +54,10 @@ Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira
 <!-- gerado:partilha-readme -->
 | Componente | Tipo | Design | Produto | Situação |
 | :--- | :--- | :--- | :--- | :--- |
-| [`source-documentalist`](agents/source-documentalist.md) | Agente | ● | ● | Partilhado |
-| [`discovery-strategist`](agents/discovery-strategist.md) | Agente | ● | ● | Partilhado |
-| [`experience-modeler`](agents/experience-modeler.md) | Agente | ● | ● | Partilhado |
-| [`handoff-tech-lead`](agents/handoff-tech-lead.md) | Agente | ● | ● | Partilhado |
-| [`growth-analyst`](agents/growth-analyst.md) | Agente | ● | ● | Partilhado |
-| [`artifact-reviewer`](agents/artifact-reviewer.md) | Agente | ● | ● | Partilhado |
+| [`source-guardian`](agents/source-guardian.md) | Agente | ● | ● | Partilhado |
+| [`product-manager`](agents/product-manager.md) | Agente | ● | ● | Partilhado |
+| [`product-designer`](agents/product-designer.md) | Agente | ● | ● | Partilhado |
+| [`technical-reference`](agents/technical-reference.md) | Agente | ● | ● | Partilhado |
 | [`source-intake-documentation`](skills/source-intake-documentation/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`discovery-product-strategy`](skills/discovery-product-strategy/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`hypothesis-validation-research`](skills/hypothesis-validation-research/SKILL.md) | Skill | ● | ● | Partilhado |
@@ -68,6 +67,7 @@ Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira
 | [`behavioral-analytics-ux-fixes`](skills/behavioral-analytics-ux-fixes/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`behavioral-experimentation-cro`](skills/behavioral-experimentation-cro/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`artifact-evidence-review`](skills/artifact-evidence-review/SKILL.md) | Skill | ● | ● | Partilhado |
+| [`divergence-arbitration`](skills/divergence-arbitration/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`immersion-folder-setup`](skills/immersion-folder-setup/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`pocket-feature-frame`](skills/pocket-feature-frame/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`esteira-orchestration`](skills/esteira-orchestration/SKILL.md) | Skill | ● | ● | Partilhado |
@@ -75,11 +75,9 @@ Agentes e skills, com as frentes que os usam. Tabela gerada a partir de `esteira
 | [`get-more-perspectives`](skills/get-more-perspectives/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`match-my-writing-style`](skills/match-my-writing-style/SKILL.md) | Skill | ● | ● | Partilhado |
 | [`doc-brief`](skills/doc-brief/SKILL.md) | Skill | ● | ● | Partilhado |
-| [`interface-designer`](agents/interface-designer.md) | Agente | ● | — | Exclusivo de Design |
 | [`systemic-ui-interaction-design`](skills/systemic-ui-interaction-design/SKILL.md) | Skill | ● | — | Exclusivo de Design |
 | [`prototype-usability-testing`](skills/prototype-usability-testing/SKILL.md) | Skill | ● | — | Exclusivo de Design |
 | [`interface-decision-rationale`](skills/interface-decision-rationale/SKILL.md) | Skill | ● | — | Exclusivo de Design |
-| [`product-communicator`](agents/product-communicator.md) | Agente | — | ● | Exclusivo de Produto |
 | [`product-one-pager`](skills/product-one-pager/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
 | [`business-case`](skills/business-case/SKILL.md) | Skill | — | ● | Exclusivo de Produto |
 | [`decision-memo`](skills/decision-memo/SKILL.md) | Skill | — | ● | Exclusivo de Produto |

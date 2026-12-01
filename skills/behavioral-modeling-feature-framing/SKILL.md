@@ -67,7 +67,7 @@ Para cada funcionalidade proposta, estruturar a matriz de delimitação:
 
 #### 4. Checagem de Viabilidade Técnica
 
-Antes do recorte de MVP, submeter o catálogo ao Tech Lead (pessoa do time ou agente `handoff-tech-lead`), que executa a skill `technical-feasibility-check` e preenche a seção correspondente de `04-feature-frames.md`. Feature Frame com parecer "Inviável neste ciclo" sai do MVP.
+Antes do recorte de MVP, submeter o catálogo ao Tech Lead (pessoa do time ou agente `technical-reference`), que executa a skill `technical-feasibility-check` e preenche a seção correspondente de `04-feature-frames.md`. Feature Frame com parecer "Inviável neste ciclo" sai do MVP.
 
 #### 5. Priorização e Recorte de MVP
 

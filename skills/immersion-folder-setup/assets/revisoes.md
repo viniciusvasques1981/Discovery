@@ -1,6 +1,6 @@
 # Revisões Independentes: [iniciativa]
 
-Registro cumulativo das revisões feitas pelo agente `artifact-reviewer`. Uma seção por bloco revisado.
+Registro cumulativo das revisões feitas pelo agente `source-guardian`. Uma seção por bloco revisado.
 
 ## Revisão do bloco do Módulo [N] — AAAA-MM-DD
 

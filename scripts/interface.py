@@ -491,7 +491,7 @@ def instrucao_documento(slug: str, chave: str, corpo: dict) -> str:
     leitor, decisao = (corpo.get("leitor") or "").strip(), (corpo.get("decisao") or "").strip()
     if not leitor or not decisao:
         raise ApiErro(400, "informe o leitor e a decisão ou ação pedida: o Brief não é inventado pela IA")
-    partes = [f"Você atua como o agente `product-communicator` (`agents/product-communicator.md`) e produz o documento da frente de Produto: {nome}, na iniciativa `iniciativas/{slug}`.",
+    partes = [f"Você atua como o agente `product-manager` (`agents/product-manager.md`, seção Documentos de `produto/`) e produz o documento da frente de Produto: {nome}, na iniciativa `iniciativas/{slug}`.",
               "Leia primeiro `AGENTS.md` e `iniciativas/%s/contexto.md`." % slug,
               f"Siga `skills/doc-brief/SKILL.md` e `skills/{skill}/SKILL.md`.",
               f"Brief informado pela pessoa — Leitor: {leitor}. Decisão ou ação pedida: {decisao}. Extensão: {(corpo.get('extensao') or 'a do modelo').strip()}."]
@@ -509,7 +509,7 @@ def instrucao_revisao(slug: str, bloco: str, extra: str) -> str:
     mods = BLOCOS[bloco]
     arqs = [a for m in mods for a in arquivo_do_modulo(m) if (INIC / slug / a).is_file()]
     partes = [f"Você faz a revisão independente do bloco do Módulo {bloco} na iniciativa `iniciativas/{slug}`.",
-              "Leia `AGENTS.md`, `skills/artifact-evidence-review/SKILL.md` e `agents/artifact-reviewer.md`.",
+              "Leia `AGENTS.md`, `skills/artifact-evidence-review/SKILL.md` e `agents/source-guardian.md` (modo Revisão independente).",
               "Artefatos do bloco: " + ", ".join(f"`{a}`" for a in arqs) + ".",
               f"Registre o parecer em `iniciativas/{slug}/revisoes.md`, em nova seção `## Revisão do bloco do Módulo {bloco} — {hoje()}`. Não altere os artefatos revisados nem `aprovacoes.md`.",
               "Responda com resumo de até dez linhas."]

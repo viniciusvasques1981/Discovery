@@ -1,6 +1,6 @@
 # Resumo Executivo: Reserva de salas (exemplo fictício)
 
-> **Base:** 04-feature-frames.md@ceec6d01
+> **Base:** 04-feature-frames.md@a11408b7
 
 ## Brief
 

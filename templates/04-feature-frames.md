@@ -32,7 +32,7 @@
 
 ## Checagem de viabilidade técnica
 
-Preenchida pelo Tech Lead (pessoa ou agente `handoff-tech-lead`) antes do recorte de MVP.
+Preenchida pelo Tech Lead (pessoa ou agente `technical-reference`) antes do recorte de MVP.
 
 | Feature Frame | Esforço proposto | Esforço revisado | Dependências e restrições | Risco técnico | Parecer |
 | :--- | :--- | :--- | :--- | :--- | :--- |

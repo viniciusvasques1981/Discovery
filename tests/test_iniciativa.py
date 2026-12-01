@@ -255,5 +255,116 @@ class PMStudio(Base):
         self.assertIn("o Tipo de valor não é Monetário", self.exportar("--checar").stdout)
 
 
+ARB_VALIDA = """# Arbitragens
+
+Registro cumulativo das divergências entre agentes-persona levadas ao `source-guardian`.
+
+## ARB-01 — Retenção do horário na confirmação
+
+| | |
+| :--- | :--- |
+| **Item em disputa** | Comportamento de T-02 quando dois membros escolhem o mesmo horário (FF-02) |
+| **Personas** | product-designer, technical-reference |
+| **Decisor** | Helena e Bianca |
+| **Situação** | Proposta |
+
+### Posições
+
+| Persona | Posição | Fundamento | Fonte |
+| :--- | :--- | :--- | :--- |
+| product-designer | Reter o horário ao abrir T-02 | Prevenção de erro; E005 | E005 |
+| technical-reference | Detectar na confirmação | Retenção exige expiração e novo estado; time de três pessoas | E011, E012 |
+
+### Opções
+
+| Opção | Ganha | Sacrifica | Quem sustenta |
+| :--- | :--- | :--- | :--- |
+| A — Detectar na confirmação | Cabe no prazo | O membro descobre o conflito no último passo | technical-reference |
+| B — Reter o horário | Conflito não ocorre no último passo | Mais esforço no back-end | product-designer |
+
+### Critérios
+
+Prazo do trimestre (E012) e proteção do KR1 pelo bloqueio no servidor (FF-02).
+
+### Recomendação
+
+Opção A: o KR1 é protegido no servidor em ambas; B acrescenta esforço sem alterar a meta. Não foi possível avaliar a frequência de escolhas simultâneas.
+
+### Decisão humana
+
+| | |
+| :--- | :--- |
+| **Decisão** | DECISAO |
+| **Pessoa** | PESSOA |
+| **Data** | DATA |
+"""
+
+
+class Arbitragem(Base):
+    def escrever(self, decisao="Pendente", pessoa="", data=""):
+        texto = ARB_VALIDA.replace("DECISAO", decisao).replace("PESSOA", pessoa).replace("DATA", data)
+        (self.dir / "arbitragens.md").write_text(texto, encoding="utf-8")
+
+    def test_arbitragem_valida_com_decisao_pendente(self):
+        self.escrever()
+        r = self.verificar()
+        self.assertIn("1 arbitragens", r.stdout)
+        self.assertNotRegex(r.stdout, r"ERRO\s+arbitragens")
+
+    def test_uma_posicao(self):
+        self.escrever()
+        self.editar("arbitragens.md", "| technical-reference | Detectar na confirmação | Retenção exige expiração e novo estado; time de três pessoas | E011, E012 |\n", "")
+        self.assertIn("1 posição(ões); o mínimo é 2", self.verificar().stdout)
+
+    def test_posicao_sem_fonte(self):
+        self.escrever()
+        self.editar("arbitragens.md", "| product-designer | Reter o horário ao abrir T-02 | Prevenção de erro; E005 | E005 |",
+                    "| product-designer | Reter o horário ao abrir T-02 | Prevenção de erro | sem fonte |")
+        self.assertIn("posição de 'product-designer' sem evidência", self.verificar().stdout)
+
+    def test_posicao_nao_informada_e_aceita(self):
+        self.escrever()
+        self.editar("arbitragens.md", "| technical-reference | Detectar na confirmação | Retenção exige expiração e novo estado; time de três pessoas | E011, E012 |",
+                    "| technical-reference | [posição não informada] | | [posição não informada] |")
+        self.assertNotRegex(self.verificar().stdout, r"ERRO\s+arbitragens")
+
+    def test_decisao_sem_registro_em_aprovacoes(self):
+        self.escrever("A — Detectar na confirmação", "Helena", "2026-11-04")
+        self.assertIn("ARB-01 não consta em aprovacoes.md", self.verificar().stdout)
+
+    def test_decisao_registrada(self):
+        self.escrever("A — Detectar na confirmação", "Helena", "2026-11-04")
+        self.editar("aprovacoes.md", "| DEC-01 | Recorte do MVP: FF-01, FF-02 e FF-03 (opção A) | Helena e Bianca | 2026-11-04 |",
+                    "| DEC-01 | Recorte do MVP: FF-01, FF-02 e FF-03 (opção A) | Helena e Bianca | 2026-11-04 |\n| ARB-01 | T-02 detecta o conflito na confirmação (opção A) | Helena e Bianca | 2026-11-04 |")
+        self.assertNotRegex(self.verificar().stdout, r"ERRO\s+arbitragens")
+
+    def test_decisao_sem_pessoa_e_data(self):
+        self.escrever("A — Detectar na confirmação")
+        saida = self.verificar().stdout
+        self.assertIn("decisão registrada sem 'Pessoa'", saida)
+        self.assertIn("decisão registrada sem 'Data'", saida)
+
+    def test_modelo_nao_preenchido(self):
+        shutil.copy(RAIZ / "templates" / "arbitragem.md", self.dir / "arbitragens.md")
+        self.assertIn("arbitragens.md: campos do modelo não preenchidos", self.verificar().stdout)
+
+
+class ConversaoNaoValidada(Base):
+    def test_citar_marca_evidencia_de_conversao_nao_validada(self):
+        ins = self.dir / "00-insumos"
+        (ins / "originais").mkdir(exist_ok=True)
+        (ins / "originais" / "gravacao.mp3").write_bytes(b"x")
+        (ins / "conversao.md").write_text(
+            "# Conversão da gravação\n\n> **Origem:** `originais/gravacao.mp3` · **Tipo:** Áudio · **Método:** transcrição · **Validação:** Pendente\n\nFala literal da gravação.\n",
+            encoding="utf-8")
+        self.assertEqual(rodar("numerar", str(self.dir)).returncode, 0)
+        self.editar("evidencias.md", "| D2:L0007 |", "| D2:L0007, D3:L0001 |")
+        saida = rodar("citar", str(self.dir), "--evidencias").stdout
+        self.assertIn("[conversão não validada: D3 (conversao.md)]", saida)
+
+    def test_citar_sem_conversao_nao_marca(self):
+        self.assertNotIn("conversão não validada", rodar("citar", str(self.dir), "--evidencias").stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

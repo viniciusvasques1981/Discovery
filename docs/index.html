@@ -248,7 +248,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
         <span class="rl">Do material bruto da imersão ao handoff técnico</span>
       </h1>
       <p class="sub">Um conjunto de agentes e skills de IA que conduz uma iniciativa de produto em módulos encadeados. Cada módulo recebe o resumo do anterior, para que o propósito definido com o sponsor chegue intacto aos critérios de aceite e ao assistente de código.</p>
-      <p class="proof"><span><b>24</b> skills</span><span><b>8</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
+      <p class="proof"><span><b>25</b> skills</span><span><b>4</b> agentes</span><span><b>3</b> trilhas</span><span><b>8</b> módulos</span><span>Claude Code · Gemini CLI · Copilot</span></p>
       <div class="btns">
         <a class="btn primary" href="https://github.com/viniciusvasques1981/Discovery" target="_blank" rel="noopener">Ver o repositório</a>
         <a class="btn" href="#uso">Como usar</a>
@@ -427,21 +427,21 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <div class="stop">
             <div><h3><small>0</small>Entrada de insumos</h3><p>Converte o que a imersão produziu em texto citável: documentos, gravações de áudio e vídeo, wireframes, protótipos do Figma, do Paper e do Penpot e boards do Miro. Cada conversão registra origem, método e se uma pessoa já validou.</p></div>
             <div class="chips"><span class="chip dot">Texto citável</span><span class="chip">INVENTARIO.md</span></div>
-            <p class="who">Agente <code>source-documentalist</code> · necessária quando há material que não está em texto</p>
+            <p class="who">Agente <code>source-guardian</code> · necessária quando há material que não está em texto</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>1</small>Discovery</h3><p>Lê o material bruto uma única vez e extrai a base de evidências. A partir dela, organiza Certezas, Suposições e Dúvidas, lista as dores e identifica dados pessoais envolvidos.</p></div>
             <div class="chips"><span class="chip dot">Evidências e Matriz CSD</span><span class="chip">evidencias.md</span><span class="chip">01-discovery.md</span></div>
-            <p class="who">Agente <code>discovery-strategist</code> · aprovação do sponsor</p>
+            <p class="who">Agente <code>product-manager</code> · aprovação do sponsor</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>2</small>Estratégia</h3><p>Define o propósito pelo Golden Circle, a Visão de Produto, as hipóteses a testar e um Objetivo com três Key Results mensuráveis.</p></div>
             <div class="chips"><span class="chip dot">Visão e OKRs</span><span class="chip">02-estrategia.md</span></div>
-            <p class="who">Agente <code>discovery-strategist</code> · aprovação do sponsor</p>
+            <p class="who">Agente <code>product-manager</code> · aprovação do sponsor</p>
           </div>
         </li>
         <li class="opt">
@@ -454,7 +454,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <div class="stop">
             <div><h3><small>3</small>Modelagem</h3><p>Constrói a Protopersona, o Mapa de Empatia e a Jornada To-Be, cada dor ligada ao que foi validado no Discovery.</p></div>
             <div class="chips"><span class="chip dot">Jornada To-Be</span><span class="chip">03-modelagem.md</span></div>
-            <p class="who">Agente <code>experience-modeler</code> · aprovação do Product Manager</p>
+            <p class="who">Agente <code>product-designer</code> · aprovação do Product Manager</p>
           </div>
         </li>
         <li class="opt">
@@ -467,14 +467,14 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <div class="stop">
             <div><h3><small>4</small>Feature Frame</h3><p>Delimita cada funcionalidade em Contexto, Problema, Solução e Out of Scope. O recorte de MVP só fecha depois da checagem de viabilidade técnica e da pontuação de valor, confiança e esforço.</p></div>
             <div class="chips"><span class="chip dot">Escopo e MVP</span><span class="chip">04-feature-frames.md</span></div>
-            <p class="who">Agentes <code>experience-modeler</code> e <code>handoff-tech-lead</code> · aprovação do Product Manager e do Tech Lead</p>
+            <p class="who">Agentes <code>product-manager</code> e <code>technical-reference</code> · aprovação do Product Manager e do Tech Lead</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>5</small>Prototipação</h3><p>Especifica o fluxo de telas, os componentes do Design System, os quatro estados de cada tela, a acessibilidade WCAG 2.1 AA e o microcopy.</p></div>
             <div class="chips"><span class="chip dot">Telas e microcopy</span><span class="chip">05-prototipacao.md</span></div>
-            <p class="who">Agente <code>interface-designer</code> · aprovação do Product Designer</p>
+            <p class="who">Agente <code>product-designer</code> · aprovação do Product Designer</p>
           </div>
         </li>
         <li class="opt">
@@ -487,7 +487,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <div class="stop">
             <div><h3><small>6</small>Handoff técnico</h3><p>Gera uma issue por funcionalidade com cenários BDD, contratos de arquitetura, plano de instrumentação por Key Result e o prompt de sistema para o assistente de código.</p></div>
             <div class="chips"><span class="chip dot">Issues e BDD</span><span class="chip">06-handoff.md</span></div>
-            <p class="who">Agente <code>handoff-tech-lead</code> · aprovação do Tech Lead</p>
+            <p class="who">Agente <code>technical-reference</code> · aprovação do Tech Lead</p>
           </div>
         </li>
         <li class="gate">
@@ -497,14 +497,14 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <div class="stop">
             <div><h3><small>7</small>Medição</h3><p>Interpreta dead clicks, rage clicks, quick backs e mapas de calor para localizar fricções e prescrever correções de interface.</p></div>
             <div class="chips"><span class="chip dot">Diagnóstico</span><span class="chip">07-diagnostico-comportamental.md</span></div>
-            <p class="who">Agente <code>growth-analyst</code></p>
+            <p class="who">Agente <code>product-designer</code></p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>8</small>Experimentação</h3><p>Planeja testes A/B com uma hipótese por experimento, métricas guardiãs e critério de decisão definido antes do início. O resultado reclassifica a Matriz CSD.</p></div>
             <div class="chips"><span class="chip dot">Plano de experimento</span><span class="chip">08-experimentos.md</span></div>
-            <p class="who">Agente <code>growth-analyst</code> · realimenta o Módulo 1</p>
+            <p class="who">Agente <code>product-manager</code> · realimenta o Módulo 1</p>
           </div>
         </li>
       </ol>
@@ -515,7 +515,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
       <ol class="close">
         <li><b>Artefato</b>O agente do módulo grava o arquivo numerado e atualiza a própria seção do contexto.</li>
         <li><b>Verificação por script</b>Campos, cálculos, cobertura e vínculos são conferidos sem uso do modelo.</li>
-        <li><b>Revisão independente</b>Ao fim dos módulos 2, 4, 6 e 8, o <code>artifact-reviewer</code> confere se cada afirmação é sustentada pela evidência citada.</li>
+        <li><b>Revisão independente</b>Ao fim dos módulos 2, 4, 6 e 8, o <code>source-guardian</code> confere se cada afirmação é sustentada pela evidência citada.</li>
         <li><b>Aprovação humana</b>Uma pessoa aprova ou devolve. Nenhum agente aprova em nome dela.</li>
       </ol>
     </div>
@@ -655,7 +655,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
             <li><span>Módulos</span><span>5 e 5B</span></li>
             <li><span>Skills</span><span>systemic-ui-interaction-design, prototype-usability-testing, interface-decision-rationale</span></li>
             <li><span>Justificativa de interface</span><span>Por que esta tela, o que se perde e qual Key Result move</span></li>
-            <li><span>Agente</span><span>interface-designer</span></li>
+            <li><span>Agente</span><span>product-designer (também atua em 3, 3B e 7)</span></li>
           </ul>
         </article>
         <article class="card pick">
@@ -663,8 +663,8 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <p class="when">As duas funções contribuem para o conteúdo.</p>
           <ul>
             <li><span>Módulos</span><span>0, 1, 2, 3, 3B, 4, 6, 7 e 8</span></li>
-            <li><span>Agentes</span><span>source-documentalist, discovery-strategist, experience-modeler, handoff-tech-lead, growth-analyst</span></li>
-            <li><span>Transversais</span><span>orquestração, revisão independente, pocket</span></li>
+            <li><span>Agentes</span><span>source-guardian, product-manager, product-designer, technical-reference</span></li>
+            <li><span>Transversais</span><span>orquestração, revisão independente, arbitragem, pocket</span></li>
           </ul>
         </article>
         <article class="card">
@@ -676,7 +676,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
             <li><span>Decision Memo</span><span>O que se escolhe e o que se perde</span></li>
             <li><span>Roadmap Narrative</span><span>Ordem, sem prometer data</span></li>
             <li><span>Resumo Executivo</span><span>Conclusão em 250 palavras</span></li>
-            <li><span>Agente</span><span>product-communicator</span></li>
+            <li><span>Agente</span><span>product-manager (também atua em 1, 2, 2B, 4 e 8)</span></li>
           </ul>
         </article>
       </div>
@@ -689,7 +689,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
       <div class="sh">
         <span class="eyebrow">Product Manager</span>
         <h2>O que o PM faz, em ordem</h2>
-        <p>O PM atua em cada módulo como quem informa o que só uma pessoa sabe, decide entre opções e aprova. Os agentes produzem os artefatos, e o agente <code>product-communicator</code> redige os documentos de Produto a partir do Brief que o PM informa. Nenhum agente aprova em nome do PM. O sponsor aprova os módulos 1 e 2.</p>
+        <p>O PM atua em cada módulo como quem informa o que só uma pessoa sabe, decide entre opções e aprova. Os agentes produzem os artefatos, e o <code>product-manager</code> também redige os documentos de Produto a partir do Brief que o PM informa. Nenhum agente aprova em nome do PM. O sponsor aprova os módulos 1 e 2.</p>
       </div>
 
       <ol class="journey">
@@ -704,49 +704,49 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
           <div class="stop">
             <div><h3><small>0</small>Valida a entrada de insumos</h3><p>Confere cada texto convertido contra o original e registra a validação em seu nome. Só texto validado entra nas evidências.</p></div>
             <div class="chips"><span class="chip dot">Texto citável validado</span><span class="chip">INVENTARIO.md</span></div>
-            <p class="who">Agente <code>source-documentalist</code> · aprovação do Product Manager</p>
+            <p class="who">Agente <code>source-guardian</code> · aprovação do Product Manager</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>1 e 2</small>Discovery e Estratégia, com o sponsor</h3><p>Responde às Dúvidas e confere dores, hipóteses e Key Results com o sponsor, que aprova os dois módulos. Em seguida pede o One-Pager, para o sponsor dizer se vale investir, e o benefício do Business Case. Cada documento começa por um Brief, em que o PM informa quem lê e o que se decide.</p></div>
             <div class="chips"><span class="chip dot">One-Pager</span><span class="chip">Business Case (benefício)</span><span class="chip">Resumo Executivo do bloco 2</span></div>
-            <p class="who">Agentes <code>discovery-strategist</code> e <code>product-communicator</code> · aprovação do sponsor · revisão independente ao fim do bloco</p>
+            <p class="who">Agente <code>product-manager</code> · aprovação do sponsor · revisão independente ao fim do bloco</p>
           </div>
         </li>
         <li class="opt">
           <div class="stop">
             <div><h3><small>2B e 3B</small>Decide se valida e informa os resultados</h3><p>Escolhe se executa cada etapa opcional. Entrevistas, testes e dados de campo são informados pelo PM; o agente planeja e registra, não simula. Etapa não executada fica como risco aceito em <code>aprovacoes.md</code>.</p></div>
             <div class="chips"><span class="chip dot">Validação de hipóteses</span><span class="chip">Árvore de oportunidades</span></div>
-            <p class="who">Agentes <code>discovery-strategist</code> e <code>experience-modeler</code> · aprovação do Product Manager</p>
+            <p class="who">Agentes <code>product-manager</code> (2B) e <code>product-designer</code> (3B) · aprovação do Product Manager</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>3</small>Aprova a Modelagem</h3><p>Módulo partilhado entre Design e Produto: Protopersona, Mapa de Empatia e Jornada To-Be. O PM aprova antes do avanço.</p></div>
             <div class="chips"><span class="chip dot">03-modelagem.md</span></div>
-            <p class="who">Agente <code>experience-modeler</code> · aprovação do Product Manager</p>
+            <p class="who">Agente <code>product-designer</code> · aprovação do Product Manager</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>4</small>Fecha o recorte de MVP</h3><p>Ponto de convergência das duas frentes. Com o Product Designer e o Tech Lead, o PM aprova o escopo, a viabilidade e o MVP. A escolha entre opções vira um Decision Memo, que registra o que se perde. Depois do módulo saem o Roadmap, sem datas prometidas, e o custo e o retorno do Business Case.</p></div>
             <div class="chips"><span class="chip dot">Decision Memo</span><span class="chip">Roadmap Narrative</span><span class="chip">Business Case (custo e retorno)</span><span class="chip">Resumo Executivo do bloco 4</span></div>
-            <p class="who">Agentes <code>experience-modeler</code>, <code>handoff-tech-lead</code> e <code>product-communicator</code> · aprovação do Product Manager, do Product Designer e do Tech Lead</p>
+            <p class="who">Agentes <code>product-manager</code> e <code>technical-reference</code> · aprovação do Product Manager, do Product Designer e do Tech Lead</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>5 e 6</small>Acompanha Prototipação e Handoff</h3><p>A prototipação é da frente de Design, aprovada pelo Product Designer. O handoff pode ser aprovado por qualquer um dos três perfis: Tech Lead, PM ou Product Designer. O PM lê o Resumo Executivo do bloco 6 e acompanha as issues, os critérios de aceite e o plano de instrumentação, que liga cada Key Result a um evento.</p></div>
             <div class="chips"><span class="chip dot">Resumo Executivo do bloco 6</span><span class="chip">06-handoff.md</span></div>
-            <p class="who">Agentes <code>interface-designer</code> e <code>handoff-tech-lead</code> · Módulo 5: Product Designer · Módulo 6: Tech Lead, PM ou Product Designer</p>
+            <p class="who">Agentes <code>product-designer</code> e <code>technical-reference</code> · Módulo 5: Product Designer · Módulo 6: Tech Lead, PM ou Product Designer</p>
           </div>
         </li>
         <li>
           <div class="stop">
             <div><h3><small>7 e 8</small>Mede e experimenta depois da entrega</h3><p>Informa os dados reais de uso e os resultados dos experimentos. Aprova o diagnóstico e o plano de experimento e decide as prioridades seguintes, registrando cada escolha em Decision Memo.</p></div>
             <div class="chips"><span class="chip dot">Diagnóstico comportamental</span><span class="chip">Plano de experimento</span><span class="chip">Resumo Executivo do bloco 8</span></div>
-            <p class="who">Agentes <code>growth-analyst</code> e <code>product-communicator</code> · aprovação do Product Manager</p>
+            <p class="who">Agentes <code>product-designer</code> (7) e <code>product-manager</code> (8) · aprovação do Product Manager</p>
           </div>
         </li>
       </ol>
@@ -779,7 +779,7 @@ footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem
             <li><span>Após o 4</span><span>Roadmap e custo e retorno do Business Case</span></li>
             <li><span>Em cada decisão</span><span>Decision Memo</span></li>
             <li><span>Fim de cada bloco</span><span>Resumo Executivo (módulos 2, 4, 6 e 8)</span></li>
-            <li><span>Quem redige</span><span>Agente product-communicator</span></li>
+            <li><span>Quem redige</span><span>Agente product-manager</span></li>
           </ul>
         </article>
       </div>
@@ -886,13 +886,10 @@ python3 scripts/criar_issues.py iniciativas/&lt;slug&gt;/06-handoff.md --repo do
         <div>
           <h3>Agentes</h3>
           <ul>
-            <li>source-documentalist<span>Entrada de insumos</span></li>
-            <li>discovery-strategist<span>Discovery e estratégia</span></li>
-            <li>experience-modeler<span>Modelagem e Feature Frame</span></li>
-            <li>interface-designer<span>Prototipação</span></li>
-            <li>handoff-tech-lead<span>Viabilidade e handoff</span></li>
-            <li>growth-analyst<span>Medição e experimentação</span></li>
-            <li>artifact-reviewer<span>Revisão independente</span></li>
+            <li>source-guardian<span>Entrada de insumos, revisão independente e arbitragem</span></li>
+            <li>product-manager<span>Discovery, estratégia, Feature Frame, experimentos e documentos de Produto</span></li>
+            <li>product-designer<span>Modelagem, prototipação, medição e decisões de interface</span></li>
+            <li>technical-reference<span>Viabilidade e handoff</span></li>
           </ul>
         </div>
       </div>

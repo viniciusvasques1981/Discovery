@@ -29,7 +29,7 @@ DIST = ROOT / "dist"
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 REGION_RE = re.compile(r"(<!-- gerado:([a-z-]+) -->\n)(.*?)(<!-- /gerado:\2 -->)", re.S)
-AGENT_SUFFIXES = ("-strategist", "-modeler", "-designer", "-lead", "-analyst", "-orchestrator", "-reviewer")
+AGENT_SUFFIXES = ("-manager", "-designer", "-reference", "-guardian", "-orchestrator")
 FRENTES = {"design", "produto"}
 
 # Arquivos que contêm tabelas geradas a partir de esteira.json
@@ -213,6 +213,16 @@ def validate() -> int:
         errors.append(f"esteira.json: agente '{name}' referenciado e inexistente")
     for name in sorted(set(reg["modelos"]["papeis"]) ^ agent_names):
         errors.append(f"esteira.json > modelos.papeis: divergência com agents/ em '{name}'")
+    niveis = set(reg["modelos"]["plataformas"]["claude"])
+    for name, nivel in reg["modelos"]["papeis"].items():
+        if nivel not in niveis:
+            errors.append(f"esteira.json > modelos.papeis: nível '{nivel}' de '{name}' não existe (use {', '.join(sorted(niveis))})")
+    chaves_validas = {m["id"] for m in reg["modulos"]} | {"DI", "produto", "arbitragem"}
+    for chave, nivel in reg["modelos"].get("por_modulo", {}).items():
+        if chave not in chaves_validas:
+            errors.append(f"esteira.json > modelos.por_modulo: chave '{chave}' não é módulo, DI, produto nem arbitragem")
+        if nivel not in niveis:
+            errors.append(f"esteira.json > modelos.por_modulo: nível '{nivel}' de '{chave}' não existe")
 
     # frentes (Design e Produto)
     for g in reg["modulos"] + reg["transversais"]:

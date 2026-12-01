@@ -36,3 +36,4 @@
 | 2026-11-04 | `06-handoff.md` | Incluída a medida manual do KR3 no Plano de Instrumentação | Erro apontado por `iniciativa.py verificar`: KR3 sem evento |
 | 2027-02-12 | `01-discovery.md` (Matriz CSD) | S1 reclassificada como Certeza provisória; S4 com evidência favorável | Resultados de produção (Módulo 7) |
 | 2027-02-15 | `ajustes/AJ-01-celula-ocupada.md` | Célula de horário ocupado perde a aparência interativa (trilha pocket) | Dead click em 21,1% das sessões (achado A1) |
+| 2026-11-30 | `04-feature-frames.md`, `revisoes.md` | Nome do agente responsável pela checagem e pela revisão atualizado (`technical-reference`, `source-guardian`); conteúdo inalterado | Reestruturação dos agentes de 8 para 4; documentos derivados recarimbados |

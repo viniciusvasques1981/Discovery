@@ -5,7 +5,7 @@ description: "Avaliar a viabilidade técnica de um catálogo de Feature Frames a
 
 # Checagem de Viabilidade Técnica
 
-Etapa do Módulo 4 da Esteira de Produto AI-Enhanced, executada pelo Tech Lead (pessoa do time ou agente `handoff-tech-lead`).
+Etapa do Módulo 4 da Esteira de Produto AI-Enhanced, executada pelo Tech Lead (pessoa do time ou agente `technical-reference`).
 
 | | |
 | :--- | :--- |
