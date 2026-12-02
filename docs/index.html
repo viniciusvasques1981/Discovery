@@ -13,8 +13,8 @@
 /* Layout: nav em pílula, hero à esquerda, seções separadas por régua, trilhos com paradas para as jornadas. Mesmos tokens do portfólio. */
 :root{
   --bg:#F4F4F4; --surface:#FFFFFF; --surface-2:#E8E8E8; --ink:#141414; --muted:#666666; --line:#E0E0E0;
-  --rule:rgba(0,0,0,.35); --faded:#8A8A8A; --chip:rgba(0,0,0,.06); --hair:rgba(44,114,117,.35);
-  --accent:#FF6F61; --accent-ink:#B64035; --aqua:#2C7275; --on-accent:#141414; --focus:#2C7275;
+  --rule:rgba(0,0,0,.35); --faded:#8A8A8A; --chip:rgba(0,0,0,.06); --hair:rgba(13,123,127,.35);
+  --accent:#FF6F61; --aqua:#0D7B7F; --on-accent:#141414; --focus:#0D7B7F;
   --ui:"Outfit","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:light;
@@ -24,13 +24,13 @@
   :root:not([data-theme="light"]){
     --bg:#161616; --surface:#1e1e1e; --surface-2:#2b2b2b; --ink:#F2F2F2; --muted:#9C9C9C; --line:#2c2c2c;
     --rule:rgba(255,255,255,.4); --faded:#646464; --chip:rgba(255,255,255,.08); --hair:rgba(133,206,209,.3);
-    --accent-ink:#FF6F61; --aqua:#85CED1; --on-accent:#161616; --focus:#85CED1; color-scheme:dark;
+    --aqua:#85CED1; --on-accent:#161616; --focus:#85CED1; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#161616; --surface:#1e1e1e; --surface-2:#2b2b2b; --ink:#F2F2F2; --muted:#9C9C9C; --line:#2c2c2c;
   --rule:rgba(255,255,255,.4); --faded:#646464; --chip:rgba(255,255,255,.08); --hair:rgba(133,206,209,.3);
-  --accent-ink:#FF6F61; --aqua:#85CED1; --on-accent:#161616; --focus:#85CED1; color-scheme:dark;
+  --aqua:#85CED1; --on-accent:#161616; --focus:#85CED1; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -188,13 +188,13 @@ footer b{color:var(--ink);font-size:1.1rem}
 footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .dd{margin-top:clamp(1.5rem,4vw,2.5rem);border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:clamp(1rem,3vw,2rem)}
 .dd svg{display:block;width:100%;height:auto}
-.dd .d1{fill:none;stroke:var(--accent-ink);stroke-width:3;stroke-linejoin:round}
+.dd .d1{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
 .dd .d2{fill:none;stroke:var(--aqua);stroke-width:3;stroke-linejoin:round}
 .dd .cut{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:5 6}
 .dd .ph{font-family:var(--ui);font-weight:500;font-size:22px;fill:var(--ink);text-anchor:middle}
 .dd .md{font-family:var(--ui);font-size:18px;fill:var(--muted);text-anchor:middle}
 .dd .pt{font-family:var(--ui);font-weight:500;font-size:16px;fill:var(--ink);text-anchor:middle}
-.dd .dot1{fill:var(--accent-ink)}.dd .dot2{fill:var(--aqua)}.dd .dot3{fill:var(--faded)}
+.dd .dot1{fill:var(--accent)}.dd .dot2{fill:var(--aqua)}.dd .dot3{fill:var(--faded)}
 .dd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:1.25rem}
 .dd-cards .ft{font-size:clamp(1.4rem,2.4vw,1.8rem)}
 .dd-cards ul{margin-top:0}
