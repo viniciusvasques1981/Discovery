@@ -15,13 +15,13 @@
 :root{
   --bg:#161616;--surface:#1e1e1e;--surface-2:#2b2b2b;--ink:#F2F2F2;--muted:#9C9C9C;--line:#2c2c2c;
   --rule:rgba(255,255,255,.4);--faded:#646464;--chip:rgba(255,255,255,.08);--hair:rgba(133,206,209,.3);
-  --accent:#FF6F61;--accent-ink:#FF6F61;--aqua:#85CED1;--on-accent:#161616;--focus:#85CED1;--danger:#C7816B;--on-danger:#161616;
+  --accent:#FF6F61;--aqua:#85CED1;--on-accent:#161616;--focus:#85CED1;--danger:#C7816B;--on-danger:#161616;
   --ui:"Outfit","Helvetica Neue",Arial,sans-serif;color-scheme:dark;box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="light"]{
   --bg:#F4F4F4;--surface:#FFFFFF;--surface-2:#E8E8E8;--ink:#141414;--muted:#666666;--line:#E0E0E0;
   --rule:rgba(0,0,0,.35);--faded:#8A8A8A;--chip:rgba(0,0,0,.06);--hair:rgba(13,123,127,.35);
-  --accent:#FF6F61;--accent-ink:#B64035;--aqua:#0D7B7F;--on-accent:#141414;--focus:#0D7B7F;--danger:#9C2415;--on-danger:#FFFFFF;color-scheme:light}
+  --accent:#FF6F61;--aqua:#0D7B7F;--on-accent:#141414;--focus:#0D7B7F;--danger:#9C2415;--on-danger:#FFFFFF;color-scheme:light}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-weight:300;font-size:1.0625rem;line-height:1.7}
@@ -63,7 +63,7 @@ main{padding-top:4.75rem}
 .pill.on::before{background:var(--aqua)}
 .chip{display:inline-flex;align-items:center;gap:.35rem;font-weight:400;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;color:var(--muted);white-space:nowrap;background:transparent}
 .chip.st-concluido{color:var(--aqua);border-color:var(--aqua)}
-.chip.st-andamento,.chip.st-gerado{color:var(--accent-ink);border-color:var(--accent)}
+.chip.st-andamento,.chip.st-gerado{color:var(--ink);border-color:var(--accent)}
 .chip.st-erro{color:var(--on-danger);background:var(--danger);border-color:var(--danger);font-weight:500}
 .chip.st-nao_iniciado{border-style:dashed}
 .chip.st-dispensada,.chip.st-nao_necessario{color:var(--faded)}
